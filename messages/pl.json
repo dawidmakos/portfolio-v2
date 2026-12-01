@@ -53,6 +53,14 @@
         "challenge": "Volcanic potrzebował przewodnika dla użytkowników, który marketerzy mogliby prowadzić sami. Dodawanie stron, grupowanie ich w sekcje i zmiana kolejności musiały działać bez udziału programisty.",
         "solution": "Zbudowałem przewodnik w Next.js i Tailwind CSS w oparciu o Contentful. Marketerzy tworzą strony i sekcje w Contentful, a aplikacja zamienia je w podstrony i nawigację boczną pogrupowaną według sekcji, dzięki czemu przewodnik może rosnąć i zmieniać się bez programisty.",
         "role": "Front-end engineer"
+      },
+      "damyco": {
+        "title": "damyco",
+        "subtitle": "Osobiste portfolio",
+        "description": "Strona, na której właśnie jesteś. Portfolio po angielsku i po polsku, z jasnym i ciemnym motywem, które pokazuje moją pracę i ułatwia kontakt. Strona główna ma kinetyczną typografię na foncie zmiennym, projekty leżą w stosie okien, które można przeciągać i odrzucać, strona O mnie ma graf narzędzi, który można rozciągać, a formularz kontaktowy trafia prosto do mojej skrzynki.",
+        "challenge": "CV mówi, co zrobiłem, ale nie pokazuje, jak buduję. Chciałem strony, którą zespół rekrutacyjny przeczyta w minutę i na której ruch, interakcje i dostępność pokazują warsztat, w dwóch językach.",
+        "solution": "Zbudowałem ją w Next.js 16, React 19 i Tailwind CSS 4, z next-intl dla angielskiego i polskiego oraz Resend dla formularza kontaktowego. Animacje i fizyka są napisane od zera, bez biblioteki do animacji. Testy jednostkowe uruchamiam w Node test runner, a testy end-to-end w Cypress, wszystko w GitHub Actions. Strona działa na Vercel.",
+        "role": "Autor"
       }
     },
     "count": "{current} / {total}",
