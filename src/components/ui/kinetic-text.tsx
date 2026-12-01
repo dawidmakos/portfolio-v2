@@ -92,10 +92,11 @@ const restStyle = { fontVariationSettings: variation(REST) };
 const start = () => {
   if (!listening) {
     listening = true;
-    addEventListener(
-      'pointermove',
-      ({ clientX, clientY }) => (pointer = { x: clientX, y: clientY }),
-    );
+    const track = ({ clientX, clientY }: PointerEvent) => {
+      pointer = { x: clientX, y: clientY };
+    };
+    addEventListener('pointermove', track);
+    addEventListener('pointerdown', track);
     document.documentElement.addEventListener(
       'pointerleave',
       () => (pointer = null),
