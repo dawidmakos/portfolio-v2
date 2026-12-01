@@ -1,5 +1,5 @@
 type BrowserWindowProps = {
-  url?: string;
+  url?: React.ReactNode;
   title?: string;
   className?: string;
   children: React.ReactNode;
