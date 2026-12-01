@@ -33,4 +33,10 @@ export const projects: Project[] = [
     tags: ['Next.js', 'React', 'Contentful', 'Tailwind CSS'],
     image: '/projects/volcanic-docs.png',
   },
+  {
+    id: 'damyco',
+    year: 2026,
+    tags: ['Next.js', 'React 19', 'Tailwind CSS', 'next-intl'],
+    image: '/projects/damyco.png',
+  },
 ];

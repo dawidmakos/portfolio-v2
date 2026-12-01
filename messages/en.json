@@ -53,6 +53,14 @@
         "challenge": "Volcanic needed a user guide that its marketers could run on their own. Adding pages, grouping them into sections and changing their order had to work without a developer touching the code.",
         "solution": "I built the guide in Next.js and Tailwind CSS on top of Contentful. Marketers create pages and sections in Contentful, and the app turns them into routed pages and a sidebar grouped by section, so the guide can grow and change without a developer.",
         "role": "Front-end engineer"
+      },
+      "damyco": {
+        "title": "damyco",
+        "subtitle": "Personal portfolio",
+        "description": "The site you are on right now. A portfolio in English and Polish, with light and dark themes, that shows my work and makes it easy to get in touch. The home page has kinetic variable font type, projects sit in a deck of windows you can drag and throw, the About page has a toolkit graph you can pull around, and the contact form lands straight in my inbox.",
+        "challenge": "A CV lists what I have done, but not how I build things. I wanted a site a hiring team can read in a minute, where the motion, interaction and accessibility show the craft, in two languages.",
+        "solution": "I built it in Next.js 16, React 19 and Tailwind CSS 4, with next-intl for English and Polish and Resend for the contact form. The motion and physics are written from scratch, without an animation library. Unit tests run on the Node test runner and end-to-end tests in Cypress, both in GitHub Actions, and the site is deployed on Vercel.",
+        "role": "Author"
       }
     },
     "count": "{current} / {total}",
