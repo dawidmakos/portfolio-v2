@@ -9,7 +9,7 @@ export const currently = {
 };
 
 export const education = {
-  degree: 'Computing & IT (Computer Science) BSc (Hons)',
+  degree: 'Computing & IT (Computer Science) · BSc (Hons)',
   school: 'The Open University',
 };
 

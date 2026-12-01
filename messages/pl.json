@@ -45,6 +45,14 @@
         "challenge": "GOV.UK Design System to standard dostępnych usług publicznych, ale jego oficjalna implementacja nie jest przygotowana dla projektów w React i Tailwind CSS.",
         "solution": "Whitehall-UI odtwarza jego komponenty dla React 19 i Tailwind CSS 4 w oparciu o tokeny projektowe, z obsługą klawiatury i czytników ekranu w każdym komponencie. Można go zainstalować z npm albo kopiować komponenty przez rejestr shadcn, a Storybook zawiera kompletny, działający przykład usługi na start.",
         "role": "Autor"
+      },
+      "volcanicDocs": {
+        "title": "Przewodnik po Volcanic CMS",
+        "subtitle": "Aplikacja z dokumentacją",
+        "description": "Aplikacja z dokumentacją dla Volcanic, wewnętrznego systemu CMS. Marketerzy piszą i porządkują przewodnik w Contentful, a aplikacja buduje z tych treści podstrony i nawigację boczną pogrupowaną w sekcje. Ma też przełącznik jasnego i ciemnego motywu.",
+        "challenge": "Volcanic potrzebował przewodnika dla użytkowników, który marketerzy mogliby prowadzić sami. Dodawanie stron, grupowanie ich w sekcje i zmiana kolejności musiały działać bez udziału programisty.",
+        "solution": "Zbudowałem przewodnik w Next.js i Tailwind CSS w oparciu o Contentful. Marketerzy tworzą strony i sekcje w Contentful, a aplikacja zamienia je w podstrony i nawigację boczną pogrupowaną według sekcji, dzięki czemu przewodnik może rosnąć i zmieniać się bez programisty.",
+        "role": "Front-end engineer"
       }
     },
     "count": "{current} / {total}",

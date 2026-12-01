@@ -3,11 +3,7 @@ import Image from 'next/image';
 import { ViewTransition } from 'react';
 import { BrowserWindow } from '@/components/ui/browser-window';
 import { ExternalLink } from '@/components/ui/external-link';
-import {
-  linkClasses,
-  linkLabelClasses,
-  nudge,
-} from '@/components/ui/link-button';
+import { linkClasses, linkLabelClasses } from '@/components/ui/link-button';
 import { Tags } from '@/components/ui/tags';
 import { Link } from '@/i18n/navigation';
 import { displayUrl, type Project } from '../projects';
@@ -21,6 +17,11 @@ const SECTIONS = [
 export const CaseStudy = ({ project }: { project: Project }) => {
   const t = useTranslations('Projects');
   const { id, year, tags, url, image } = project;
+  const demoLink = url && (
+    <ExternalLink href={url} button className="mt-9">
+      {t('demo')}
+    </ExternalLink>
+  );
 
   return (
     <article className="mx-auto w-full max-w-384 px-5 py-6 sm:px-8 sm:py-10 lg:px-[3vw]">
@@ -32,7 +33,7 @@ export const CaseStudy = ({ project }: { project: Project }) => {
         <svg
           aria-hidden
           viewBox="0 0 16 16"
-          className={`size-3.5 shrink-0 ${nudge} group-hover/link:-translate-x-1 group-focus-visible/link:-translate-x-1`}
+          className="relative right-0 size-3.5 shrink-0 transition-[right] duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover/link:right-1 group-focus-visible/link:right-1 motion-reduce:transition-none"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.75"
@@ -65,9 +66,7 @@ export const CaseStudy = ({ project }: { project: Project }) => {
               </dd>
             </div>
           </dl>
-          <ExternalLink href={url} button className="mt-9">
-            {t('demo')}
-          </ExternalLink>
+          {demoLink}
         </div>
         <ViewTransition
           name={`project-${id}`}
@@ -76,6 +75,7 @@ export const CaseStudy = ({ project }: { project: Project }) => {
         >
           <BrowserWindow
             url={displayUrl(url)}
+            title={t(`items.${id}.title`)}
             className="w-full max-w-200 justify-self-center"
           >
             <div className="relative aspect-16/11 bg-[#e8e8e8]">

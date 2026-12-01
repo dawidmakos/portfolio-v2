@@ -5,6 +5,7 @@ import Image from 'next/image';
 import {
   type MouseEvent,
   useEffect,
+  useEffectEvent,
   useRef,
   useState,
   ViewTransition,
@@ -31,6 +32,7 @@ const toTransform = ({ x, y, r, s }: Pose) => {
 const createDeck = (
   deck: HTMLElement,
   els: HTMLElement[],
+  start: number[],
   onOrder: (order: number[]) => void,
 ) => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,14 +40,14 @@ const createDeck = (
     return {
       el,
       i,
-      s: slot(i),
+      s: slot(start.indexOf(i)),
       v: { x: 0, y: 0, r: 0, s: 0, d: 0 },
-      t: slot(i),
+      t: slot(start.indexOf(i)),
       held: false,
     };
   });
   type Card = (typeof cards)[number];
-  let order = cards.slice();
+  let order = start.map((i) => cards[i]);
   let raf = 0;
   let last = 0;
   let pending = false;
@@ -213,9 +215,15 @@ export const ProjectDeck = ({
   const cardRefs = useRef<HTMLAnchorElement[]>([]);
   const engine = useRef<ReturnType<typeof createDeck>>(null);
   const refocus = useRef(false);
+  const currentOrder = useEffectEvent(() => order);
 
   useEffect(() => {
-    engine.current = createDeck(deckRef.current!, cardRefs.current, setOrder);
+    engine.current = createDeck(
+      deckRef.current!,
+      cardRefs.current,
+      currentOrder(),
+      setOrder,
+    );
     const onKey = ({
       key,
       altKey,
@@ -268,6 +276,9 @@ export const ProjectDeck = ({
     return (el: HTMLAnchorElement | null) => {
       if (el) cardRefs.current[i] = el;
     };
+  };
+  const demoLink = (url?: string) => {
+    return url && <ExternalLink href={url}>{t('demo')}</ExternalLink>;
   };
   const cardLabel = (id: Project['id']) => {
     return `${t(`items.${id}.title`)}, ${t('cta')}`;
@@ -346,7 +357,7 @@ export const ProjectDeck = ({
                   <LinkButton href={`/projects/${id}`} prefetch>
                     {t('cta')}
                   </LinkButton>
-                  <ExternalLink href={url}>{t('demo')}</ExternalLink>
+                  {demoLink(url)}
                 </div>
               </div>
             );
@@ -397,7 +408,10 @@ export const ProjectDeck = ({
                 share={cardShare(i)}
                 default="none"
               >
-                <BrowserWindow url={displayUrl(url)}>
+                <BrowserWindow
+                  url={displayUrl(url)}
+                  title={t(`items.${id}.title`)}
+                >
                   <div className="relative aspect-16/11 bg-[#e8e8e8]">
                     <Image
                       src={image}

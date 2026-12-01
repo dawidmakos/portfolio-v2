@@ -45,6 +45,14 @@
         "challenge": "The GOV.UK Design System is the standard for accessible public services, but its official implementation is not built for React and Tailwind CSS projects.",
         "solution": "Whitehall-UI rebuilds its components for React 19 and Tailwind CSS 4 on top of design tokens, with keyboard and screen reader support in every component. Teams can install it from npm or copy components in through a shadcn registry, and the Storybook includes a complete, working service journey to start from.",
         "role": "Author"
+      },
+      "volcanicDocs": {
+        "title": "Volcanic CMS user guide",
+        "subtitle": "Documentation web app",
+        "description": "A documentation web app for Volcanic, an internal CMS. Marketers write and organise the guide in Contentful, and the app builds its pages and the sidebar navigation, grouped by section, from that content. It also has a light and dark theme switch.",
+        "challenge": "Volcanic needed a user guide that its marketers could run on their own. Adding pages, grouping them into sections and changing their order had to work without a developer touching the code.",
+        "solution": "I built the guide in Next.js and Tailwind CSS on top of Contentful. Marketers create pages and sections in Contentful, and the app turns them into routed pages and a sidebar grouped by section, so the guide can grow and change without a developer.",
+        "role": "Front-end engineer"
       }
     },
     "count": "{current} / {total}",

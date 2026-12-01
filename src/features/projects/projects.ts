@@ -5,11 +5,11 @@ export type Project = {
   year: number;
   tags: string[];
   image: string;
-  url: string;
+  url?: string;
 };
 
-export const displayUrl = (url: string) => {
-  return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+export const displayUrl = (url?: string) => {
+  return url?.replace(/^https?:\/\//, '').replace(/\/$/, '');
 };
 
 export const projects: Project[] = [
@@ -26,5 +26,11 @@ export const projects: Project[] = [
     tags: ['React 19', 'Tailwind CSS', 'Accessibility', 'Storybook'],
     image: '/projects/whitehall-ui.png',
     url: 'https://dawidmakos.github.io/whitehall-ui/',
+  },
+  {
+    id: 'volcanicDocs',
+    year: 2022,
+    tags: ['Next.js', 'React', 'Contentful', 'Tailwind CSS'],
+    image: '/projects/volcanic-docs.png',
   },
 ];

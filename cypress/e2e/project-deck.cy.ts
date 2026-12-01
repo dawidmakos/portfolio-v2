@@ -49,6 +49,19 @@ describe('Project deck', () => {
     title().should('have.text', 'Whitehall-UI');
   });
 
+  it('keeps flipping after leaving the page and coming back', () => {
+    drag(-260);
+    title().should('have.text', 'Whitehall-UI');
+    cy.get("nav a[href='/en/about']").click();
+    cy.location('pathname').should('eq', '/en/about');
+    cy.get("nav a[href='/en/projects']").click();
+    cy.location('pathname').should('eq', '/en/projects');
+    title().should('have.text', 'Whitehall-UI');
+    drag(-260);
+    cy.location('pathname').should('eq', '/en/projects');
+    title().should('have.text', 'Volcanic CMS user guide');
+  });
+
   it("opens the front project's case study when its window is clicked", () => {
     front().click();
     cy.location('pathname').should('eq', '/en/projects/ecommerce');
