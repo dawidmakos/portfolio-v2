@@ -1,6 +1,20 @@
 import { useTranslations } from 'next-intl';
 import { PageTransition } from '@/components/layouts/page-transition';
+import { ExternalLink } from '@/components/ui/external-link';
+import { linkClasses, linkLabelClasses } from '@/components/ui/link-button';
+import { StrokeIcon } from '@/components/ui/stroke-icon';
+import { socials } from '@/features/about/about';
 import { ContactForm } from '@/features/contact/components/contact-form';
+
+const email = 'makosdawid@gmail.com';
+const mailto = `mailto:${email}`;
+const mailIcon = [
+  'M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10',
+  'M3 7l9 6l9 -6',
+];
+
+const { github, linkedin, instagram } = socials;
+const links = [github, linkedin, instagram];
 
 export default function ContactPage() {
   const t = useTranslations('Contact');
@@ -15,6 +29,25 @@ export default function ContactPage() {
           <p className="mt-6 max-w-[24ch] text-[clamp(21px,1.9vw,26px)] leading-snug">
             {t('intro')}
           </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a href={mailto} className={linkClasses}>
+              <StrokeIcon strokes={mailIcon} />
+              <span className={linkLabelClasses}>{email}</span>
+            </a>
+            <div className="flex flex-wrap items-center gap-4 sm:gap-x-6">
+              {links.map(({ href, label, icon }) => {
+                return (
+                  <ExternalLink
+                    key={href}
+                    href={href}
+                    icon={<StrokeIcon strokes={icon} />}
+                  >
+                    {label}
+                  </ExternalLink>
+                );
+              })}
+            </div>
+          </div>
         </div>
         <div className="motion-safe:animate-rise motion-safe:[animation-delay:100ms]">
           <ContactForm />

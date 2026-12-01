@@ -2,11 +2,14 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { ExternalLink } from '@/components/ui/external-link';
 import { LinkButton } from '@/components/ui/link-button';
-import { clearance, currently, education, links, photo } from '../about';
+import { StrokeIcon } from '@/components/ui/stroke-icon';
+import { clearance, currently, education, photo, socials } from '../about';
 import { currentMonth } from '../current-month';
 import { CareerTimeline } from './career-timeline';
 import { Hobbies } from './hobbies';
 import { Toolkit } from './toolkit';
+
+const { href, label, icon } = socials.github;
 
 const h2Classes =
   'font-display text-[clamp(34px,3.2vw,44px)] leading-none font-extrabold tracking-tight';
@@ -62,13 +65,9 @@ export const About = () => {
           </dl>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
             <LinkButton href="/contact">{t('cta')}</LinkButton>
-            {links.map(({ href, label }) => {
-              return (
-                <ExternalLink key={href} href={href}>
-                  {label}
-                </ExternalLink>
-              );
-            })}
+            <ExternalLink href={href} icon={<StrokeIcon strokes={icon} />}>
+              {label}
+            </ExternalLink>
           </div>
         </div>
         <div className="lg:pt-3">
