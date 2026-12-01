@@ -161,5 +161,11 @@
   },
   "Common": {
     "newTab": "otwiera się w nowej karcie"
+  },
+  "NotFound": {
+    "title": "Nie znaleziono strony",
+    "text": "Nie mogę znaleźć tej strony. Wróćmy na właściwą drogę.",
+    "cta": "Wróć na stronę główną",
+    "metaTitle": "Nie znaleziono strony | Dawid"
   }
 }

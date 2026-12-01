@@ -161,5 +161,11 @@
   },
   "Common": {
     "newTab": "opens in a new tab"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "I couldn't find that page. Let's get you back on track.",
+    "cta": "Back to home",
+    "metaTitle": "Page not found | Dawid"
   }
 }
