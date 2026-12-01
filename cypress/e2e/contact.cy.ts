@@ -9,7 +9,7 @@ const waitForHydration = () => {
 
 describe('Contact form', () => {
   beforeEach(() => {
-    cy.visit('/en/contact');
+    cy.visit('/contact');
     waitForHydration();
   });
 

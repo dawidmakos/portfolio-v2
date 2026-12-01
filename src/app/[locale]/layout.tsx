@@ -6,14 +6,15 @@ import { notFound } from 'next/navigation';
 import { locale as rootLocale } from 'next/root-params';
 import { Header } from '@/components/layouts/header';
 import { routing } from '@/i18n/routing';
+import { siteUrl } from '@/site';
 import '../globals.css';
 
 const themeScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}`;
 
-const jost = Jost({ variable: '--font-jost', subsets: ['latin', 'latin-ext'] });
+const jost = Jost({ variable: '--font-jost', subsets: ['latin'] });
 const anybody = Anybody({
   variable: '--font-anybody',
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   axes: ['wdth'],
 });
 
@@ -25,7 +26,12 @@ export const generateStaticParams = () => {
 
 export const generateMetadata = async () => {
   const t = await getTranslations('Metadata');
-  return { title: t('title'), description: t('description') };
+  return {
+    metadataBase: new URL(siteUrl),
+    title: t('title'),
+    description: t('description'),
+    twitter: { card: 'summary_large_image' },
+  };
 };
 
 export default async function RootLayout({

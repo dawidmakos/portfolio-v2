@@ -47,16 +47,17 @@ export const LocaleSwitcher = () => {
   const pathname = usePathname();
   const t = useTranslations('Header');
 
+  const code = locale.toUpperCase();
   const localeHref = (l: Locale) => getPathname({ href: pathname, locale: l });
   const ariaCurrent = (l: Locale) => (l === locale ? 'true' : undefined);
 
   return (
     <Menu.Root>
       <Menu.Trigger
-        aria-label={t('language', { current: NAMES[locale] })}
+        aria-label={t('language', { code, current: NAMES[locale] })}
         className="flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors hover:bg-fg/10 focus-visible:outline-2 focus-visible:outline-cta data-popup-open:bg-fg/10 lg:px-3 lg:py-2 lg:text-base"
       >
-        {locale.toUpperCase()}
+        {code}
         <Flag locale={locale} />
       </Menu.Trigger>
       <Menu.Portal>

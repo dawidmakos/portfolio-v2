@@ -1,5 +1,5 @@
 describe('Home', () => {
-  beforeEach(() => cy.visit('/en'));
+  beforeEach(() => cy.visit('/'));
 
   it('keeps the kinetic headline readable and animates its letters', () => {
     cy.get('h1 .sr-only').should('have.text', 'Front-end Engineer');
@@ -26,6 +26,6 @@ describe('Home', () => {
   it('is the hero only, and its pill opens the projects', () => {
     cy.get('main section').should('have.length', 1);
     cy.contains('main a', 'Projects').click();
-    cy.location('pathname').should('eq', '/en/projects');
+    cy.location('pathname').should('eq', '/projects');
   });
 });

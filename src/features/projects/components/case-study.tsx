@@ -84,7 +84,8 @@ export const CaseStudy = ({ project }: { project: Project }) => {
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 800px, 100vw"
-                preload
+                loading="eager"
+                fetchPriority="high"
                 className="object-cover object-top"
               />
             </div>

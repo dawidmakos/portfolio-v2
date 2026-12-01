@@ -30,7 +30,7 @@ describe('Kinetic titles do not re-wrap while the cursor sweeps over them', () =
   ].forEach(([w, h]) => {
     it(`the hero headline at ${w}px`, () => {
       cy.viewport(w, h);
-      cy.visit('/en');
+      cy.visit('/');
       sweep('main h1', w);
     });
   });
@@ -39,7 +39,7 @@ describe('Kinetic titles do not re-wrap while the cursor sweeps over them', () =
 describe('Hero headline', () => {
   it('does not shift the content under it while the cursor sweeps over it', () => {
     cy.viewport(1700, 900);
-    cy.visit('/en');
+    cy.visit('/');
     fontsReady();
     cy.wait(1200); // let the entrance animation finish before measuring
     cy.get('main h1').then(($h1) => {
@@ -64,9 +64,9 @@ describe('Logo', () => {
   [1440, 390].forEach((w) => {
     it(`does not nudge the header while hovered at ${w}px`, () => {
       cy.viewport(w, 844);
-      cy.visit('/en/contact');
+      cy.visit('/contact');
       fontsReady();
-      cy.get('header a[href="/en"]')
+      cy.get('header a[href="/"]')
         .first()
         .then(($logo) => {
           const { top: logoTop, height: logoHeight } =
