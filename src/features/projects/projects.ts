@@ -16,7 +16,7 @@ export const projects: Project[] = [
   {
     id: 'ecommerce',
     year: 2024,
-    tags: ['Next.js', 'i18n', 'Tailwind CSS'],
+    tags: ['Next.js', 'i18n', 'Tailwind CSS', 'Cypress'],
     image: '/projects/ecommerce.jpg',
     url: 'https://buy.signinapp.com/',
   },
