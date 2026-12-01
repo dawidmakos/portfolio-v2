@@ -23,11 +23,7 @@ export const sendMessage = async (
   if (!parsed) return { status: 'invalid', fields };
   const { name, email, message } = parsed;
 
-  const {
-    RESEND_API_KEY,
-    CONTACT_TO,
-    CONTACT_FROM = 'Portfolio <onboarding@resend.dev>',
-  } = process.env;
+  const { RESEND_API_KEY, CONTACT_TO, CONTACT_FROM } = process.env;
   if (!RESEND_API_KEY || !CONTACT_TO) {
     console.error(
       'Contact form is not configured: set RESEND_API_KEY and CONTACT_TO.',
@@ -36,7 +32,7 @@ export const sendMessage = async (
   }
 
   const { error } = await new Resend(RESEND_API_KEY).emails.send({
-    from: CONTACT_FROM,
+    from: CONTACT_FROM || 'Portfolio <onboarding@resend.dev>',
     to: CONTACT_TO,
     replyTo: email,
     subject: `Portfolio: message from ${name}`,
