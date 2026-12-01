@@ -10,6 +10,7 @@ type ExternalLinkProps = {
   href: string;
   button?: boolean;
   className?: string;
+  icon?: React.ReactNode;
   children: React.ReactNode;
 };
 
@@ -17,6 +18,7 @@ export const ExternalLink = ({
   href,
   button,
   className = '',
+  icon,
   children,
 }: ExternalLinkProps) => {
   const t = useTranslations('Common');
@@ -30,6 +32,7 @@ export const ExternalLink = ({
       rel="noopener noreferrer"
       className={`${variantClasses} ${className}`}
     >
+      {icon}
       <span className={labelClasses}>{children}</span>
       <svg
         aria-hidden
