@@ -21,14 +21,14 @@ export const projects: Project[] = [
     url: 'https://buy.signinapp.com/',
   },
   {
-    id: 'whitehallUi',
+    id: 'whitehall-ui',
     year: 2025,
     tags: ['React 19', 'Tailwind CSS', 'Accessibility', 'Storybook'],
     image: '/projects/whitehall-ui.png',
     url: 'https://dawidmakos.github.io/whitehall-ui/',
   },
   {
-    id: 'volcanicDocs',
+    id: 'volcanic-docs',
     year: 2022,
     tags: ['Next.js', 'React', 'Contentful', 'Tailwind CSS'],
     image: '/projects/volcanic-docs.png',

@@ -290,6 +290,7 @@ export const ProjectDeck = ({
     };
   };
   const cardShare = (i: number) => (i === current ? MORPH : 'none');
+  const imagePriority = (i: number) => (i === 0 ? 'high' : 'low');
   const shadeStyle = (i: number) => ({ opacity: slot(i).d });
   const onCardClick = (e: MouseEvent) => {
     if (engine.current?.wasDragged()) e.preventDefault();
@@ -419,6 +420,7 @@ export const ProjectDeck = ({
                       fill
                       sizes="(min-width: 1024px) 640px, 90vw"
                       loading="eager"
+                      fetchPriority={imagePriority(i)}
                       draggable={false}
                       className="object-cover object-top"
                     />

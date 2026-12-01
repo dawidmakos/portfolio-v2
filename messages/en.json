@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "title": "Dawid | Front-end Engineer",
+    "title": "Dawid Makos | Front-end Engineer",
     "description": "Front-end engineer building fluid, responsive and accessible interfaces."
   },
   "Nav": {
@@ -13,7 +13,7 @@
   "Header": {
     "homeLink": "damyco, home",
     "darkMode": "Dark mode",
-    "language": "Language: {current}. Change language"
+    "language": "{code}. Language: {current}. Change language"
   },
   "Home": {
     "title": "Front-end Engineer",
@@ -38,7 +38,7 @@
         "solution": "I built the sign-in and checkout flow in Next.js and Tailwind CSS, with inline validation that explains each error where it happens and an order summary that updates as choices change. The flow talks to the payment provider and our backend to take payments, create orders and report their status, in every supported language.",
         "role": "Front-end engineer"
       },
-      "whitehallUi": {
+      "whitehall-ui": {
         "title": "Whitehall-UI",
         "subtitle": "Component library",
         "description": "An open-source React 19 and Tailwind CSS 4 component library based on the GOV.UK Design System. Every component is built from design tokens and ships with keyboard and screen reader support. It is distributed both as an npm package and as a shadcn registry, and comes with a Storybook that includes a complete, working service journey.",
@@ -46,7 +46,7 @@
         "solution": "Whitehall-UI rebuilds its components for React 19 and Tailwind CSS 4 on top of design tokens, with keyboard and screen reader support in every component. Teams can install it from npm or copy components in through a shadcn registry, and the Storybook includes a complete, working service journey to start from.",
         "role": "Author"
       },
-      "volcanicDocs": {
+      "volcanic-docs": {
         "title": "Volcanic CMS user guide",
         "subtitle": "Documentation web app",
         "description": "A documentation web app for Volcanic, an internal CMS. Marketers write and organise the guide in Contentful, and the app builds its pages and the sidebar navigation, grouped by section, from that content. It also has a light and dark theme switch.",
@@ -174,6 +174,6 @@
     "title": "Page not found",
     "text": "I couldn't find that page. Let's get you back on track.",
     "cta": "Back to home",
-    "metaTitle": "Page not found | Dawid"
+    "metaTitle": "Page not found | Dawid Makos"
   }
 }

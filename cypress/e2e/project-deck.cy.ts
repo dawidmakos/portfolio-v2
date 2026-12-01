@@ -23,7 +23,7 @@ describe('Project deck', () => {
 
   beforeEach(() => {
     cy.viewport(1440, 900);
-    cy.visit('/en/projects');
+    cy.visit('/projects');
     front().should('have.attr', 'style').and('contain', 'opacity');
   });
 
@@ -31,12 +31,12 @@ describe('Project deck', () => {
     title().should('have.text', 'E-commerce platform');
     drag(-260);
     title().should('have.text', 'Whitehall-UI');
-    front().should('have.attr', 'href', '/en/projects/whitehallUi');
+    front().should('have.attr', 'href', '/projects/whitehall-ui');
   });
 
   it('springs back after a short drag and stays on the page', () => {
     drag(-50);
-    cy.location('pathname').should('eq', '/en/projects');
+    cy.location('pathname').should('eq', '/projects');
     title().should('have.text', 'E-commerce platform');
   });
 
@@ -52,19 +52,19 @@ describe('Project deck', () => {
   it('keeps flipping after leaving the page and coming back', () => {
     drag(-260);
     title().should('have.text', 'Whitehall-UI');
-    cy.get("nav a[href='/en/about']").click();
-    cy.location('pathname').should('eq', '/en/about');
-    cy.get("nav a[href='/en/projects']").click();
-    cy.location('pathname').should('eq', '/en/projects');
+    cy.get("nav a[href='/about']").click();
+    cy.location('pathname').should('eq', '/about');
+    cy.get("nav a[href='/projects']").click();
+    cy.location('pathname').should('eq', '/projects');
     title().should('have.text', 'Whitehall-UI');
     drag(-260);
-    cy.location('pathname').should('eq', '/en/projects');
+    cy.location('pathname').should('eq', '/projects');
     title().should('have.text', 'Volcanic CMS user guide');
   });
 
   it("opens the front project's case study when its window is clicked", () => {
     front().click();
-    cy.location('pathname').should('eq', '/en/projects/ecommerce');
+    cy.location('pathname').should('eq', '/projects/ecommerce');
     cy.get('h1').filter(':visible').should('have.text', 'E-commerce platform');
   });
 });

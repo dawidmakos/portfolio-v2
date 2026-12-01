@@ -1,6 +1,17 @@
 import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 import { PageTransition } from '@/components/layouts/page-transition';
 import { ProjectDeck } from '@/features/projects/components/project-deck';
+import { pageMetadata } from '@/site';
+
+export const generateMetadata = async () => {
+  const t = await getTranslations('Projects');
+  return pageMetadata({
+    href: '/projects',
+    title: t('title'),
+    description: t('intro'),
+  });
+};
 
 export default function ProjectsPage() {
   const t = useTranslations('Projects');

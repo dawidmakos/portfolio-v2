@@ -1,10 +1,21 @@
 import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 import { PageTransition } from '@/components/layouts/page-transition';
 import { ExternalLink } from '@/components/ui/external-link';
 import { linkClasses, linkLabelClasses } from '@/components/ui/link-button';
 import { StrokeIcon } from '@/components/ui/stroke-icon';
 import { socials } from '@/features/about/about';
 import { ContactForm } from '@/features/contact/components/contact-form';
+import { pageMetadata } from '@/site';
+
+export const generateMetadata = async () => {
+  const t = await getTranslations('Contact');
+  return pageMetadata({
+    href: '/contact',
+    title: t('title'),
+    description: t('intro'),
+  });
+};
 
 const email = 'makosdawid@gmail.com';
 const mailto = `mailto:${email}`;
