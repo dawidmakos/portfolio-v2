@@ -13,6 +13,7 @@ const stepWidths = new WeakMap<HTMLElement, number[]>();
 // 0 = narrowest and lightest, 1 = widest and heaviest. Text is laid out (and server-rendered) at REST.
 const REST = 0.5;
 const STEPS = 50;
+const SAMPLES = 5;
 const variation = (k: number) => {
   const q = Math.round(k * STEPS) / STEPS;
   return `"wdth" ${(60 + 90 * q).toFixed(1)}, "wght" ${Math.round(300 + 600 * q)}`;
@@ -23,7 +24,7 @@ const frame = (t: number) => {
     running = false;
     return;
   }
-  const els = [...letters];
+  const els = [...letters].filter((el) => el.checkVisibility());
   const reach = innerWidth * 0.28;
   const ks = els.map((el) => {
     const r = drawn.get(el)?.rect;
@@ -62,24 +63,15 @@ const frame = (t: number) => {
   });
   const rects = els.map((el) => el.getBoundingClientRect());
   const laid = els.map((el, n) => {
-    const width = rects[n].width / (drawn.get(el)?.scale ?? 1);
-    const table = stepWidths.get(el) ?? [];
-    if (live[n]) table[Math.round(ks[n] * STEPS)] = width;
-    stepWidths.set(el, table);
-    return width;
+    return rects[n].width / (drawn.get(el)?.scale ?? 1);
   });
   const wanted = els.map((el, n) => {
-    if (!live[n]) return laid[n];
-    const exact = ks[n] * STEPS;
-    const table = stepWidths.get(el)!;
-    const low = table[Math.floor(exact)];
-    const high = table[Math.ceil(exact)];
-    if (low !== undefined && high !== undefined)
-      return low + (high - low) * (exact - Math.floor(exact));
-    return (
-      (laid[n] * (60 + (90 * exact) / STEPS)) /
-      (60 + (90 * Math.round(exact)) / STEPS)
-    );
+    const exact = ks[n] * SAMPLES;
+    const table = stepWidths.get(el);
+    const low = table?.[Math.floor(exact)];
+    const high = table?.[Math.ceil(exact)];
+    if (!live[n] || low === undefined || high === undefined) return laid[n];
+    return low + (high - low) * (exact - Math.floor(exact));
   });
   words.forEach((ns) => {
     const total = ns.reduce((sum, n) => sum + laid[n] - wanted[n], 0);
@@ -129,10 +121,26 @@ export const KineticText = ({ text }: { text: string }) => {
       box.style.whiteSpace = '';
       gaps.forEach((gap) => (gap.style.display = ''));
       words.forEach((word) => (word.style.width = ''));
-      own.forEach((el) => {
-        el.style.fontVariationSettings = '';
-        stepWidths.delete(el);
+      own.forEach((el) => (el.style.fontVariationSettings = ''));
+      const probe = document.createElement('span');
+      probe.style.cssText = 'position:absolute;visibility:hidden';
+      const cells = [...new Set(text)].map((char) => {
+        const row = [...Array(SAMPLES + 1)].map((_, s) => {
+          const cell = probe.appendChild(document.createElement('span'));
+          cell.style.cssText = `display:inline-block;font-variation-settings:${variation(s / SAMPLES)}`;
+          cell.textContent = char;
+          return cell;
+        });
+        return [char, row] as const;
       });
+      box.append(probe);
+      const table = new Map(
+        cells.map(([char, row]) => {
+          return [char, row.map((cell) => cell.getBoundingClientRect().width)];
+        }),
+      );
+      probe.remove();
+      own.forEach((el) => stepWidths.set(el, table.get(el.textContent!)!));
       const tops = words.map((word) => word.offsetTop);
       const widths = words.map((word) => word.getBoundingClientRect().width);
       words.forEach((word, w) => (word.style.width = `${widths[w]}px`));
