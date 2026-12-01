@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { Anybody, Jost } from 'next/font/google';
@@ -45,6 +46,7 @@ export default async function RootLayout({
             </main>
           </div>
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );
