@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { LIMITS, parseMessage } from './validate.ts';
+
+const form = (fields: Record<string, string>) => {
+  const data = new FormData();
+  for (const [key, value] of Object.entries(fields)) data.set(key, value);
+  return data;
+};
+
+const valid = { name: 'Ada', email: 'ada@example.com', message: 'Hi!' };
+
+test('accepts a complete message and trims it', () => {
+  assert.deepEqual(parseMessage(form({ ...valid, name: '  Ada  ' })), valid);
+});
+
+test('rejects missing or blank fields', () => {
+  assert.equal(parseMessage(form({ ...valid, name: '   ' })), null);
+  assert.equal(
+    parseMessage(form({ name: 'Ada', email: 'ada@example.com' })),
+    null,
+  );
+});
+
+test('rejects a malformed email', () => {
+  assert.equal(parseMessage(form({ ...valid, email: 'ada@example' })), null);
+  assert.equal(
+    parseMessage(form({ ...valid, email: 'ada example.com' })),
+    null,
+  );
+});
+
+test('rejects fields over their limit', () => {
+  assert.equal(
+    parseMessage(form({ ...valid, message: 'x'.repeat(LIMITS.message + 1) })),
+    null,
+  );
+  assert.ok(
+    parseMessage(form({ ...valid, message: 'x'.repeat(LIMITS.message) })),
+  );
+});

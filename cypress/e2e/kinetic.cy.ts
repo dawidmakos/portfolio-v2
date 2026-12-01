@@ -1,0 +1,97 @@
+// Letters widen under the cursor; words must keep their width so big titles never re-wrap mid-hover.
+// Measure only once the display font has loaded; the fallback font wraps differently.
+const fontsReady = () => {
+  return cy.document().its('fonts.status').should('eq', 'loaded');
+};
+
+const sweep = (selector: string, w: number) => {
+  return fontsReady()
+    .then(() => cy.get(selector))
+    .each(($title) => {
+      const { top, height } = $title[0].getBoundingClientRect();
+      for (let x = 10; x < w; x += w / 8) {
+        cy.window().trigger('pointermove', {
+          clientX: x,
+          clientY: top + height / 2,
+        });
+        cy.wait(120);
+        cy.wrap($title).should(($t) => {
+          expect($t[0].getBoundingClientRect().height).to.be.closeTo(height, 2);
+        });
+      }
+    });
+};
+
+describe('Kinetic titles do not re-wrap while the cursor sweeps over them', () => {
+  [
+    [1440, 900],
+    [1024, 768],
+    [390, 844],
+  ].forEach(([w, h]) => {
+    it(`the hero headline at ${w}px`, () => {
+      cy.viewport(w, h);
+      cy.visit('/en');
+      sweep('main h1', w);
+    });
+  });
+});
+
+describe('Hero headline', () => {
+  it('does not shift the content under it while the cursor sweeps over it', () => {
+    cy.viewport(1700, 900);
+    cy.visit('/en');
+    fontsReady();
+    cy.wait(1200); // let the entrance animation finish before measuring
+    cy.get('main h1').then(($h1) => {
+      const row = Cypress.$($h1[0].parentElement!.nextElementSibling!);
+      const { top: rowTop } = row[0].getBoundingClientRect();
+      const { top, height } = $h1[0].getBoundingClientRect();
+      for (let x = 10; x < 1700; x += 1700 / 8) {
+        cy.window().trigger('pointermove', {
+          clientX: x,
+          clientY: top + height / 4,
+        });
+        cy.wait(120);
+        cy.wrap(row).should(($row) => {
+          expect($row[0].getBoundingClientRect().top).to.be.closeTo(rowTop, 1);
+        });
+      }
+    });
+  });
+});
+
+describe('Logo', () => {
+  [1440, 390].forEach((w) => {
+    it(`does not nudge the header while hovered at ${w}px`, () => {
+      cy.viewport(w, 844);
+      cy.visit('/en/contact');
+      fontsReady();
+      cy.get('header a[href="/en"]')
+        .first()
+        .then(($logo) => {
+          const { top: logoTop, height: logoHeight } =
+            $logo[0].getBoundingClientRect();
+          const { left: navLeft, top: navTop } =
+            Cypress.$('header nav')[0].getBoundingClientRect();
+          for (let x = 0; x < 300; x += 50) {
+            cy.window().trigger('pointermove', {
+              clientX: x,
+              clientY: logoTop + logoHeight / 2,
+            });
+            cy.wait(120);
+            cy.get('header nav').should(($n) => {
+              const { left, top } = $n[0].getBoundingClientRect();
+              expect(left).to.be.closeTo(navLeft, 1);
+              expect(top).to.be.closeTo(navTop, 1);
+            });
+            cy.wrap($logo).should(($l) => {
+              expect($l[0].getBoundingClientRect().height).to.be.closeTo(
+                logoHeight,
+                1,
+              );
+            });
+          }
+        });
+    });
+  });
+});

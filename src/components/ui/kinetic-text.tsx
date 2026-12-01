@@ -1,0 +1,188 @@
+'use client';
+
+import { Fragment, useEffect, useRef } from 'react';
+
+// One loop and one pointer listener drive every KineticText on the page.
+const letters = new Set<HTMLElement>();
+let pointer: { x: number; y: number } | null = null;
+let running = false;
+let listening = false;
+const drawn = new WeakMap<HTMLElement, { rect: DOMRect; scale: number }>();
+const stepWidths = new WeakMap<HTMLElement, number[]>();
+
+// 0 = narrowest and lightest, 1 = widest and heaviest. Text is laid out (and server-rendered) at REST.
+const REST = 0.5;
+const STEPS = 50;
+const variation = (k: number) => {
+  const q = Math.round(k * STEPS) / STEPS;
+  return `"wdth" ${(60 + 90 * q).toFixed(1)}, "wght" ${Math.round(300 + 600 * q)}`;
+};
+
+const frame = (t: number) => {
+  if (!letters.size) {
+    running = false;
+    return;
+  }
+  const els = [...letters];
+  const reach = innerWidth * 0.28;
+  const ks = els.map((el) => {
+    const r = drawn.get(el)?.rect;
+    const wave =
+      ((Math.sin(t / 900 - Number(el.dataset.i) * 0.45) + 1) / 2) * 0.7;
+    const near =
+      pointer && r
+        ? Math.max(
+            0,
+            1 -
+              Math.hypot(
+                pointer.x - (r.left + r.width / 2),
+                pointer.y - (r.top + r.height / 2),
+              ) /
+                reach,
+          )
+        : 0;
+    return Math.max(wave, near * 0.6);
+  });
+  const words = new Map<Element | null, number[]>();
+  els.forEach((el, n) => {
+    const word = words.get(el.parentElement);
+    if (word) word.push(n);
+    else words.set(el.parentElement, [n]);
+  });
+  words.forEach((ns) => {
+    const shift = REST - ns.reduce((sum, n) => sum + ks[n], 0) / ns.length;
+    ns.forEach((n) => (ks[n] = Math.min(1, Math.max(0, ks[n] + shift))));
+  });
+  const live = els.map((el) => {
+    const r = drawn.get(el)?.rect;
+    return !r || (r.bottom >= 0 && r.top <= innerHeight);
+  });
+  els.forEach((el, n) => {
+    if (live[n]) el.style.fontVariationSettings = variation(ks[n]);
+  });
+  const rects = els.map((el) => el.getBoundingClientRect());
+  const laid = els.map((el, n) => {
+    const width = rects[n].width / (drawn.get(el)?.scale ?? 1);
+    const table = stepWidths.get(el) ?? [];
+    if (live[n]) table[Math.round(ks[n] * STEPS)] = width;
+    stepWidths.set(el, table);
+    return width;
+  });
+  const wanted = els.map((el, n) => {
+    if (!live[n]) return laid[n];
+    const exact = ks[n] * STEPS;
+    const table = stepWidths.get(el)!;
+    const low = table[Math.floor(exact)];
+    const high = table[Math.ceil(exact)];
+    if (low !== undefined && high !== undefined)
+      return low + (high - low) * (exact - Math.floor(exact));
+    return (
+      (laid[n] * (60 + (90 * exact) / STEPS)) /
+      (60 + (90 * Math.round(exact)) / STEPS)
+    );
+  });
+  words.forEach((ns) => {
+    const total = ns.reduce((sum, n) => sum + laid[n] - wanted[n], 0);
+    let dx = total / 2;
+    ns.forEach((n) => {
+      const scale = wanted[n] / laid[n];
+      drawn.set(els[n], { rect: rects[n], scale });
+      els[n].style.transform =
+        `translateX(${dx.toFixed(2)}px) scaleX(${scale.toFixed(4)})`;
+      dx += wanted[n] - laid[n];
+    });
+  });
+  requestAnimationFrame(frame);
+};
+
+const restStyle = { fontVariationSettings: variation(REST) };
+
+const start = () => {
+  if (!listening) {
+    listening = true;
+    addEventListener(
+      'pointermove',
+      ({ clientX, clientY }) => (pointer = { x: clientX, y: clientY }),
+    );
+    document.documentElement.addEventListener(
+      'pointerleave',
+      () => (pointer = null),
+    );
+  }
+  if (!running) {
+    running = true;
+    requestAnimationFrame(frame);
+  }
+};
+
+export const KineticText = ({ text }: { text: string }) => {
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const box = ref.current;
+    if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const own = [...box.querySelectorAll<HTMLElement>('[data-i]')];
+    const words = [...box.querySelectorAll<HTMLElement>('[data-word]')];
+    const gaps = [...box.querySelectorAll<HTMLElement>('[data-gap]')];
+
+    const lockLines = () => {
+      box.style.whiteSpace = '';
+      gaps.forEach((gap) => (gap.style.display = ''));
+      words.forEach((word) => (word.style.width = ''));
+      own.forEach((el) => {
+        el.style.fontVariationSettings = '';
+        stepWidths.delete(el);
+      });
+      const tops = words.map((word) => word.offsetTop);
+      const widths = words.map((word) => word.getBoundingClientRect().width);
+      words.forEach((word, w) => (word.style.width = `${widths[w]}px`));
+      gaps.forEach(
+        (gap, g) => (gap.style.display = tops[g + 1] > tops[g] ? 'block' : ''),
+      );
+      box.style.whiteSpace = 'nowrap';
+    };
+    document.fonts.ready.then(lockLines);
+    addEventListener('resize', lockLines);
+
+    own.forEach((el) => letters.add(el));
+    start();
+    return () => {
+      removeEventListener('resize', lockLines);
+      own.forEach((el) => letters.delete(el));
+    };
+  }, [text]);
+
+  let n = 0;
+  const words = text
+    .split(' ')
+    .map((word) => [...word].map((char) => ({ char, i: n++ })));
+  const gap = (w: number) => w > 0 && <span data-gap> </span>;
+
+  return (
+    <span>
+      <span className="sr-only">{text}</span>
+      <span ref={ref} aria-hidden style={restStyle}>
+        {words.map((chars, w) => {
+          return (
+            <Fragment key={w}>
+              {gap(w)}
+              <span data-word className="inline-flex justify-center">
+                {chars.map(({ char, i }) => {
+                  return (
+                    <span
+                      key={i}
+                      data-i={i}
+                      className="inline-block origin-left"
+                    >
+                      {char}
+                    </span>
+                  );
+                })}
+              </span>
+            </Fragment>
+          );
+        })}
+      </span>
+    </span>
+  );
+};

@@ -1,0 +1,157 @@
+{
+  "Metadata": {
+    "title": "Dawid | Front-end Engineer",
+    "description": "Front-end engineer building fluid, responsive and accessible interfaces."
+  },
+  "Nav": {
+    "label": "Main",
+    "home": "Home",
+    "projects": "Projects",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "Header": {
+    "homeLink": "damyco, home",
+    "darkMode": "Dark mode",
+    "language": "Language: {current}. Change language"
+  },
+  "Home": {
+    "title": "Front-end Engineer",
+    "tagline": "<lead>Enhancing the web,</lead> <px>one pixel at a time</px>",
+    "cta": "Projects"
+  },
+  "Projects": {
+    "title": "Projects",
+    "intro": "A few things I have designed, built and shipped.",
+    "cta": "Read case study",
+    "demo": "Live demo",
+    "back": "All projects",
+    "overviewTitle": "Overview",
+    "challengeTitle": "The challenge",
+    "solutionTitle": "What I built",
+    "items": {
+      "ecommerce": {
+        "title": "E-commerce platform",
+        "subtitle": "Sign In App",
+        "description": "A fully accessible sign-in and checkout experience for an e-commerce platform. It handles complex form validation with clear, inline feedback, shows a live order summary, and guides users through a multi-page purchase flow. Integrated with the payment provider and our backend for secure payments, order creation, and status updates.",
+        "challenge": "Buying a subscription meant choosing a plan, configuring it and paying, across several steps. Every step had to make clear what went wrong and what comes next, and work just as well with a keyboard or a screen reader.",
+        "solution": "I built the sign-in and checkout flow in Next.js and Tailwind CSS, with inline validation that explains each error where it happens and an order summary that updates as choices change. The flow talks to the payment provider and our backend to take payments, create orders and report their status, in every supported language.",
+        "role": "Front-end engineer"
+      },
+      "whitehallUi": {
+        "title": "Whitehall-UI",
+        "subtitle": "Component library",
+        "description": "An open-source React 19 and Tailwind CSS 4 component library based on the GOV.UK Design System. Every component is built from design tokens and ships with keyboard and screen reader support. It is distributed both as an npm package and as a shadcn registry, and comes with a Storybook that includes a complete, working service journey.",
+        "challenge": "The GOV.UK Design System is the standard for accessible public services, but its official implementation is not built for React and Tailwind CSS projects.",
+        "solution": "Whitehall-UI rebuilds its components for React 19 and Tailwind CSS 4 on top of design tokens, with keyboard and screen reader support in every component. Teams can install it from npm or copy components in through a shadcn registry, and the Storybook includes a complete, working service journey to start from.",
+        "role": "Author"
+      }
+    },
+    "count": "{current} / {total}",
+    "role": "Role",
+    "year": "Year",
+    "builtWith": "Built with",
+    "previous": "Previous project",
+    "next": "Next project",
+    "dragHint": "Drag the window or use the arrow keys to flip through"
+  },
+  "Contact": {
+    "title": "Contact",
+    "intro": "Have a project in mind or just want to say hi? Send me a message and I will get back to you.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "errors": {
+      "required": "This field is required.",
+      "invalidEmail": "Enter a valid email address."
+    },
+    "status": {
+      "sent": "Thanks! Your message is on its way.",
+      "invalid": "Please check the form and try again.",
+      "error": "Something went wrong. Please try again later."
+    },
+    "newMessage": "New message",
+    "to": "To",
+    "sendAnother": "Send another"
+  },
+  "About": {
+    "title": "About me",
+    "name": "Dawid Makos",
+    "role": "Front-end Engineer",
+    "currently": "Currently",
+    "education": "Education",
+    "clearance": "Security clearance",
+    "intro1": "I'm a front-end engineer. I build web apps in TypeScript, React and Next.js, from shared component libraries to checkout and payment flows, and I make sure they work with a keyboard and a screen reader. Lately I've been going further down the stack too, building full-stack apps from the database up.",
+    "intro2": "I've led a website migration from Nuxt to Next.js in five languages, shipped Flutter apps for Android and iOS, and I help set engineering standards, down to the linting and commit rules. Before engineering I worked in e-commerce and digital marketing, handling technical SEO, building HubSpot landing pages and email workflows, and turning Google Analytics reports into changes to the site. Later I moved into product, writing specs and user stories. AI-assisted workflows are a normal part of how I build now, and I keep experimenting with them to find what actually saves time.",
+    "experienceTitle": "Experience",
+    "present": "Present",
+    "experience": {
+      "nec": {
+        "role": "Software Developer",
+        "summary": "I build and maintain front-end applications in TypeScript, React and Next.js, including reusable components that follow Government Digital Service (GDS) standards, documented in Storybook and tested with Jest and Playwright. I deliver features and fixes across several repositories, from money input components and payment workflows to the shared component library. I help define company-wide engineering standards and the tooling behind them, such as linting, formatting, commit conventions and Git hooks, and I've guided a junior developer on the team. With QA and business analysts, I refine tickets before development and make sure WCAG and GDS accessibility requirements are part of them."
+      },
+      "signInApp": {
+        "role": "Frontend Software Engineer",
+        "summary": "I architected and led the migration of the company website from Vue/Nuxt to React and Next.js (App Router), with i18n across five languages and Prismic as a headless CMS to make content easier to manage and the site faster. I built features in Vue and React for the website and the SPA portal, used by thousands of people, and cross-platform Flutter apps for Android, iOS and the web. I also maintained two kiosk apps for iPad and Android tablets, shipping fixes, new features and performance improvements. I worked closely with designers and back-end engineers, and proposed and led the team's move from Scrum to Scrumban to reduce workflow bottlenecks."
+      },
+      "reed": {
+        "role": "Product Executive",
+        "summary": "I managed new website builds from brief to launch: writing specifications, prioritising the backlog, and turning business requirements into features, user stories and acceptance criteria, then testing against them. I worked with the agencies that built our sites and with teams across Reed, used analytics and customer feedback to spot improvements, and tracked and reported on how our digital products performed. I was the internal expert on the product and worked day to day in Contentful."
+      },
+      "doterra": {
+        "role": "Web Content Specialist",
+        "summary": "I developed web features in HTML, CSS and JavaScript on Crownpeak and Hybris for pan-European, multilingual e-commerce sites, and coordinated testing and launches with the IT and development teams."
+      },
+      "igus": {
+        "role": "E-commerce & Web Specialist",
+        "summary": "I managed products, stock and pricing on the e-commerce site through the company's custom-built CMS and worked on improving its UX. I built custom pages in HTML, CSS and JavaScript, designed and developed responsive WordPress blog and press sites, and created graphics, ads and UI components in Photoshop and Adobe XD. I also looked after technical SEO, structured data, image optimisation and broken links, built landing pages, forms and email workflows in HubSpot, and turned Google Analytics and Data Studio reports into recommendations for the site."
+      }
+    },
+    "toolkitTitle": "Toolkit",
+    "toolkitHint": "Drag anything. Hover to trace it back.",
+    "toolkit": {
+      "core": "Core",
+      "ui": "UI and design systems",
+      "data": "Data and back end",
+      "content": "Content management",
+      "testing": "Testing and accessibility",
+      "marketing": "Digital marketing"
+    },
+    "sideTitle": "Outside work",
+    "sideIntro": "Away from the desk I <lift>lift</lift>, <cook>cook</cook> and <travel>travel</travel> whenever I can. I'm a big <cats>cat</cats> person, a <games>gamer</games> and have a growing interest in <fungi>mycology</fungi>.",
+    "hobbies": {
+      "lift": {
+        "title": "Lifting",
+        "text": "Strength training is how I switch off after a day at the screen."
+      },
+      "cook": {
+        "title": "Cooking",
+        "text": "I cook from scratch and like recreating dishes from places I've travelled to."
+      },
+      "travel": {
+        "title": "Travel",
+        "text": "Somewhere new whenever I can, with plenty of walking and eating."
+      },
+      "cats": {
+        "title": "Cats",
+        "text": "A big cat person. Ask me about them at your own risk."
+      },
+      "games": {
+        "title": "Gaming",
+        "text": "Games are where I first noticed how much good interface design matters."
+      },
+      "fungi": {
+        "title": "Mycology",
+        "text": "A growing interest in fungi: spotting them on walks and reading about how they grow."
+      }
+    },
+    "cta": "Get in touch",
+    "productAndWeb": "Product and web",
+    "engineering": "Engineering"
+  },
+  "Common": {
+    "newTab": "opens in a new tab"
+  }
+}

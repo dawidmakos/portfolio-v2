@@ -1,0 +1,425 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+import Image from 'next/image';
+import {
+  type MouseEvent,
+  useEffect,
+  useRef,
+  useState,
+  ViewTransition,
+} from 'react';
+import { BrowserWindow } from '@/components/ui/browser-window';
+import { ExternalLink } from '@/components/ui/external-link';
+import { LinkButton } from '@/components/ui/link-button';
+import { Link } from '@/i18n/navigation';
+import { displayUrl, type Project, projects } from '../projects';
+
+type Pose = { x: number; y: number; r: number; s: number; d: number };
+const KEYS = ['x', 'y', 'r', 's', 'd'] as const;
+const MORPH = { 'nav-forward': 'morph', default: 'none' };
+
+const slot = (n: number): Pose => {
+  return n === 0
+    ? { x: 0, y: 0, r: 0, s: 1, d: 0 }
+    : { x: 34 * n, y: -30 * n, r: 4 * n, s: 1 - 0.06 * n, d: 0.42 };
+};
+const toTransform = ({ x, y, r, s }: Pose) => {
+  return `translate(${x}px, ${y}px) rotate(${r}deg) scale(${s})`;
+};
+
+const createDeck = (
+  deck: HTMLElement,
+  els: HTMLElement[],
+  onOrder: (order: number[]) => void,
+) => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cards = els.map((el, i) => {
+    return {
+      el,
+      i,
+      s: slot(i),
+      v: { x: 0, y: 0, r: 0, s: 0, d: 0 },
+      t: slot(i),
+      held: false,
+    };
+  });
+  type Card = (typeof cards)[number];
+  let order = cards.slice();
+  let raf = 0;
+  let last = 0;
+  let pending = false;
+  let dragged = false;
+  let drag: {
+    c: Card;
+    x0: number;
+    y0: number;
+    samples: [number, number][];
+  } | null = null;
+
+  const paint = ({ el, s }: Card) => {
+    el.style.transform = toTransform(s);
+    el.style.opacity = String(
+      Math.max(0, 1 - Math.max(0, Math.abs(s.x) - 220) / 300),
+    );
+    (el.lastElementChild as HTMLElement).style.opacity = String(s.d);
+  };
+
+  const frame = (now: number) => {
+    const dt = Math.min(0.032, (now - last) / 1000);
+    last = now;
+    let moving = false;
+    for (const c of cards) {
+      for (const k of KEYS) {
+        if (c.held && (k === 'x' || k === 'y' || k === 'r')) continue;
+        c.v[k] += (260 * (c.t[k] - c.s[k]) - 24 * c.v[k]) * dt;
+        c.s[k] += c.v[k] * dt;
+        const eps = k === 's' || k === 'd' ? 0.0005 : 0.05;
+        if (Math.abs(c.t[k] - c.s[k]) > eps || Math.abs(c.v[k]) > eps) {
+          moving = true;
+        } else {
+          c.s[k] = c.t[k];
+          c.v[k] = 0;
+        }
+      }
+      paint(c);
+    }
+    raf = moving || drag ? requestAnimationFrame(frame) : 0;
+  };
+
+  const kick = () => {
+    if (still) {
+      for (const c of cards) {
+        if (!c.held) c.s = { ...c.t };
+        paint(c);
+      }
+    } else if (!raf) {
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+  };
+
+  const restack = () => {
+    order.forEach((c, n) => {
+      if (!c.held) c.t = slot(n);
+    });
+    onOrder(order.map(({ i }) => i));
+    kick();
+  };
+
+  const next = (dir = -1) => {
+    if (pending) return;
+    const c = order[0];
+    c.t = { ...c.t, x: dir * 760, y: 40, r: dir * 16 };
+    kick();
+    pending = true;
+    setTimeout(
+      () => {
+        pending = false;
+        order = [...order.slice(1), c];
+        restack();
+      },
+      still ? 0 : 200,
+    );
+  };
+
+  const prev = () => {
+    if (pending) return;
+    const c = order[order.length - 1];
+    if (!still) c.s = { ...c.s, x: 760, r: 16 };
+    order = [c, ...order.slice(0, -1)];
+    restack();
+  };
+
+  const down = ({
+    button,
+    target,
+    clientX,
+    clientY,
+    timeStamp,
+  }: PointerEvent) => {
+    const c = order[0];
+    dragged = false;
+    if (button !== 0 || pending || !c.el.contains(target as Node)) return;
+    c.held = true;
+    drag = {
+      c,
+      x0: clientX - c.s.x,
+      y0: clientY - c.s.y,
+      samples: [[timeStamp, clientX]],
+    };
+    kick();
+  };
+
+  const move = ({ clientX, clientY, timeStamp }: PointerEvent) => {
+    if (!drag) return;
+    const { c, samples, x0, y0 } = drag;
+    c.s = {
+      ...c.s,
+      x: clientX - x0,
+      y: (clientY - y0) * 0.35,
+      r: (clientX - x0) * 0.035,
+    };
+    if (Math.abs(c.s.x) > 4) dragged = true;
+    samples.push([timeStamp, clientX]);
+    if (samples.length > 5) samples.shift();
+    if (still) paint(c);
+  };
+
+  const up = () => {
+    if (!drag) return;
+    const { c, samples } = drag;
+    drag = null;
+    c.held = false;
+    const [t0, x0] = samples[0];
+    const [t1, x1] = samples[samples.length - 1];
+    const vx = (x1 - x0) / Math.max(1, t1 - t0);
+    const { x } = c.s;
+    c.v = { ...c.v, x: vx * 1000, r: vx * 30 };
+    if (Math.abs(x) > 140 || (Math.abs(vx) > 0.6 && Math.abs(x) > 30))
+      next(Math.sign(x));
+    else restack();
+  };
+
+  deck.addEventListener('pointerdown', down);
+  addEventListener('pointermove', move);
+  addEventListener('pointerup', up);
+  addEventListener('pointercancel', up);
+  cards.forEach(paint);
+
+  return {
+    next,
+    prev,
+    wasDragged: () => dragged,
+    destroy() {
+      cancelAnimationFrame(raf);
+      deck.removeEventListener('pointerdown', down);
+      removeEventListener('pointermove', move);
+      removeEventListener('pointerup', up);
+      removeEventListener('pointercancel', up);
+    },
+  };
+};
+
+export const ProjectDeck = ({
+  titleAs: Title = 'h3',
+}: {
+  titleAs?: 'h2' | 'h3';
+}) => {
+  const t = useTranslations('Projects');
+  const [order, setOrder] = useState(() => projects.map((_, i) => i));
+  const sectionRef = useRef<HTMLElement>(null);
+  const deckRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<HTMLAnchorElement[]>([]);
+  const engine = useRef<ReturnType<typeof createDeck>>(null);
+  const refocus = useRef(false);
+
+  useEffect(() => {
+    engine.current = createDeck(deckRef.current!, cardRefs.current, setOrder);
+    const onKey = ({
+      key,
+      altKey,
+      ctrlKey,
+      metaKey,
+      shiftKey,
+    }: KeyboardEvent) => {
+      if (key !== 'ArrowRight' && key !== 'ArrowLeft') return;
+      if (altKey || ctrlKey || metaKey || shiftKey) return;
+      const active = document.activeElement;
+      if (active !== document.body && !sectionRef.current!.contains(active))
+        return;
+      refocus.current = deckRef.current!.contains(active);
+      if (key === 'ArrowRight') engine.current?.next();
+      else engine.current?.prev();
+    };
+    addEventListener('keydown', onKey);
+    return () => {
+      removeEventListener('keydown', onKey);
+      engine.current?.destroy();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (refocus.current) cardRefs.current[order[0]]?.focus();
+    refocus.current = false;
+  }, [order]);
+
+  const current = order[0];
+  const { id: currentId } = projects[current];
+
+  const count = (i: number) => {
+    return t('count', { current: i + 1, total: projects.length });
+  };
+  const facts = (i: number) => {
+    const { id, year, tags } = projects[i];
+    return [
+      [t('role'), t(`items.${id}.role`)],
+      [t('year'), year],
+      [t('builtWith'), tags.join(', ')],
+    ];
+  };
+  const panelClasses = (i: number) => {
+    return i === current ? 'motion-safe:animate-swap' : 'invisible';
+  };
+  const showPrev = () => engine.current?.prev();
+  const showNext = () => engine.current?.next();
+
+  const cardRef = (i: number) => {
+    return (el: HTMLAnchorElement | null) => {
+      if (el) cardRefs.current[i] = el;
+    };
+  };
+  const cardLabel = (id: Project['id']) => {
+    return `${t(`items.${id}.title`)}, ${t('cta')}`;
+  };
+  const cardStyle = (i: number) => {
+    return {
+      transform: toTransform(slot(i)),
+      zIndex: projects.length - order.indexOf(i),
+    };
+  };
+  const cardShare = (i: number) => (i === current ? MORPH : 'none');
+  const shadeStyle = (i: number) => ({ opacity: slot(i).d });
+  const onCardClick = (e: MouseEvent) => {
+    if (engine.current?.wasDragged()) e.preventDefault();
+  };
+
+  const arrow = (d: string) => {
+    return (
+      <svg
+        aria-hidden
+        viewBox="0 0 16 16"
+        className="size-4.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d={d} />
+      </svg>
+    );
+  };
+
+  return (
+    <section
+      ref={sectionRef}
+      aria-roledescription="carousel"
+      aria-label={t('title')}
+      className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[4vw]"
+    >
+      <div className="flex flex-col justify-end gap-10">
+        <p aria-live="polite" className="sr-only">
+          {count(current)}, {t(`items.${currentId}.title`)}
+        </p>
+        <div className="grid items-start lg:items-end">
+          {projects.map(({ id, url }, i) => {
+            return (
+              <div
+                key={id}
+                aria-hidden={i !== current}
+                className={`col-start-1 row-start-1 ${panelClasses(i)}`}
+              >
+                <p className="text-[15px] text-muted tabular-nums">
+                  {count(i)}
+                </p>
+                <Title className="mt-3 font-display text-[clamp(40px,4vw,56px)] leading-[0.95] font-extrabold tracking-tight text-balance">
+                  {t(`items.${id}.title`)}
+                </Title>
+                <p className="mt-2.5 text-xl text-muted">
+                  {t(`items.${id}.subtitle`)}
+                </p>
+                <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-fg/80">
+                  {t(`items.${id}.challenge`)}
+                </p>
+                <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4">
+                  {facts(i).map(([key, value]) => {
+                    return (
+                      <div key={key}>
+                        <dt className="text-[13px] text-muted">{key}</dt>
+                        <dd className="mt-1 font-medium">{value}</dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+                <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+                  <LinkButton href={`/projects/${id}`} prefetch>
+                    {t('cta')}
+                  </LinkButton>
+                  <ExternalLink href={url}>{t('demo')}</ExternalLink>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            aria-label={t('previous')}
+            onClick={showPrev}
+            className="grid size-12 shrink-0 place-items-center rounded-full border border-fg/20 transition-colors hover:border-fg hover:bg-fg/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta"
+          >
+            {arrow('M13.5 8h-11M7 3.5 2.5 8 7 12.5')}
+          </button>
+          <button
+            type="button"
+            aria-label={t('next')}
+            onClick={showNext}
+            className="grid size-12 shrink-0 place-items-center rounded-full border border-fg/20 transition-colors hover:border-fg hover:bg-fg/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta"
+          >
+            {arrow('M2.5 8h11M9 3.5 13.5 8 9 12.5')}
+          </button>
+          <span className="ml-3.5 text-sm text-muted">{t('dragHint')}</span>
+        </div>
+      </div>
+
+      <div
+        ref={deckRef}
+        className="-order-1 grid touch-pan-y items-center pt-7.5 pr-8.5 select-none lg:order-0"
+      >
+        {projects.map(({ id, url, image }, i) => {
+          return (
+            <Link
+              key={id}
+              ref={cardRef(i)}
+              href={`/projects/${id}`}
+              prefetch
+              transitionTypes={['nav-forward']}
+              draggable={false}
+              inert={i !== current}
+              aria-label={cardLabel(id)}
+              onClick={onCardClick}
+              style={cardStyle(i)}
+              className="relative col-start-1 row-start-1 block w-full max-w-160 cursor-grab justify-self-center rounded-2xl will-change-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cta active:cursor-grabbing"
+            >
+              <ViewTransition
+                name={`project-${id}`}
+                share={cardShare(i)}
+                default="none"
+              >
+                <BrowserWindow url={displayUrl(url)}>
+                  <div className="relative aspect-16/11 bg-[#e8e8e8]">
+                    <Image
+                      src={image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 640px, 90vw"
+                      loading="eager"
+                      draggable={false}
+                      className="object-cover object-top"
+                    />
+                  </div>
+                </BrowserWindow>
+              </ViewTransition>
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 rounded-2xl bg-bg"
+                style={shadeStyle(i)}
+              />
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+};

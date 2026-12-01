@@ -1,0 +1,57 @@
+describe('Project deck', () => {
+  const front = () => cy.get('main a[draggable=false]:not([inert])');
+  const title = () => cy.get('main h2').filter(':visible');
+
+  const drag = (dx: number) => {
+    return front().then(($card) => {
+      const { left, top, width, height } = $card[0].getBoundingClientRect();
+      const x = left + width / 2;
+      const y = top + height / 2;
+      cy.wrap($card).trigger('pointerdown', {
+        button: 0,
+        clientX: x,
+        clientY: y,
+      });
+      for (let i = 1; i <= 5; i++)
+        cy.window().trigger('pointermove', {
+          clientX: x + (dx * i) / 5,
+          clientY: y,
+        });
+      cy.window().trigger('pointerup', { clientX: x + dx, clientY: y });
+    });
+  };
+
+  beforeEach(() => {
+    cy.viewport(1440, 900);
+    cy.visit('/en/projects');
+    front().should('have.attr', 'style').and('contain', 'opacity');
+  });
+
+  it('throws the front window to show the next project', () => {
+    title().should('have.text', 'E-commerce platform');
+    drag(-260);
+    title().should('have.text', 'Whitehall-UI');
+    front().should('have.attr', 'href', '/en/projects/whitehallUi');
+  });
+
+  it('springs back after a short drag and stays on the page', () => {
+    drag(-50);
+    cy.location('pathname').should('eq', '/en/projects');
+    title().should('have.text', 'E-commerce platform');
+  });
+
+  it('flips with the buttons and the arrow keys', () => {
+    cy.get("button[aria-label='Next project']").click();
+    title().should('have.text', 'Whitehall-UI');
+    cy.get("button[aria-label='Previous project']").click();
+    title().should('have.text', 'E-commerce platform');
+    front().focus().trigger('keydown', { key: 'ArrowRight' });
+    title().should('have.text', 'Whitehall-UI');
+  });
+
+  it("opens the front project's case study when its window is clicked", () => {
+    front().click();
+    cy.location('pathname').should('eq', '/en/projects/ecommerce');
+    cy.get('h1').filter(':visible').should('have.text', 'E-commerce platform');
+  });
+});

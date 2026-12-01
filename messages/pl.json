@@ -1,0 +1,157 @@
+{
+  "Metadata": {
+    "title": "Dawid | Front-end Engineer",
+    "description": "Front-end engineer tworzący płynne, responsywne i dostępne interfejsy."
+  },
+  "Nav": {
+    "label": "Główna",
+    "home": "Start",
+    "projects": "Projekty",
+    "about": "O mnie",
+    "contact": "Kontakt"
+  },
+  "Header": {
+    "homeLink": "damyco, strona główna",
+    "darkMode": "Tryb ciemny",
+    "language": "Język: {current}. Zmień język"
+  },
+  "Home": {
+    "title": "Front-end Engineer",
+    "tagline": "<lead>Ulepszam sieć,</lead> <px>piksel po pikselu</px>",
+    "cta": "Projekty"
+  },
+  "Projects": {
+    "title": "Projekty",
+    "intro": "Kilka rzeczy, które zaprojektowałem, zbudowałem i wdrożyłem.",
+    "cta": "Czytaj case study",
+    "demo": "Zobacz na żywo",
+    "back": "Wszystkie projekty",
+    "overviewTitle": "W skrócie",
+    "challengeTitle": "Wyzwanie",
+    "solutionTitle": "Co zbudowałem",
+    "items": {
+      "ecommerce": {
+        "title": "Platforma e-\u2060commerce",
+        "subtitle": "Aplikacja logowania",
+        "description": "W pełni dostępny proces logowania i zakupu dla platformy e-commerce. Obsługuje złożoną walidację formularzy z czytelnymi komunikatami, pokazuje podsumowanie zamówienia na żywo i prowadzi użytkownika przez wieloetapowy proces zakupu. Zintegrowany z operatorem płatności i naszym backendem w celu bezpiecznych płatności, tworzenia zamówień i aktualizacji statusów.",
+        "challenge": "Zakup subskrypcji wymagał wybrania planu, skonfigurowania go i zapłaty w kilku krokach. Każdy krok musiał jasno mówić, co poszło nie tak i co dalej, oraz działać równie dobrze z klawiaturą i czytnikiem ekranu.",
+        "solution": "Zbudowałem proces logowania i zakupu w Next.js i Tailwind CSS, z walidacją, która wyjaśnia każdy błąd tam, gdzie wystąpił, oraz podsumowaniem zamówienia aktualizowanym na bieżąco. Proces komunikuje się z operatorem płatności i naszym backendem, aby przyjmować płatności, tworzyć zamówienia i informować o ich statusie, we wszystkich obsługiwanych językach.",
+        "role": "Front-end engineer"
+      },
+      "whitehallUi": {
+        "title": "Whitehall-UI",
+        "subtitle": "Biblioteka komponentów",
+        "description": "Otwartoźródłowa biblioteka komponentów dla React 19 i Tailwind CSS 4, oparta na GOV.UK Design System. Każdy komponent jest zbudowany z tokenów projektowych i obsługuje klawiaturę oraz czytniki ekranu. Dostępna jako pakiet npm i rejestr shadcn, z dokumentacją w Storybooku zawierającą kompletny, działający przykład usługi.",
+        "challenge": "GOV.UK Design System to standard dostępnych usług publicznych, ale jego oficjalna implementacja nie jest przygotowana dla projektów w React i Tailwind CSS.",
+        "solution": "Whitehall-UI odtwarza jego komponenty dla React 19 i Tailwind CSS 4 w oparciu o tokeny projektowe, z obsługą klawiatury i czytników ekranu w każdym komponencie. Można go zainstalować z npm albo kopiować komponenty przez rejestr shadcn, a Storybook zawiera kompletny, działający przykład usługi na start.",
+        "role": "Autor"
+      }
+    },
+    "count": "{current} / {total}",
+    "role": "Rola",
+    "year": "Rok",
+    "builtWith": "Technologie",
+    "previous": "Poprzedni projekt",
+    "next": "Następny projekt",
+    "dragHint": "Przeciągnij okno lub użyj strzałek, aby przeglądać"
+  },
+  "Contact": {
+    "title": "Kontakt",
+    "intro": "Masz pomysł na projekt albo chcesz się przywitać? Napisz do mnie, a odpowiem najszybciej, jak to możliwe.",
+    "name": "Imię",
+    "email": "E-mail",
+    "message": "Wiadomość",
+    "send": "Wyślij wiadomość",
+    "sending": "Wysyłanie…",
+    "errors": {
+      "required": "To pole jest wymagane.",
+      "invalidEmail": "Podaj poprawny adres e-mail."
+    },
+    "status": {
+      "sent": "Dzięki! Wiadomość została wysłana.",
+      "invalid": "Sprawdź formularz i spróbuj ponownie.",
+      "error": "Coś poszło nie tak. Spróbuj ponownie później."
+    },
+    "newMessage": "Nowa wiadomość",
+    "to": "Do",
+    "sendAnother": "Wyślij kolejną"
+  },
+  "About": {
+    "title": "O mnie",
+    "name": "Dawid Makos",
+    "role": "Front-end Engineer",
+    "currently": "Obecnie",
+    "education": "Wykształcenie",
+    "clearance": "Poświadczenie bezpieczeństwa",
+    "intro1": "Jestem inżynierem front-endu. Buduję aplikacje webowe w TypeScript, React i Next.js, od współdzielonych bibliotek komponentów po proces zakupu i płatności, i dbam o to, żeby działały z klawiaturą i czytnikiem ekranu. Ostatnio wchodzę też w back-end i buduję aplikacje full-stack, zaczynając od bazy danych.",
+    "intro2": "Prowadziłem migrację strony z Nuxt na Next.js w pięciu językach, tworzyłem aplikacje we Flutterze na Androida i iOS, a dziś współtworzę standardy inżynierskie, łącznie z regułami lintowania i commitów. Zanim zostałem inżynierem, pracowałem w e-commerce i marketingu cyfrowym: zajmowałem się technicznym SEO, stronami docelowymi i automatyzacjami e-mailowymi w HubSpot oraz raportami z Google Analytics, które przekładałem na zmiany na stronie. Później przeszedłem do produktu i pisałem specyfikacje oraz user stories. Workflow oparte na AI to dziś normalna część mojej pracy i ciągle eksperymentuję z nimi, żeby sprawdzić, co naprawdę oszczędza czas.",
+    "experienceTitle": "Doświadczenie",
+    "present": "obecnie",
+    "experience": {
+      "nec": {
+        "role": "Software Developer",
+        "summary": "Tworzę i rozwijam aplikacje frontendowe w TypeScript, React i Next.js, w tym komponenty wielokrotnego użytku zgodne ze standardami Government Digital Service (GDS), dokumentowane w Storybooku i testowane za pomocą Jest i Playwright. Dostarczam funkcje i poprawki w kilku repozytoriach, od komponentów do wprowadzania kwot i procesów płatności po współdzieloną bibliotekę komponentów. Pomagam definiować firmowe standardy inżynierskie i wspierające je narzędzia, takie jak linting, formatowanie, konwencje commitów i hooki Gita, a także wspierałem młodszego programistę w zespole. Razem z QA i analitykami biznesowymi doprecyzowuję zadania przed rozpoczęciem prac i dbam o to, by zawierały wymagania dostępności zgodne z WCAG i wytycznymi GDS."
+      },
+      "signInApp": {
+        "role": "Frontend Software Engineer",
+        "summary": "Zaprojektowałem i przeprowadziłem migrację firmowej strony z Vue/Nuxt do React i Next.js (App Router), z obsługą pięciu języków (i18n) i Prismic jako headless CMS, aby ułatwić zarządzanie treścią i przyspieszyć stronę. Rozwijałem funkcje w Vue i React dla strony i portalu SPA, z których korzystają tysiące osób, oraz tworzyłem wieloplatformowe aplikacje we Flutterze na Androida, iOS i web. Utrzymywałem też dwie aplikacje kioskowe na iPady i tablety z Androidem, wdrażając poprawki, nowe funkcje i usprawnienia wydajności. Ściśle współpracowałem z projektantami i programistami backendu, a także zaproponowałem i przeprowadziłem przejście zespołu ze Scruma na Scrumban, aby ograniczyć wąskie gardła w pracy."
+      },
+      "reed": {
+        "role": "Product Executive",
+        "summary": "Prowadziłem budowę nowych stron od briefu po wdrożenie: pisałem specyfikacje, priorytetyzowałem backlog i przekładałem wymagania biznesowe na funkcje, historyjki użytkownika i kryteria akceptacji, a następnie testowałem wdrożenia pod ich kątem. Współpracowałem z agencjami, które budowały nasze strony, i z zespołami w całym Reed, na podstawie analityki i opinii klientów wskazywałem możliwe usprawnienia oraz śledziłem i raportowałem wyniki naszych produktów cyfrowych. Byłem wewnętrznym ekspertem od produktu i na co dzień korzystałem z Contentful."
+      },
+      "doterra": {
+        "role": "Web Content Specialist",
+        "summary": "Tworzyłem funkcje w HTML, CSS i JavaScript na platformach Crownpeak i Hybris dla wielojęzycznych, ogólnoeuropejskich sklepów internetowych oraz koordynowałem testy i wdrożenia z zespołami IT i deweloperskimi."
+      },
+      "igus": {
+        "role": "E-commerce & Web Specialist",
+        "summary": "Zarządzałem produktami, stanami magazynowymi i cenami w sklepie internetowym za pomocą autorskiego firmowego CMS-a i pracowałem nad poprawą jego UX. Tworzyłem niestandardowe podstrony w HTML, CSS i JavaScript, zaprojektowałem i zbudowałem responsywny blog oraz serwis prasowy na WordPressie, a w Photoshopie i Adobe XD projektowałem grafiki, reklamy i komponenty UI. Dbałem też o techniczne SEO, dane strukturalne, optymalizację obrazów i niedziałające linki, budowałem w HubSpocie strony docelowe, formularze i automatyzacje e-mailowe, a raporty z Google Analytics i Data Studio przekładałem na rekomendacje dla strony."
+      }
+    },
+    "toolkitTitle": "Narzędzia",
+    "toolkitHint": "Przeciągnij dowolny element. Najedź kursorem, by prześledzić jego ścieżkę.",
+    "toolkit": {
+      "core": "Główny stack",
+      "ui": "UI i systemy projektowe",
+      "data": "Dane i backend",
+      "content": "Zarządzanie treścią",
+      "testing": "Testy i dostępność",
+      "marketing": "Marketing cyfrowy"
+    },
+    "sideTitle": "Po godzinach",
+    "sideIntro": "Poza pracą <lift>trenuję siłowo</lift>, <cook>gotuję</cook> i <travel>podróżuję</travel>, kiedy tylko mogę. Uwielbiam <cats>koty</cats>, <games>gram w gry</games> i coraz bardziej interesuję się <fungi>mykologią</fungi>.",
+    "hobbies": {
+      "lift": {
+        "title": "Trening siłowy",
+        "text": "Trening siłowy to mój sposób na odpoczynek po dniu przed ekranem."
+      },
+      "cook": {
+        "title": "Gotowanie",
+        "text": "Gotuję od podstaw i lubię odtwarzać dania z miejsc, które odwiedziłem."
+      },
+      "travel": {
+        "title": "Podróże",
+        "text": "Gdy tylko mogę, ruszam w nowe miejsca, a tam dużo spaceruję i dobrze jem."
+      },
+      "cats": {
+        "title": "Koty",
+        "text": "Jestem wielkim fanem kotów. Pytasz o nie na własne ryzyko."
+      },
+      "games": {
+        "title": "Gry",
+        "text": "To w grach po raz pierwszy zauważyłem, jak wiele znaczy dobrze zaprojektowany interfejs."
+      },
+      "fungi": {
+        "title": "Mykologia",
+        "text": "Coraz bardziej fascynują mnie grzyby: wypatruję ich na spacerach i czytam o tym, jak rosną."
+      }
+    },
+    "cta": "Napisz do mnie",
+    "productAndWeb": "Produkt i web",
+    "engineering": "Inżynieria"
+  },
+  "Common": {
+    "newTab": "otwiera się w nowej karcie"
+  }
+}

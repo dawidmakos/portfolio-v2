@@ -1,0 +1,308 @@
+---
+name: damyco
+description: Dawid Makos, Front-end Engineer. A portfolio built from real interface objects you handle.
+colors:
+  signal-yellow: "#ffc300"
+  night-ground: "#070708"
+  bone-ink: "#f3f1ea"
+  dusk-muted: "#9c9ea6"
+  night-window: "#141416"
+  haze-blue: "#a6c1ee"
+  cornflower: "#5b84cc"
+  day-ground: "#fafafa"
+  slate-ink: "#020617"
+  slate-muted: "#334155"
+  day-window: "#ffffff"
+typography:
+  display-kinetic:
+    fontFamily: "Anybody, sans-serif"
+    fontSize: "min(15.2vw, 280px)"
+    fontWeight: 600
+    lineHeight: 0.82
+    letterSpacing: "-0.025em"
+    fontVariation: "\"wdth\" 60..150, \"wght\" 300..900 (rest: wdth 105, wght 600)"
+  headline:
+    fontFamily: "Anybody, sans-serif"
+    fontSize: "clamp(44px, 4.4vw, 64px)"
+    fontWeight: 800
+    lineHeight: 0.95
+    letterSpacing: "-0.025em"
+  headline-section:
+    fontFamily: "Anybody, sans-serif"
+    fontSize: "clamp(34px, 3.2vw, 44px)"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.025em"
+  title:
+    fontFamily: "Jost, sans-serif"
+    fontSize: "26px"
+    fontWeight: 600
+    lineHeight: 1.25
+  lead:
+    fontFamily: "Jost, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 400
+    lineHeight: 1.625
+  body:
+    fontFamily: "Jost, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.625
+  label:
+    fontFamily: "Jost, sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.4
+  wordmark:
+    fontFamily: "Jost, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.015em"
+rounded:
+  full: "9999px"
+  window: "16px"
+  panel: "12px"
+  inset: "8px"
+spacing:
+  gutter-sm: "20px"
+  gutter-md: "32px"
+  gutter-lg: "3vw"
+  split-gap: "5vw"
+  window-bar: "44px"
+  section: "112px"
+components:
+  button-primary:
+    backgroundColor: "{colors.signal-yellow}"
+    textColor: "{colors.night-ground}"
+    rounded: "{rounded.full}"
+    padding: "0 28px"
+    height: "56px"
+  button-primary-light:
+    backgroundColor: "{colors.slate-ink}"
+    textColor: "{colors.day-ground}"
+    rounded: "{rounded.full}"
+    padding: "0 28px"
+    height: "56px"
+  button-round:
+    textColor: "{colors.bone-ink}"
+    rounded: "{rounded.full}"
+    size: "48px"
+  chip:
+    textColor: "{colors.bone-ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    padding: "2px 12px"
+  window:
+    backgroundColor: "{colors.night-window}"
+    rounded: "{rounded.window}"
+  window-bar:
+    height: "{spacing.window-bar}"
+    padding: "0 16px"
+  window-url-pill:
+    textColor: "{colors.dusk-muted}"
+    typography: "{typography.label}"
+    rounded: "{rounded.inset}"
+    padding: "4px 14px"
+  timeline-bar-product:
+    textColor: "{colors.bone-ink}"
+    rounded: "{rounded.panel}"
+    padding: "0 10px"
+    height: "64px"
+  timeline-bar-engineering:
+    backgroundColor: "{colors.signal-yellow}"
+    textColor: "{colors.slate-ink}"
+    rounded: "{rounded.panel}"
+    padding: "0 10px"
+    height: "64px"
+  theme-toggle:
+    backgroundColor: "{colors.night-ground}"
+    rounded: "{rounded.full}"
+    width: "64px"
+    height: "36px"
+  nav-link:
+    textColor: "{colors.bone-ink}"
+    padding: "6px 0"
+---
+
+# Design System: damyco
+
+## Overview
+
+**Creative North Star: "The Handled Interface"**
+
+The site proves front-end craft by handing the visitor real interface objects: a home headline that resolves from square pixels into live type and answers the pointer with a pixel lens, a deck of browser windows they can drag and flick, a career they can scrub, a "New message" window that sends. The recurring object is the browser window; the logo's square-pixel grid is the material of the home hero. Everything else stays quiet so the objects carry the page: a near-black ground, off-white ink, generous gutters, one yellow for whatever is actionable or selected, and type that is loud on the home page and calm everywhere else.
+
+Dark is the default (the html element ships with `.dark`). Light is a real second theme, not an inversion of yellow: the light accent is a cool haze blue, light headings are cornflower, and the primary CTA turns to ink because yellow on the light ground does not hold contrast. Motion is physical and short: a pixel boot for the home headline, springs for the deck, an 8px lift for selection, a shared-element morph from deck to case study on forward navigation, and a theme switch that grows as a circle from the toggle. Every motion respects `prefers-reduced-motion`.
+
+The site reads as an engineer's interaction work, never as a graphic-design metaphor. There are no eyebrow labels, card grids, scroll-driven reveals, or 3D type.
+
+**Key Characteristics:**
+- The browser window is the one recurring object: 16px radius, hairline ink border, 44px bar, long soft shadow.
+- Yellow marks action, selection and identity in dark; light swaps it for haze blue and an ink CTA.
+- Anybody moves (kinetic width and weight) only in the home hero; every other heading is static Anybody 800 in ink.
+- The home hero borrows the logo's square-pixel grid: the headline boots as gapped square cells and a pointer lens re-pixelates it.
+- Jost carries all reading text, at a comfortable 18px with relaxed leading.
+- Spring physics and view transitions, always gated by reduced-motion.
+
+## Colors
+
+A two-theme palette of near-black or near-white ground, one warm off-white or slate ink, and a single accent per theme.
+
+### Primary
+- **Signal Yellow** (signal-yellow): dark-theme accent, heading colour and CTA fill. It marks primary actions (pill CTAs), the selected and current state (timeline "now" marker, focus outlines, caret), the logo pixels, the home display type, the theme toggle, and the engineering category on the About career timeline. Text selection uses it in both themes.
+- **Haze Blue** (haze-blue): light-theme accent. It takes over every accent role in light (focus outlines, theme toggle, engineering timeline bars, now marker, caret) but never the CTA fill.
+- **Cornflower** (cornflower): light-theme heading colour for the kinetic display type, and the lit-pixel colour of the logo in light. Darkened from haze blue to keep large-text contrast.
+
+### Neutral
+- **Night Ground** (night-ground): dark page background; also the text colour on yellow CTAs.
+- **Bone Ink** (bone-ink): dark-theme text, static headings and hairlines (as 6 to 20 percent alpha tints for borders, fills and dividers). It is the logo's lit pixel in dark.
+- **Dusk Muted** (dusk-muted): secondary text, labels, URL pills, meta values in dark.
+- **Night Window** (night-window): window surface in dark, one step above the ground.
+- **Day Ground** (day-ground), **Slate Ink** (slate-ink), **Slate Muted** (slate-muted), **Day Window** (day-window): the light-theme equivalents. Slate Ink is also the light CTA fill and the light logo colour.
+
+### Named Rules
+**The One Accent Rule.** Each theme has exactly one accent, and it means "act here", "this is selected", or "this is me" (logo, toggle). The About timeline is the one categorical use: engineering roles take the accent, product and web roles take a neutral ink tint. The one sanctioned exception is the About toolkit graph, where a lit tool pill shows its brand mark in its brand colour (marks are ink at rest); the accent marks the lit path in dark, and Slate Ink marks it in light.
+
+**The Ink CTA Rule.** In light, the primary pill is Slate Ink on Day Ground, never yellow or haze blue. Contrast decides the CTA, not brand colour.
+
+**The Alpha Hairline Rule.** Borders, dividers and quiet fills are the ink at low alpha (6, 8, 10, 15, 20 percent), never a separate grey token, so they follow the theme automatically.
+
+## Typography
+
+**Display Font:** Anybody (variable, wdth axis loaded), with sans-serif fallback
+**Body Font:** Jost, with sans-serif fallback
+
+**Character:** Anybody's width axis gives the home page a living, elastic voice; at weight 800 and static it becomes a compact, confident heading face. Jost is geometric and friendly, and keeps reading text plain.
+
+### Hierarchy
+- **Display, kinetic** (Anybody, width 60 to 150 and weight 300 to 900, rests at the midpoint; 16.4vw on mobile, 15.2vw from sm, capped at 280px; line-height 0.82): the home hero headline only. Each letter breathes on a sine wave and swells gently near the pointer (at most 60 percent of the axis range, fading out over 28vw); words are rebalanced so lines never re-wrap. Coloured with the theme heading colour. It arrives through the pixel boot and carries the pixel lens (see Pixel Headline).
+- **Headline** (Anybody 800, clamp 44 to 64px, line-height 0.95): page h1s on Projects, About and Contact, in ink. Case-study h1 runs larger (clamp 44 to 72px); deck project titles slightly smaller (clamp 40 to 56px).
+- **Headline, section** (Anybody 800, clamp 34 to 44px, line-height 1): section headings inside About and case studies.
+- **Title** (Jost 600, 26 to 28px): role titles in the timeline detail panel and similar sub-heads.
+- **Lead** (Jost 400, 20px, relaxed): intro paragraphs and project subtitles, max about 52ch.
+- **Body** (Jost 400, 18px, line-height 1.625): prose in ink at 80 percent, max 44 to 65ch.
+- **Label** (Jost 400, 13 to 15px, muted): meta keys (Role, Year, Built with), year ticks, URL pills, counts in tabular numerals. Sentence case, never letter-spaced.
+
+### Named Rules
+**The Home-Only Motion Type Rule.** Kinetic Anybody appears in exactly one place: the home hero headline. Everywhere else headings are static Anybody 800 in ink.
+
+**The Sentence-Case Meta Rule.** Small labels are sentence case and muted. No uppercase, no tracking, no eyebrow above a heading.
+
+## Layout
+
+Pages sit in a centred container (max 96rem) with gutters of 20px, 32px from sm, and 3vw from lg. The header is a three-column grid (logo, centred nav, locale and theme) that wraps the nav to a second row on mobile; the main area scrolls inside a full-height shell so the header never moves.
+
+The dominant desktop composition is a **5/7 split** (5fr information, 7fr object) with a 4 to 5vw gap: Projects (info column beside the window deck), case studies (text beside the window), About intro, the timeline detail panel, and Contact (heading beside the "New message" window). Under lg the split stacks; on Projects the deck comes first and the info sits below.
+
+Sections are separated by large vertical space (96 to 112px) and a 15 percent ink hairline, not by panels or background bands. The career timeline is a proportional, horizontally scrollable track below lg, with a right-edge fade mask as the scroll cue; its scroll opens at the left, the start of the career.
+
+## Elevation & Depth
+
+The ground is flat. Depth belongs to objects: windows float on long, soft, offset shadows, and a selected timeline bar lifts. Shadows are deep and diffuse, never hard-edged.
+
+### Shadow Vocabulary
+- **Window, light** (`0 30px 60px -30px rgb(2 6 23 / 0.35)`): every browser window in light.
+- **Window, dark** (`0 40px 80px -30px rgb(0 0 0 / 0.85)`): every browser window in dark.
+- **Selected lift** (`0 18px 30px -12px rgb(0 0 0 / 0.6)`, with an 8px upward translate): the selected career bar.
+- **Popover**: the locale menu uses a large soft shadow over a 10 percent ink border.
+
+### Named Rules
+**The Objects Float Rule.** Only handled objects (windows, the selected bar, the popover) cast shadows. Text, sections and the ground never do.
+
+**The Stacked Deck Rule.** Depth in the deck is position, scale and dimming: each back window steps 34px right and 30px up, rotates 4 degrees, scales by 0.94, and sits under a ground-coloured veil at 0.42 opacity.
+
+## Shapes
+
+Soft, consistent rounding that reads as software chrome. Windows are 16px; inner panels, timeline bars and the popover are 12px; the URL pill and menu items are 8px; buttons, chips, the toggle, round controls, avatars and window dots are fully round. Borders are 1px ink hairlines at low alpha; the theme toggle is the one 2px border, in the accent.
+
+The pixel is the one hard-edged form. The logo is a 6 by 7 grid of square cells with a small gap between them, and the home hero reuses that grid as its material: the pixel boot and the pixel lens cut the headline into square cells separated by a clear gap.
+
+**The Square Pixel Rule.** Pixels are square cells with a visible gap, never round dots, blur or dithering, and they belong only to the logo and the home hero headline.
+
+## Components
+
+### Buttons
+Rounded, warm and responsive: the arrow pulls away as you approach.
+- **Shape:** full pill, 56px tall, 28px side padding, Jost 600 18px, trailing arrow icon.
+- **Primary:** accent CTA fill (Signal Yellow in dark, Slate Ink in light) with ground-coloured text.
+- **Hover / Focus:** the pill keeps its size and the label stays put; only the arrow slides 6px right into the padding (an external pill's new-tab glyph keeps its box still and its inner arrow slips 2px out of the corner), over 500ms on the house ease. Nothing beside the pill moves. Focus is a 2px CTA-coloured outline at 4px offset. Disabled drops to 60 percent opacity.
+- **Round control:** 48px circle, 20 percent ink border; hover brightens the border to full ink and adds a 6 percent fill. Used for deck previous and next.
+- **Text link:** medium weight, a 1px underline in 35 percent of the text colour under the label only; on hover or keyboard focus a 2px line in the CTA colour (yellow in dark, ink in light) draws in from the left and leaves to the right (500ms, house ease), the same motion as the nav. The glyph nudges its way: the new-tab glyph's inner arrow slips out of its box corner, the back chevron moves left. External links add a screen-reader note. Muted links (back, send another) brighten to ink on hover. Pills and links share the classes in `src/components/ui/link-button.tsx`.
+
+### Chips
+- **Style:** full pill, 1px 15 percent ink border, ink text at 80 percent, 14px, 2px by 12px padding. No fill.
+- **State:** static; chips label a stack, they are not filters.
+
+### Browser Window (signature)
+- **Corner Style:** 16px, clipped.
+- **Background:** the window token for the theme.
+- **Border:** 1px ink at 10 percent; the bar has an 8 percent bottom divider.
+- **Bar:** 44px, three 11px dots in 15 percent ink on the left, and either a URL pill (6 percent ink fill, 8px radius, 13px muted text) or a centred title ("New message") in muted 14px.
+- **Shadow Strategy:** the window shadows in Elevation.
+- **Use:** project deck, case-study hero, contact form. Screenshots fill a 16:11 frame anchored to the top.
+
+### Window Deck (signature)
+Front window up to 640px wide. Drag or flick it with a spring (stiffness 260, damping 24) and velocity throw; a thrown window fades past 220px and tucks behind. Back windows follow the Stacked Deck Rule. The info column renders every project's block in one grid cell with only the current one visible, so the controls never move; the new block enters with the swap animation (10px rise, 450ms). One polite live region announces the current project. The front window shares a view-transition name with the case-study window and morphs into it (550ms, house ease) on forward navigation only; going back is a plain crossfade.
+
+### Career Timeline (signature)
+A tabs pattern drawn as proportional bars on a month scale with dashed year ticks. Product and web roles are 10 percent ink with a 14 percent inset ring; engineering roles are filled with the accent and slate text. A 2px accent line with a dot marks "now". The selected bar lifts 8px with the selected shadow; its detail panel below (5/7 split, hairline top) enters with the swap animation. Arrow keys move between tabs.
+
+### Toolkit Graph (signature, About)
+A live module graph, full width below the Toolkit heading, above Experience. The pixel d is the root node (a window-coloured disc that replays the logo's pixel run on hover); six category hubs are pills (Jost 600, 20 percent ink border), and each tool is a smaller pill (Jost 500) with its mark in the pill's ink. Tools Dawid uses day to day (the `everyday` list) are full ink with a 20 percent border; the rest are 70 percent ink with a 12 percent border. A lit tool shows its mark in brand colour, falling back to ink when the colour is too dark or too light for the theme. Edges are curved ink hairlines at 15 to 20 percent. Every name is readable at rest, and there are no counts.
+- **Wide (container 900px and up):** hubs are pinned on an ellipse, each given an arc in proportion to its tools, and tools settle outward from their hub through a force simulation run before first paint, then passes nudge any tool an unrelated edge would pass under and pull back any tool that sits nearer another hub than its own. The stage is max(620px, min(820px, 62vw, 100svh minus 200px)) tall so the whole graph fits one screen. On first view the nodes spring out from near the root, with collisions off until they arrive.
+- **Narrow:** the server-rendered nested list (an h3 per category, then a list of tools) stays in flow as an indented tree; edges become rounded elbows: down one spine per level and into the first pill of each row.
+- **Handling:** any pill can be dragged (horizontally on touch, so the page still scrolls); it lifts with the selected shadow and scales to 1.06, its neighbours react through the edge springs, and everything springs back to its home layout. A dragged hub carries its tools with it, and the root never moves unless it is the one dragged. Hovering a tool lights its path to the root (accent in dark, Slate Ink in light) and dims the rest (text and icon to 28 percent, the pill itself stays opaque so lit edges never show through); hovering a hub lights its cluster. The hint line appears only once the graph is live and on fine pointers.
+- **Accessibility:** the list is the content and the no-JS layout; the edges, the root and the hint line are aria-hidden. Reduced motion drops the spring-out, and a dragged pill snaps home.
+
+### Hobby Cards (About, Outside work)
+The Outside work sentence stays word for word; each hobby word is a button with a small stroke icon and a dashed ink underline that turns solid accent on hover, focus or open. Hover, focus or tap opens one popover card above the word (below it when there is no room): 12px radius, hairline border, popover shadow, an icon disc and a title with one muted line. Esc, blur or leaving closes it.
+
+### Inputs / Fields
+- **Style:** fields live inside the "New message" window as mail-style rows: a 72 to 88px muted key column, a transparent borderless control, and a 10 percent ink row divider. No boxed inputs.
+- **Focus:** the key brightens from muted to ink; the caret is the accent. No focus ring on the bare control; the row is the field.
+- **Error:** a 2px inset bottom rule in red (red-700 light, red-400 dark) plus a red 15px message.
+- **Send moment:** on success the window dips, then lifts up and right, shrinking, rotating and blurring away (750ms); an accent circle with a check that draws in (500ms, 800ms delay) takes its place.
+
+### Pixel Headline (signature, home hero)
+The kinetic display headline, drawn through two SVG pixelate filters over live variable-font text. The real h1 stays the accessible text; the lens layer is an aria-hidden copy.
+- **Pixel boot:** 250ms after the fonts are ready, the headline steps through square cells of 96, 48, 24, 12 and 6px (gaps 10, 6, 4, 3 and 1px; held 320, 190, 150, 120 and 100ms), then the filter drops away and crisp type remains. Gated by reduced-motion and by scripting, so without either the headline is simply crisp.
+- **Pixel lens:** when the pointer comes within 40px of the headline, a circle of up to min(170px, 14vw) opens at the pointer and shows the same letters as 10px cells with 2px gaps; the radius eases towards its target at 0.14 per frame and closes the same way when the pointer leaves. The lens copy breathes with the headline, so the two never drift apart. Off under reduced-motion.
+- **Below it:** one centred line: the tagline in Jost 500 ink at clamp(22px, 2vw, 32px), then the primary pill 32px after it (stacked on narrow screens). No hairline, no intro paragraphs. The headline is centred too, and the whole group is centred vertically. The gap under the headline is a quarter of the headline's size, never less than 28px, so it keeps clear of the "g" descender on large screens. After the pixel boot the line arrives in three beats: "Enhancing the web," rises at 150ms, "one pixel at a time" builds pixel by pixel from 450ms, and the pill rises last at 2050ms, a beat after the phrase turns crisp. The rises are transitions keyed to the booted state, not keyframe animations, so they never replay.
+- **Once per visit:** the intro (boot, tagline build, rises) plays on the first load only. Cache Components keeps Home alive in a hidden Activity when you navigate away, so coming back shows the finished state; a full reload plays it again.
+- **Fit:** the headline is also capped at 30svh, so the hero never scrolls, even on short and landscape screens.
+- **Pixel build:** "one pixel at a time" stays hidden until 450ms after the boot, then builds as pixel art in the headline colour (yellow in dark, cornflower in light): 3px squares on a 4px grid, lit where the real glyphs cover at least 30 percent of a cell, in random order. The first six land one at a time, 80ms apart, popping in larger and shrinking into place; the rest pour in over 700ms with an accelerating rate. Once the mosaic is whole it holds 100ms, then sharpens to a gapless 2px grid lit at 50 percent coverage (so it carries the same weight as the type) for 100ms and swaps to the crisp text. The text is already in ink underneath; an aria-hidden copy in the headline colour sits exactly on top and fades out over 700ms (opacity, so it runs on the compositor and stays smooth while the kinetic headline keeps the main thread busy). White text and pixels never share the screen. The grid is built in device pixels from the text's measured baseline, so the last pixel frame registers with the real glyphs at any display scale. Off under reduced motion; without scripting the text is simply there.
+
+### Navigation
+- **Style:** four Jost 500 links (14px, 15px from sm, 18px from lg), spaced 16 to 32px.
+- **States:** the current page carries a 2px underline in the text colour; on hover the underline draws in from the left and leaves to the right (500ms, house ease). Focus is a 2px outline in the CTA colour, as on every focusable element: haze blue is too faint on the light ground (1.75:1) to mark focus.
+- **Transitions:** links moving right or left in the nav order trigger forward or back page crossfades (150ms out, 250ms in after 100ms); the header stays still across navigation.
+- **Locale switcher:** rounded trigger with the locale code and a flag, opening a 12px-radius popover that scales in from 95 percent.
+
+### Theme Toggle
+A pill switch (56 to 64px by 32 to 36px) with a 2px accent border and an accent thumb carrying a sun or moon. On hover the track fills with the accent at 15 percent and the thumb peeks 4px toward the side it would switch to (300ms). Switching grows the new theme as a circle from the toggle over 650ms; the header changes with the circle.
+
+### Logo
+A bold 6 by 7 pixel "d" in the logo colour (Signal Yellow in dark, Slate Ink in light) beside "damyco" in Jost 600. It is still at rest. On hover or focus, and once a minute, a lit pixel runs through the letter: each pixel in turn shrinks to 0.4 scale and flashes to the highlight colour (Bone Ink in dark, Signal Yellow in light), 24ms apart. The favicon is the same pixel d in yellow on a night-ground rounded square.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** present work inside the browser window component (16px radius, 44px bar, hairline border, window shadow) rather than as bare screenshots.
+- **Do** keep the accent for actions, the selected or current state, the logo, the toggle and the engineering category, and nothing else.
+- **Do** use Slate Ink for the primary CTA in light and Signal Yellow in dark.
+- **Do** set non-home headings in static Anybody 800 in ink (clamp 44 to 64px for page titles).
+- **Do** lay out pages as the 5/7 split, stacking under lg.
+- **Do** draw borders and dividers as ink at low alpha so both themes follow.
+- **Do** make motion physical and short (springs, 450 to 800ms on cubic-bezier(0.16, 1, 0.3, 1)) and gate every motion behind reduced-motion.
+- **Do** keep copy word for word in both English and Polish, and size layouts for the longer Polish strings.
+
+### Don't:
+- **Don't** use kinetic or yellow display type outside the home hero.
+- **Don't** use the pixel treatment (boot, lens, pixel grid) outside the logo and the home hero headline.
+- **Don't** use uppercase eyebrow or kicker labels above headings.
+- **Don't** lay out projects or content as card grids.
+- **Don't** add 3D type, scroll-driven reveals, or rewrite headlines into statements.
+- **Don't** put yellow CTAs on the light ground.
+- **Don't** use hard, unblurred offset shadows or shadows on text and sections.
+- **Don't** turn the site into a graphic-design metaphor (labels, posters, print artefacts); it reads as a front-end engineer's interaction craft.

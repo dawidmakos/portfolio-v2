@@ -1,0 +1,30 @@
+import type { Messages } from 'next-intl';
+
+export type Project = {
+  id: keyof Messages['Projects']['items'];
+  year: number;
+  tags: string[];
+  image: string;
+  url: string;
+};
+
+export const displayUrl = (url: string) => {
+  return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+};
+
+export const projects: Project[] = [
+  {
+    id: 'ecommerce',
+    year: 2024,
+    tags: ['Next.js', 'i18n', 'Tailwind CSS'],
+    image: '/projects/ecommerce.jpg',
+    url: 'https://buy.signinapp.com/',
+  },
+  {
+    id: 'whitehallUi',
+    year: 2025,
+    tags: ['React 19', 'Tailwind CSS', 'Accessibility', 'Storybook'],
+    image: '/projects/whitehall-ui.png',
+    url: 'https://dawidmakos.github.io/whitehall-ui/',
+  },
+];
