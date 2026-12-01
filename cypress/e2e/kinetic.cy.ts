@@ -60,6 +60,27 @@ describe('Hero headline', () => {
   });
 });
 
+describe('Hero headline on touch', () => {
+  it('opens the lens while a finger is held on it and closes it on release', () => {
+    cy.viewport(390, 844);
+    cy.visit('/');
+    cy.get('main h1').parent().should('have.attr', 'data-booted');
+    cy.get('main h1').then(($h1) => {
+      const { left, top, width, height } = $h1[0].getBoundingClientRect();
+      cy.window().trigger('pointerdown', {
+        pointerType: 'touch',
+        clientX: left + width / 2,
+        clientY: top + height / 2,
+      });
+      cy.wrap($h1).parent().should('have.attr', 'data-lens');
+      cy.document().then((doc) => {
+        doc.documentElement.dispatchEvent(new PointerEvent('pointerleave'));
+      });
+      cy.wrap($h1).parent().should('not.have.attr', 'data-lens');
+    });
+  });
+});
+
 describe('Logo', () => {
   [1440, 390].forEach((w) => {
     it(`does not nudge the header while hovered at ${w}px`, () => {
