@@ -28,7 +28,7 @@ A product-minded engineer. Dawid came to engineering from product and web roles 
 
 ## Capabilities and Constraints
 
-- Next.js 16 App Router with `[locale]` routing, Tailwind CSS 4, Base UI, Motion, next-intl.
+- Next.js 16 App Router with `[locale]` routing, Tailwind CSS 4, Base UI, next-intl.
 - Every piece of copy must exist in both locales, and layouts must cope with the length of Polish strings.
 - Case studies follow Overview, The challenge, What I built, with an optional live demo link.
 - Testing: node test runner for unit tests (for example contact validation) and Cypress for end-to-end tests.
