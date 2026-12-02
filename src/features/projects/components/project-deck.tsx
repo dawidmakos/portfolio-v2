@@ -188,10 +188,11 @@ const createDeck = (
     const vx = (x1 - x0) / Math.max(1, t1 - t0);
     const { x } = c.s;
     c.v = { ...c.v, x: vx * 1000, r: vx * 30 };
-    const thrown =
-      Math.abs(x) > 140 || (Math.abs(vx) > 0.6 && Math.abs(x) > 30);
-    if (!thrown) restack();
-    else if (x < 0) next();
+    const far = Math.abs(x) > 140;
+    const flicked = Math.abs(vx) > 0.6 && Math.abs(x) > 30;
+    const dir = far ? x : vx;
+    if (!far && !flicked) restack();
+    else if (dir < 0) next();
     else prev();
   };
 
