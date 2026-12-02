@@ -201,8 +201,8 @@ export const Hobbies = () => {
     if (pointerType === 'mouse') hide();
   };
   const cardClasses = open
-    ? 'visible'
-    : 'invisible translate-y-1.5 scale-95 opacity-0';
+    ? 'visible pointer-coarse:pointer-events-none'
+    : 'pointer-events-none invisible translate-y-1.5 scale-95 opacity-0';
 
   return (
     <div ref={wrap} className="relative">
