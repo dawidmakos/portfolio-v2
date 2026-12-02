@@ -13,11 +13,31 @@ import {
   linkLabelClasses,
 } from '@/components/ui/link-button';
 import { sendMessage } from '../api/send-message';
-import { LIMITS } from '../validate';
+import { fieldError, LIMITS, readFields } from '../validate';
+
+type State = Awaited<ReturnType<typeof sendMessage>>;
+
+const send = async (previous: State, formData: FormData): Promise<State> => {
+  try {
+    return await sendMessage(previous, formData);
+  } catch {
+    return { status: 'error', fields: readFields(formData) };
+  }
+};
 
 const errorClasses = 'text-sm text-red-700 dark:text-red-400';
-const invalidClasses =
-  'data-invalid:shadow-[inset_0_-2px_0_var(--color-red-700)] dark:data-invalid:shadow-[inset_0_-2px_0_var(--color-red-400)]';
+const stateClasses =
+  'focus-within:shadow-[inset_0_-2px_0_var(--cta)] data-invalid:shadow-[inset_0_-2px_0_var(--color-red-700)] dark:data-invalid:shadow-[inset_0_-2px_0_var(--color-red-400)]';
+
+const useFieldCheck = (name: keyof typeof LIMITS) => {
+  const t = useTranslations('Contact.errors');
+
+  return (value: unknown) => {
+    const text = String(value ?? '');
+    const error = text && fieldError(name, text.trim());
+    return error ? t(error, { max: LIMITS[name] }) : null;
+  };
+};
 
 const Errors = ({ className = '' }: { className?: string }) => {
   const t = useTranslations('Contact.errors');
@@ -27,9 +47,7 @@ const Errors = ({ className = '' }: { className?: string }) => {
       <Field.Error match="valueMissing" className={errorClasses}>
         {t('required')}
       </Field.Error>
-      <Field.Error match="typeMismatch" className={errorClasses}>
-        {t('invalidEmail')}
-      </Field.Error>
+      <Field.Error match="customError" className={errorClasses} />
     </div>
   );
 };
@@ -43,10 +61,13 @@ type RowProps = {
 };
 
 const Row = ({ name, label, type, autoComplete, defaultValue }: RowProps) => {
+  const validate = useFieldCheck(name);
+
   return (
     <Field.Root
       name={name}
-      className={`group grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-x-4 border-b border-fg/10 px-5 sm:grid-cols-[5.5rem_minmax(0,1fr)_auto] sm:px-6 ${invalidClasses}`}
+      validate={validate}
+      className={`group grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-x-4 border-b border-fg/10 px-5 sm:grid-cols-[5.5rem_minmax(0,1fr)_auto] sm:px-6 ${stateClasses}`}
     >
       <Field.Label className="py-4.5 text-[15px] text-muted group-focus-within:text-fg">
         {label}
@@ -54,10 +75,9 @@ const Row = ({ name, label, type, autoComplete, defaultValue }: RowProps) => {
       <Field.Control
         type={type}
         autoComplete={autoComplete}
-        maxLength={LIMITS[name]}
         defaultValue={defaultValue}
         required
-        className="w-full bg-transparent py-4.5 text-lg caret-accent outline-none"
+        className="w-full bg-transparent py-4.5 text-lg caret-cta outline-none"
       />
       <Errors className="col-start-2 -mt-2.5 pb-3 sm:col-start-3 sm:m-0 sm:p-0" />
     </Field.Root>
@@ -67,7 +87,8 @@ const Row = ({ name, label, type, autoComplete, defaultValue }: RowProps) => {
 export const ContactForm = () => {
   const t = useTranslations('Contact');
   const about = useTranslations('About');
-  const [state, formAction, pending] = useActionState(sendMessage, {
+  const validateMessage = useFieldCheck('message');
+  const [state, formAction, pending] = useActionState(send, {
     status: 'idle',
   });
   const [dismissed, setDismissed] = useState<typeof state | null>(null);
@@ -152,7 +173,8 @@ export const ContactForm = () => {
             />
             <Field.Root
               name="message"
-              className={`group px-5 pt-4 pb-2 sm:px-6 ${invalidClasses}`}
+              validate={validateMessage}
+              className={`group px-5 pt-4 pb-2 sm:px-6 ${stateClasses}`}
             >
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <Field.Label className="text-[15px] text-muted group-focus-within:text-fg">
@@ -161,11 +183,10 @@ export const ContactForm = () => {
                 <Errors />
               </div>
               <Field.Control
-                maxLength={LIMITS.message}
                 defaultValue={message}
                 required
                 render={<textarea rows={7} />}
-                className="mt-2 w-full resize-none bg-transparent text-lg leading-relaxed caret-accent outline-none"
+                className="mt-2 w-full resize-none bg-transparent text-lg leading-relaxed caret-cta outline-none"
               />
             </Field.Root>
             <input

@@ -81,7 +81,8 @@
     "sending": "Wysyłanie…",
     "errors": {
       "required": "To pole jest wymagane.",
-      "invalidEmail": "Podaj poprawny adres e-mail."
+      "invalidEmail": "Podaj poprawny adres e-mail.",
+      "tooLong": "{max, plural, few {Maksymalnie # znaki.} other {Maksymalnie # znaków.}}"
     },
     "status": {
       "sent": "Dzięki! Wiadomość została wysłana.",

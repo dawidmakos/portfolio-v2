@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { LIMITS, parseMessage } from './validate.ts';
+import { fieldError, LIMITS, parseMessage } from './validate.ts';
 
 const form = (fields: Record<string, string>) => {
   const data = new FormData();
@@ -38,4 +38,11 @@ test('rejects fields over their limit', () => {
   assert.ok(
     parseMessage(form({ ...valid, message: 'x'.repeat(LIMITS.message) })),
   );
+});
+
+test('names the first problem with a field', () => {
+  assert.equal(fieldError('name', ''), 'required');
+  assert.equal(fieldError('email', 'ada@example'), 'invalidEmail');
+  assert.equal(fieldError('name', 'x'.repeat(LIMITS.name + 1)), 'tooLong');
+  assert.equal(fieldError('email', 'ada@example.com'), null);
 });
