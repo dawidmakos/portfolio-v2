@@ -14,11 +14,10 @@ export const displayUrl = (url?: string) => {
 
 export const projects: Project[] = [
   {
-    id: 'ecommerce',
-    year: 2024,
-    tags: ['Next.js', 'i18n', 'Tailwind CSS', 'Cypress'],
-    image: '/projects/ecommerce.jpg',
-    url: 'https://buy.signinapp.com/',
+    id: 'damyco',
+    year: 2026,
+    tags: ['Next.js', 'React 19', 'Tailwind CSS', 'next-intl'],
+    image: '/projects/damyco.png',
   },
   {
     id: 'whitehall-ui',
@@ -28,15 +27,18 @@ export const projects: Project[] = [
     url: 'https://dawidmakos.github.io/whitehall-ui/',
   },
   {
+    id: 'ecommerce',
+    year: 2024,
+    tags: ['Next.js', 'i18n', 'Tailwind CSS', 'Cypress'],
+    image: '/projects/ecommerce.jpg',
+    url: 'https://buy.signinapp.com/',
+  },
+  {
     id: 'volcanic-docs',
     year: 2022,
     tags: ['Next.js', 'React', 'Contentful', 'Tailwind CSS'],
     image: '/projects/volcanic-docs.png',
   },
-  {
-    id: 'damyco',
-    year: 2026,
-    tags: ['Next.js', 'React 19', 'Tailwind CSS', 'next-intl'],
-    image: '/projects/damyco.png',
-  },
 ];
+
+projects.sort((a, b) => b.year - a.year);
