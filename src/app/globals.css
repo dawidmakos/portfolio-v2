@@ -183,6 +183,10 @@
 ::view-transition-old(.morph) {
   display: none;
 }
+::view-transition-old(.morph):only-child {
+  display: block;
+  animation: 150ms ease-in both fade-out;
+}
 ::view-transition-new(.morph) {
   animation: none;
   height: 100%;

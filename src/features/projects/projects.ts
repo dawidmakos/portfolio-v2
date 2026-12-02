@@ -5,6 +5,7 @@ export type Project = {
   year: number | string;
   tags: string[];
   image: string;
+  light?: string;
   url?: string;
   app?: true;
 };
@@ -13,12 +14,22 @@ export const displayUrl = (url?: string) => {
   return url?.replace(/^https?:\/\//, '').replace(/\/$/, '');
 };
 
+export const screenshots = ({ image, light }: Project) => {
+  return light
+    ? [
+        { src: image, theme: 'hidden dark:block' },
+        { src: light, theme: 'dark:hidden' },
+      ]
+    : [{ src: image, theme: '' }];
+};
+
 export const projects: Project[] = [
   {
     id: 'damyco',
     year: 2026,
     tags: ['Next.js', 'React 19', 'Tailwind CSS', 'next-intl'],
     image: '/projects/damyco/page.png',
+    light: '/projects/damyco/page-light.png',
   },
   {
     id: 'ecommerce',

@@ -6,7 +6,7 @@ import { ExternalLink } from '@/components/ui/external-link';
 import { linkClasses, linkLabelClasses } from '@/components/ui/link-button';
 import { Tags } from '@/components/ui/tags';
 import { Link } from '@/i18n/navigation';
-import { displayUrl, type Project } from '../projects';
+import { displayUrl, type Project, screenshots } from '../projects';
 
 const SECTIONS = [
   ['overviewTitle', 'description'],
@@ -14,9 +14,12 @@ const SECTIONS = [
   ['solutionTitle', 'solution'],
 ] as const;
 
+const frameClasses =
+  'w-full max-w-200 justify-self-center lg:max-w-[clamp(30rem,calc((100svh-23rem)*16/11),50rem)]';
+
 export const CaseStudy = ({ project }: { project: Project }) => {
   const t = useTranslations('Projects');
-  const { id, year, tags, url, image, app } = project;
+  const { id, year, tags, url, app } = project;
   const demoLink = url && (
     <ExternalLink href={url} button className="mt-9">
       {t('demo')}
@@ -26,27 +29,30 @@ export const CaseStudy = ({ project }: { project: Project }) => {
     <ExternalLink href={url}>{displayUrl(url)}</ExternalLink>
   );
   const shot = (fit: string) => {
-    return (
-      <Image
-        src={image}
-        alt=""
-        fill
-        sizes="(min-width: 1024px) 800px, 100vw"
-        loading="eager"
-        fetchPriority="high"
-        className={fit}
-      />
-    );
+    return screenshots(project).map(({ src, theme }) => {
+      return (
+        <Image
+          key={src}
+          src={src}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 800px, 100vw"
+          loading="eager"
+          fetchPriority="high"
+          className={`${fit} ${theme}`}
+        />
+      );
+    });
   };
   const frame = app ? (
-    <div className="relative aspect-16/11 w-full max-w-200 justify-self-center">
+    <div className={`relative aspect-16/11 ${frameClasses}`}>
       {shot('object-contain')}
     </div>
   ) : (
     <BrowserWindow
       url={address}
       title={t(`items.${id}.title`)}
-      className="w-full max-w-200 justify-self-center"
+      className={frameClasses}
     >
       <div className="relative aspect-16/11 bg-[#e8e8e8]">
         {shot('object-cover object-top')}
@@ -101,7 +107,11 @@ export const CaseStudy = ({ project }: { project: Project }) => {
         </div>
         <ViewTransition
           name={`project-${id}`}
-          share={{ 'nav-forward': 'morph', default: 'none' }}
+          share={{
+            'nav-forward': 'morph',
+            'nav-back': 'morph',
+            default: 'none',
+          }}
           default="none"
         >
           {frame}
