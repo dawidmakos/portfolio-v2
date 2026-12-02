@@ -90,6 +90,56 @@ describe('Hero headline breathing', () => {
   });
 });
 
+describe('Hero headline pause', () => {
+  const settled = (expected: boolean) => {
+    return cy.get('main h1 [data-i]').should(($letters) => {
+      const poses = new Set(
+        [...$letters].map((el) => el.style.fontVariationSettings),
+      );
+      expect(poses.size === 1).to.eq(expected);
+    });
+  };
+  const leave = () => {
+    return cy.document().then((doc) => {
+      doc.documentElement.dispatchEvent(new PointerEvent('pointerleave'));
+    });
+  };
+  const pressed = (value: string, timeout = 4000) => {
+    return cy
+      .get('main button[aria-pressed]', { timeout })
+      .should('have.attr', 'aria-pressed', value);
+  };
+
+  it('offers play once the breathing settles by itself', () => {
+    cy.viewport(1440, 900);
+    cy.visit('/');
+    pressed('false');
+    pressed('true', 8000);
+    settled(true);
+  });
+
+  it('stops early, remembers it after a reload and plays until paused', () => {
+    cy.viewport(1440, 900);
+    cy.visit('/');
+    cy.get('main h1').parent().should('have.attr', 'data-booted');
+    settled(false);
+    cy.get('main button[aria-pressed]').click();
+    leave();
+    pressed('true');
+    settled(true);
+    cy.reload();
+    pressed('true');
+    settled(true);
+    cy.get('main button[aria-pressed]').click();
+    leave();
+    pressed('false');
+    settled(false);
+    cy.wait(6000);
+    pressed('false');
+    settled(false);
+  });
+});
+
 describe('Hero headline on touch', () => {
   it('opens the lens while a finger is held on it and closes it on release', () => {
     cy.viewport(390, 844);
