@@ -40,6 +40,14 @@ test('rejects fields over their limit', () => {
   );
 });
 
+test('counts a line break as one character, like the browser', () => {
+  const body = 'x'.repeat(LIMITS.message - 2);
+  assert.equal(
+    parseMessage(form({ ...valid, message: `${body}\r\nx` }))?.message,
+    `${body}\nx`,
+  );
+});
+
 test('names the first problem with a field', () => {
   assert.equal(fieldError('name', ''), 'required');
   assert.equal(fieldError('email', 'ada@example'), 'invalidEmail');

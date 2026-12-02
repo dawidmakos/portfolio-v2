@@ -22,7 +22,9 @@ export const readFields = (formData: FormData) => {
 
 export const parseMessage = (formData: FormData) => {
   const get = (key: Field) => {
-    return String(formData.get(key) ?? '').trim();
+    return String(formData.get(key) ?? '')
+      .replaceAll('\r\n', '\n')
+      .trim();
   };
   const name = get('name');
   const email = get('email');
