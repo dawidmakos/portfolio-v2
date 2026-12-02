@@ -126,6 +126,7 @@
     "name": "Imię",
     "email": "E-mail",
     "message": "Wiadomość",
+    "counter": "{count, number} / {max, number}",
     "send": "Wyślij wiadomość",
     "sending": "Wysyłanie…",
     "errors": {

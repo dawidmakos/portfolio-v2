@@ -25,6 +25,7 @@ const send = async (previous: State, formData: FormData): Promise<State> => {
   }
 };
 
+const COUNT_FROM = LIMITS.message - 500;
 const errorClasses = 'text-sm text-red-700 dark:text-red-400';
 const stateClasses =
   'focus-within:shadow-[inset_0_-2px_0_var(--cta)] data-invalid:shadow-[inset_0_-2px_0_var(--color-red-700)] dark:data-invalid:shadow-[inset_0_-2px_0_var(--color-red-400)]';
@@ -93,18 +94,56 @@ const Row = ({
   );
 };
 
+const MessageField = ({ defaultValue }: { defaultValue?: string }) => {
+  const t = useTranslations('Contact');
+  const validate = useFieldCheck('message');
+  const [length, setLength] = useState(defaultValue?.trim().length ?? 0);
+  const { message: max } = LIMITS;
+  const counterClasses = length > max ? errorClasses : 'text-sm text-muted';
+  const counter = length >= COUNT_FROM && (
+    <Field.Description className={`tabular-nums ${counterClasses}`}>
+      {t('counter', { count: length, max })}
+    </Field.Description>
+  );
+  const onValueChange = (value: string) => setLength(value.trim().length);
+
+  return (
+    <Field.Root
+      name="message"
+      validate={validate}
+      className={`group px-5 pt-4 pb-2 sm:px-6 ${stateClasses}`}
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <Field.Label className="text-[15px] text-muted group-focus-within:text-fg">
+          {t('message')}
+        </Field.Label>
+        <div className="flex flex-wrap items-baseline gap-x-3">
+          <Errors />
+          {counter}
+        </div>
+      </div>
+      <Field.Control
+        defaultValue={defaultValue}
+        required
+        onValueChange={onValueChange}
+        render={<textarea rows={7} />}
+        className="mt-2 w-full resize-none bg-transparent text-lg leading-relaxed caret-cta outline-none"
+      />
+    </Field.Root>
+  );
+};
+
 export const ContactForm = () => {
   const t = useTranslations('Contact');
   const about = useTranslations('About');
-  const validateMessage = useFieldCheck('message');
   const [state, formAction, pending] = useActionState(send, {
     status: 'idle',
   });
   const [dismissed, setDismissed] = useState<typeof state | null>(null);
+  const [round, setRound] = useState(0);
   const { status, fields: { name, email, message } = {} } = state;
   const sent = status === 'sent' && dismissed !== state;
 
-  const formKey = dismissed ? 'again' : 'first';
   const formClasses = sent
     ? 'motion-safe:animate-send motion-reduce:opacity-0'
     : dismissed
@@ -116,7 +155,10 @@ export const ContactForm = () => {
   const onSubmitClick = (e: MouseEvent) => {
     if (pending) e.preventDefault();
   };
-  const sendAnother = () => setDismissed(state);
+  const sendAnother = () => {
+    setDismissed(state);
+    setRound(round + 1);
+  };
   const refocus = Boolean(dismissed);
   const confirmClasses = sent ? 'delay-300' : 'pointer-events-none opacity-0';
   const confirmation = sent && (
@@ -149,7 +191,7 @@ export const ContactForm = () => {
   return (
     <div className="grid">
       <div
-        key={formKey}
+        key={round}
         inert={sent}
         className={`col-start-1 row-start-1 origin-[85%_0] ${formClasses}`}
       >
@@ -182,24 +224,7 @@ export const ContactForm = () => {
               autoComplete="email"
               defaultValue={email}
             />
-            <Field.Root
-              name="message"
-              validate={validateMessage}
-              className={`group px-5 pt-4 pb-2 sm:px-6 ${stateClasses}`}
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <Field.Label className="text-[15px] text-muted group-focus-within:text-fg">
-                  {t('message')}
-                </Field.Label>
-                <Errors />
-              </div>
-              <Field.Control
-                defaultValue={message}
-                required
-                render={<textarea rows={7} />}
-                className="mt-2 w-full resize-none bg-transparent text-lg leading-relaxed caret-cta outline-none"
-              />
-            </Field.Root>
+            <MessageField defaultValue={message} />
             <input
               name="company"
               tabIndex={-1}
