@@ -15,6 +15,12 @@ export const displayUrl = (url?: string) => {
 
 export const projects: Project[] = [
   {
+    id: 'damyco',
+    year: 2026,
+    tags: ['Next.js', 'React 19', 'Tailwind CSS', 'next-intl'],
+    image: '/projects/damyco/page.png',
+  },
+  {
     id: 'ecommerce',
     year: 2024,
     tags: ['Next.js', 'i18n', 'Tailwind CSS', 'Cypress'],
@@ -23,7 +29,7 @@ export const projects: Project[] = [
   },
   {
     id: 'whitehall-ui',
-    year: 2025,
+    year: 2026,
     tags: ['React 19', 'Tailwind CSS', 'Accessibility', 'Storybook'],
     image: '/projects/whitehall-ui/page.png',
     url: 'https://dawidmakos.github.io/whitehall-ui/',
@@ -70,12 +76,6 @@ export const projects: Project[] = [
     tags: ['HTML', 'CSS', 'JavaScript', 'WordPress', 'SASS', 'Technical SEO'],
     image: '/projects/igus/page.png',
     url: 'https://www.igus.co.uk/',
-  },
-  {
-    id: 'damyco',
-    year: 2026,
-    tags: ['Next.js', 'React 19', 'Tailwind CSS', 'next-intl'],
-    image: '/projects/damyco/page.png',
   },
 ];
 
