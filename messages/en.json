@@ -34,9 +34,9 @@
       "ecommerce": {
         "title": "E-commerce platform",
         "subtitle": "Sign In App",
-        "description": "A fully accessible sign-in and checkout experience for an e-commerce platform. It handles complex form validation with clear, inline feedback, shows a live order summary, and guides users through a multi-page purchase flow. Integrated with the payment provider and our backend for secure payments, order creation, and status updates.",
+        "description": "A fully accessible sign-in and checkout experience for an e-commerce platform. It handles complex form validation with clear, inline feedback, shows a live order summary, and guides users through a multi-page purchase flow. Integrated with the payment provider and our backend for secure payments, order creation, and status updates. Microinteractions, like quantity counters that roll up and down and a checkbox that bursts when ticked, make every step feel responsive.",
         "challenge": "Buying a subscription meant choosing a plan, configuring it and paying, across several steps. Every step had to make clear what went wrong and what comes next, and work just as well with a keyboard or a screen reader.",
-        "solution": "I built the sign-in and checkout flow in Next.js and Tailwind CSS, with inline validation that explains each error where it happens and an order summary that updates as choices change. The flow talks to the payment provider and our backend to take payments, create orders and report their status, in every supported language. I also covered the flow with end-to-end tests in Cypress.",
+        "solution": "I built the sign-in and checkout flow in Next.js and Tailwind CSS, with inline validation that explains each error where it happens and an order summary that updates as choices change. The flow talks to the payment provider and our backend to take payments, create orders and report their status, in every supported language. I added microinteractions throughout: quantity steppers roll the number up or down in the direction it changes, a ticked checkbox pops in with a small burst of sparks, and sections that no longer apply, like the delivery address, fade away. The animations sit on top of real form controls, so keyboard and screen reader use stays exactly the same. I also covered the flow with end-to-end tests in Cypress.",
         "role": "Front-end engineer"
       },
       "whitehall-ui": {
@@ -62,6 +62,46 @@
         "challenge": "A CV lists what I have done, but not how I build things. I wanted a site a hiring team can read in a minute, where the motion, interaction and accessibility show the craft, in two languages.",
         "solution": "I built it in Next.js 16, React 19 and Tailwind CSS 4, with next-intl for English and Polish and Resend for the contact form. The motion and physics are written from scratch, without an animation library. Unit tests run on the Node test runner and end-to-end tests in Cypress, both in GitHub Actions, and the site is deployed on Vercel.",
         "role": "Author"
+      },
+      "signinapp-website": {
+        "title": "Sign In App website",
+        "subtitle": "Nuxt to Next.js migration",
+        "description": "The marketing website for Sign In App, a visitor and workplace management platform. I moved it from Vue and Nuxt.js to React and Next.js with the App Router, and connected it to Prismic so the marketing team can publish and update pages on their own.",
+        "challenge": "The company website was built on Vue and Nuxt.js, and updating its content was slow. It needed to get faster, and the marketing team needed to manage it without waiting on developers.",
+        "solution": "I planned and carried out the full migration to React and Next.js with the App Router, and integrated Prismic as a headless CMS. Marketing now edits content in Prismic, Next.js builds the pages, and the site is faster and simpler to maintain.",
+        "role": "Front-end engineer"
+      },
+      "signinapp-kiosk": {
+        "title": "Sign In App Kiosk",
+        "subtitle": "Flutter tablet app",
+        "description": "The kiosk app that runs on iPads and Android tablets at reception desks. Visitors sign in and out, scan a QR code to check in and log deliveries, in the language they choose and under each customer's own branding.",
+        "challenge": "The kiosk is the first thing a visitor touches at reception, on many different tablets. It had to stay quick and reliable all day while new features kept shipping.",
+        "solution": "I maintained and enhanced the app in Flutter and Dart, shipping new features, fixing bugs and improving performance on iOS and Android tablets.",
+        "role": "Front-end engineer"
+      },
+      "signinapp-companion": {
+        "title": "Sign In App Companion",
+        "subtitle": "Flutter mobile app",
+        "description": "The mobile app for employees. It lets them sign in to their site from their phone when they arrive, with a map of the site's location, reminders to sign in and out, hours tracking and the day's bookings. Version 3 brought a dark mode.",
+        "challenge": "Employees needed to sign in and out without queuing at a reception kiosk, with the same experience on iOS and Android.",
+        "solution": "I built features in Flutter and Dart for iOS and Android from a single codebase, working closely with designers and backend engineers.",
+        "role": "Front-end engineer"
+      },
+      "reed": {
+        "title": "reed.com",
+        "subtitle": "Marketing website and web estate",
+        "description": "The marketing website for Reed, a specialist recruitment company, built in Next.js with its content in Contentful. As product owner I looked after the web estate around it: launching a run of micro websites, consolidating older sites into fewer, easier to manage ones, and helping out on the front end of reed.com.",
+        "challenge": "Reed had a large web estate, with new micro websites to launch and older sites to consolidate. Every launch needed clear specs, a prioritised backlog and proper testing, often with outside agencies building the sites.",
+        "solution": "As product owner I wrote specifications and acceptance criteria, prioritised the backlog and worked with the agencies and teams building the sites, launching several micro websites and consolidating the estate. On reed.com I also helped with the front end in Next.js and Contentful, and I tracked how the sites performed using analytics and customer feedback.",
+        "role": "Product owner"
+      },
+      "igus": {
+        "title": "igus UK",
+        "subtitle": "Website and e-commerce",
+        "description": "The UK website and online shop for igus, a maker of motion plastics with a large catalogue of engineering parts. I kept products, prices and stock up to date, built custom pages, and created the blog and press sites.",
+        "challenge": "A large product catalogue had to stay accurate on the company's custom-built CMS, and the pages had to load fast and rank well in search.",
+        "solution": "I built custom pages in HTML, CSS and JavaScript, and designed and developed responsive blog and press sites in WordPress with SASS. I optimised images, added structured data, fixed broken links and 404s with Search Console, and reported on traffic in Google Analytics and Data Studio.",
+        "role": "E-commerce & web specialist"
       }
     },
     "count": "{current} / {total}",
