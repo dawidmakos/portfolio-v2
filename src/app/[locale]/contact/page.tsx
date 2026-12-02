@@ -27,7 +27,7 @@ export default function ContactPage() {
 
   return (
     <PageTransition>
-      <section className="mx-auto grid min-h-full w-full max-w-384 content-center items-center gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[5vw] lg:px-[3vw]">
+      <section className="mx-auto grid w-full max-w-384 flex-1 content-center items-center gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[5vw] lg:px-[3vw]">
         <div className="motion-safe:animate-rise">
           <h1 className="font-display text-[clamp(44px,4.4vw,64px)] leading-[0.95] font-extrabold tracking-tight">
             {t('title')}

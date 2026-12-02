@@ -62,8 +62,10 @@ describe('Home on short screens', () => {
       cy.viewport(w, h);
       cy.visit('/');
       cy.get('main h1').parent().should('have.attr', 'data-booted');
-      cy.get('main').should(($main) => {
-        expect($main[0].scrollHeight).to.be.at.most($main[0].clientHeight);
+      cy.document().should(({ documentElement }) => {
+        expect(documentElement.scrollHeight).to.be.at.most(
+          documentElement.clientHeight,
+        );
       });
       cy.contains('main a', 'Projects').should(($pill) => {
         const main = Cypress.$('main')[0].getBoundingClientRect();

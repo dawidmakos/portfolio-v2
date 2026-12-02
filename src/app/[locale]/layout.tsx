@@ -20,7 +20,7 @@ const anybody = Anybody({
   axes: ['wdth'],
 });
 
-const htmlClasses = `${jost.variable} ${anybody.variable} dark antialiased`;
+const htmlClasses = `${jost.variable} ${anybody.variable} dark antialiased scrollbar-gutter-stable`;
 
 export const generateStaticParams = () => {
   return routing.locales.map((locale) => ({ locale }));
@@ -48,9 +48,9 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <NextIntlClientProvider>
-          <div className="isolate flex h-dvh flex-col overflow-hidden">
+          <div className="isolate flex min-h-dvh flex-col">
             <Header />
-            <main className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
+            <main className="relative isolate flex flex-1 flex-col overflow-x-clip">
               {children}
             </main>
             <TabBar />
