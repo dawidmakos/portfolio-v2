@@ -107,10 +107,12 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
     };
     const leave = () => (target = 0);
     addEventListener('pointermove', move);
+    addEventListener('pointerdown', move);
     document.documentElement.addEventListener('pointerleave', leave);
     return () => {
       cancelAnimationFrame(frame);
       removeEventListener('pointermove', move);
+      removeEventListener('pointerdown', move);
       document.documentElement.removeEventListener('pointerleave', leave);
     };
   }, []);
@@ -125,7 +127,7 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
     <div
       ref={ref}
       data-booted={booted}
-      className="peer group relative mb-[max(1.75rem,0.25em)] self-center font-display text-[min(16.4vw,30svh)] leading-[0.82] tracking-tight text-heading sm:text-[min(15.2vw,280px,30svh)] lg:mx-[-3vw]"
+      className="peer group relative mb-[max(1.75rem,0.25em)] touch-pan-y touch-pinch-zoom self-center font-display text-[min(16.4vw,30svh)] leading-[0.82] tracking-tight text-heading select-none sm:text-[min(15.2vw,280px,30svh)] lg:mx-[-3vw]"
     >
       <svg aria-hidden className="absolute size-0">
         <Pixelate id="hero-boot" size={size} gap={gap} />
