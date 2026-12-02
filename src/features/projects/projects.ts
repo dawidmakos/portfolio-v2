@@ -82,6 +82,7 @@ export const projects: Project[] = [
     year: 2019,
     tags: ['Vue 3', 'Tailwind CSS', 'Reka UI', 'Vite', 'Accessibility'],
     image: '/projects/mrz-checker/page.png',
+    url: 'https://mrz-checker.vercel.app/',
   },
 ];
 
