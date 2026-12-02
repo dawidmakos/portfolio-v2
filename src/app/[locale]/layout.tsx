@@ -5,6 +5,7 @@ import { Anybody, Jost } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { locale as rootLocale } from 'next/root-params';
 import { Header } from '@/components/layouts/header';
+import { SkipLink } from '@/components/layouts/skip-link';
 import { TabBar } from '@/components/layouts/tab-bar';
 import { routing } from '@/i18n/routing';
 import { siteUrl } from '@/site';
@@ -41,7 +42,6 @@ export default async function RootLayout({
 }: LayoutProps<'/[locale]'>) {
   const locale = await rootLocale();
   if (!hasLocale(routing.locales, locale)) notFound();
-  const t = await getTranslations('Nav');
 
   return (
     <html lang={locale} className={htmlClasses} suppressHydrationWarning>
@@ -50,12 +50,7 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <NextIntlClientProvider>
           <div className="isolate flex h-dvh flex-col overflow-hidden">
-            <a
-              href="#main"
-              className="pointer-events-none absolute top-2 left-3 z-50 rounded-full bg-cta px-5 py-2.5 text-base font-semibold whitespace-nowrap text-bg opacity-0 focus:pointer-events-auto focus:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cta sm:top-3 sm:left-5 lg:top-4 lg:left-7"
-            >
-              {t('skip')}
-            </a>
+            <SkipLink />
             <Header />
             <main
               id="main"
