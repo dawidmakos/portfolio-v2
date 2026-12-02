@@ -191,7 +191,7 @@ A two-theme palette of near-black or near-white ground, one warm off-white or sl
 
 ## Layout
 
-Pages sit in a centred container (max 96rem) with gutters of 20px, 32px from sm, and 3vw from lg. The header is a three-column grid (logo, centred nav, locale and theme) that wraps the nav to a second row on mobile; the main area scrolls inside a full-height shell so the header never moves.
+Pages sit in a centred container (max 96rem) with gutters of 20px, 32px from sm, and 3vw from lg. From sm the header is a three-column grid (logo, centred nav, locale and theme); below sm it is one 48px row (logo, locale and theme) and the nav moves to a tab bar docked under the main area. The main area scrolls inside a full-height shell, so neither the header nor the tab bar ever moves.
 
 The dominant desktop composition is a **5/7 split** (5fr information, 7fr object) with a 4 to 5vw gap: Projects (info column beside the window deck), case studies (text beside the window), About intro, the timeline detail panel, and Contact (heading beside the "New message" window). Under lg the split stacks; on Projects the deck comes first and the info sits below.
 
@@ -274,10 +274,17 @@ The kinetic display headline, drawn through two SVG pixelate filters over live v
 - **Pixel build:** "one pixel at a time" stays hidden until 450ms after the boot, then builds as pixel art in the headline colour (yellow in dark, cornflower in light): 3px squares on a 4px grid, lit where the real glyphs cover at least 30 percent of a cell, in random order. The first six land one at a time, 80ms apart, popping in larger and shrinking into place; the rest pour in over 700ms with an accelerating rate. Once the mosaic is whole it holds 100ms, then sharpens to a gapless 2px grid lit at 50 percent coverage (so it carries the same weight as the type) for 100ms and swaps to the crisp text. The text is already in ink underneath; an aria-hidden copy in the headline colour sits exactly on top and fades out over 700ms (opacity, so it runs on the compositor and stays smooth while the kinetic headline keeps the main thread busy). White text and pixels never share the screen. The grid is built in device pixels from the text's measured baseline, so the last pixel frame registers with the real glyphs at any display scale. Off under reduced motion; without scripting the text is simply there.
 
 ### Navigation
-- **Style:** four Jost 500 links (14px, 15px from sm, 18px from lg), spaced 16 to 32px.
+- **Style:** from sm, four Jost 500 links in the header (15px, 18px from lg), spaced 24 to 32px. Below sm they live in the tab bar.
 - **States:** the current page carries a 2px underline in the text colour; on hover the underline draws in from the left and leaves to the right (500ms, house ease). Focus is a 2px outline in the CTA colour, as on every focusable element: haze blue is too faint on the light ground (1.75:1) to mark focus.
-- **Transitions:** links moving right or left in the nav order trigger forward or back page crossfades (150ms out, 250ms in after 100ms); the header stays still across navigation.
-- **Locale switcher:** rounded trigger with the locale code and a flag, opening a 12px-radius popover that scales in from 95 percent.
+- **Transitions:** links moving right or left in the nav order trigger forward or back page crossfades (150ms out, 250ms in after 100ms); the header and the tab bar stay still across navigation.
+- **Locale switcher:** rounded trigger with the locale code and a flag, opening a 12px-radius popover that scales in from 95 percent. It and the theme toggle extend their hit areas to 44px tall with an invisible pseudo-element, so the slim mobile header stays tappable.
+
+### Tab Bar
+Below sm the nav is a 64px bar under the main area, with a hairline top border in ink at 10 percent. It has four equal tabs, each a 22px stroke icon (home, browser window, person, envelope) over a 12px Jost 500 label: muted when idle, ink when selected.
+- **Selection:** a 56 by 32px pill in the accent (yellow in dark, haze blue in light) sits behind the selected icon, and that icon turns near-black on it. Inside the pill, a full-width copy of the icons slides the opposite way, so the dark icon is exactly the part the pill covers, even mid-move. Both move with translate only, so the motion stays on the compositor. The pill glides between tabs on the house spring (stiffness 260, damping 24, as a CSS linear() curve) and moves the moment a tab is tapped, not when the page arrives.
+- **Grab and slide:** press anywhere on the bar and slide. Past 6px the pill lifts (scale 1.1 with the selected shadow, so it magnifies the icon under it) and follows the finger with a 100ms glide, rubber-banding at a quarter of the overshoot beyond the end tabs. Crossing a tab ticks the vibration motor where the platform has one. Release snaps to the tab under the finger and navigates. A drag never fires a link click, and a plain tap stays an ordinary link.
+- **Touch:** a pressed tab squishes to 0.9 (100ms) and springs back. The icon then redraws itself once, one stroke-draw vocabulary for all four: Home's roof draws out from the peak and its door rises from both jambs; the Projects window traces round and its two dots pop in; the person's head traces and the shoulders draw out from the middle; the envelope traces and its flap seals from both corners to the centre (700ms, house ease). Tapping the current tab scrolls the page back to the top.
+- **Reduced motion:** the pill jumps, nothing squishes or redraws, and scrolling to the top is instant.
 
 ### Theme Toggle
 A pill switch (56 to 64px by 32 to 36px) with a 2px accent border and an accent thumb carrying a sun or moon. On hover the track fills with the accent at 15 percent and the thumb peeks 4px toward the side it would switch to (300ms). Switching grows the new theme as a circle from the toggle over 650ms; the header changes with the circle.

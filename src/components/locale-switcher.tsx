@@ -55,7 +55,7 @@ export const LocaleSwitcher = () => {
     <Menu.Root>
       <Menu.Trigger
         aria-label={t('language', { code, current: NAMES[locale] })}
-        className="flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors hover:bg-fg/10 focus-visible:outline-2 focus-visible:outline-cta data-popup-open:bg-fg/10 lg:px-3 lg:py-2 lg:text-base"
+        className="relative flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors before:absolute before:inset-x-0 before:-inset-y-1.5 hover:bg-fg/10 focus-visible:outline-2 focus-visible:outline-cta data-popup-open:bg-fg/10 lg:px-3 lg:py-2 lg:text-base"
       >
         {code}
         <Flag locale={locale} />

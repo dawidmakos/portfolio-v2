@@ -13,6 +13,39 @@
   --window: #ffffff;
   --logo: #020617;
   --logo-hi: #ffc300;
+  --ease-spring: linear(
+    0,
+    0.051,
+    0.161,
+    0.29,
+    0.433,
+    0.567,
+    0.686,
+    0.78,
+    0.86,
+    0.92,
+    0.964,
+    0.993,
+    1.012,
+    1.023,
+    1.028,
+    1.029,
+    1.027,
+    1.023,
+    1.019,
+    1.016,
+    1.012,
+    1.008,
+    1.006,
+    1.004,
+    1
+  );
+}
+
+@supports not (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  }
 }
 
 .dark {
@@ -110,14 +143,17 @@
 ::view-transition {
   pointer-events: none;
 }
-::view-transition-group(site-header) {
+::view-transition-group(site-header),
+::view-transition-group(site-nav) {
   animation: none;
   z-index: 100;
 }
-::view-transition-old(site-header) {
+::view-transition-old(site-header),
+::view-transition-old(site-nav) {
   display: none;
 }
-::view-transition-new(site-header) {
+::view-transition-new(site-header),
+::view-transition-new(site-nav) {
   animation: none;
 }
 /* Plain crossfade (each page's animate-rise supplies the motion); the 100ms delay stops the two pages ghosting. */
@@ -159,7 +195,8 @@
   mix-blend-mode: normal;
 }
 /* Keep the header in the root snapshot so it changes with the circle instead of ahead of it. */
-.theme-vt header {
+.theme-vt header,
+.theme-vt nav {
   view-transition-name: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
