@@ -198,7 +198,8 @@ export const Hobbies = () => {
   };
   const keepOpen = () => clearTimeout(timer.current);
   const onCardLeave = ({ pointerType }: PointerEvent) => {
-    if (pointerType === 'mouse') hide();
+    const keyboard = wrap.current?.querySelector(':focus-visible');
+    if (pointerType === 'mouse' && !keyboard) hide();
   };
   const cardClasses = open
     ? 'visible pointer-coarse:pointer-events-none'
