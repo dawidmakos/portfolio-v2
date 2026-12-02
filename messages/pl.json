@@ -18,7 +18,8 @@
   "Home": {
     "title": "Front-end Engineer",
     "tagline": "<lead>Ulepszam sieć,</lead> <px>piksel po pikselu</px>",
-    "cta": "Projekty"
+    "cta": "Projekty",
+    "pause": "Wstrzymaj animację tytułu"
   },
   "Projects": {
     "title": "Projekty",

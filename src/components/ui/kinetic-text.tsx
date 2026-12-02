@@ -1,13 +1,12 @@
 'use client';
 
-import { Fragment, useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef, useSyncExternalStore } from 'react';
 
 // One loop and one pointer listener drive every KineticText on the page.
 const letters = new Set<HTMLElement>();
 let pointer: { x: number; y: number } | null = null;
 let running = false;
 let listening = false;
-let born = 0;
 let lastShape = '';
 const drawn = new WeakMap<
   HTMLElement,
@@ -31,8 +30,8 @@ const frame = (t: number) => {
   }
   const els = [...letters].filter((el) => el.checkVisibility());
   const reach = innerWidth * 0.28;
-  const calm = Math.min(1, Math.max(0, (t - born - 2000) / 3000));
-  const breath = 1 - calm * calm * (3 - 2 * calm);
+  const breath = amplitude(t);
+  if (!tween.to && !resting && t >= tween.at + tween.dur) showResting(true);
   const ks = els.map((el) => {
     const at = drawn.get(el);
     const wave =
@@ -123,6 +122,61 @@ const start = () => {
   wake();
 };
 
+const storedPause = () => {
+  try {
+    return localStorage.getItem('kinetic') === 'still';
+  } catch {
+    return false;
+  }
+};
+let paused = storedPause();
+let resting = paused;
+let tween = { from: 0, to: 0, at: 0, dur: 1 };
+const restingListeners = new Set<() => void>();
+
+const amplitude = (t: number) => {
+  const { from, to, at, dur } = tween;
+  const k = Math.min(1, Math.max(0, (t - at) / dur));
+  return from + (to - from) * k * k * (3 - 2 * k);
+};
+
+const showResting = (next: boolean) => {
+  resting = next;
+  restingListeners.forEach((onChange) => onChange());
+};
+
+const breathe = () => {
+  tween = { from: 1, to: 0, at: performance.now() + 2000, dur: 3000 };
+  showResting(false);
+};
+
+const subscribeResting = (onChange: () => void) => {
+  restingListeners.add(onChange);
+  return () => {
+    restingListeners.delete(onChange);
+  };
+};
+
+export const useKineticResting = () => {
+  return useSyncExternalStore(
+    subscribeResting,
+    () => resting,
+    () => false,
+  );
+};
+
+export const setKineticResting = (next: boolean) => {
+  const now = performance.now();
+  tween = { from: amplitude(now), to: Number(!next), at: now, dur: 600 };
+  paused = next;
+  try {
+    if (next) localStorage.setItem('kinetic', 'still');
+    else localStorage.removeItem('kinetic');
+  } catch {}
+  showResting(next);
+  wake();
+};
+
 export const KineticText = ({ text }: { text: string }) => {
   const ref = useRef<HTMLSpanElement>(null);
 
@@ -178,7 +232,7 @@ export const KineticText = ({ text }: { text: string }) => {
 
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       own.forEach((el) => letters.add(el));
-      born = performance.now();
+      if (!paused && !tween.to) breathe();
       start();
     }
     return () => {

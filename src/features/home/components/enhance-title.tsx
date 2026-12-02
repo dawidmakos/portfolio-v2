@@ -1,7 +1,13 @@
 'use client';
 
+import { Toggle } from '@base-ui/react/toggle';
 import { useEffect, useRef, useState } from 'react';
-import { KineticText } from '@/components/ui/kinetic-text';
+import {
+  KineticText,
+  setKineticResting,
+  useKineticResting,
+} from '@/components/ui/kinetic-text';
+import { pauseIcon, playIcon, StrokeIcon } from '@/components/ui/stroke-icon';
 
 const BOOT = [
   { size: 96, gap: 10, ms: 320 },
@@ -49,9 +55,20 @@ const Pixelate = ({
 
 let introSeen = false;
 
-export const EnhanceTitle = ({ text }: { text: string }) => {
+const pauseClasses =
+  'invisible absolute top-full right-0 grid size-10 place-items-center rounded-full border-2 border-heading text-base text-heading opacity-0 transition-[opacity,visibility,background-color] duration-300 group-data-booted:visible group-data-booted:opacity-100 in-data-[intro=off]:visible in-data-[intro=off]:opacity-100 hover:bg-accent/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta motion-reduce:hidden lg:right-[3vw]';
+
+export const EnhanceTitle = ({
+  text,
+  pauseLabel,
+}: {
+  text: string;
+  pauseLabel: string;
+}) => {
   const ref = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(() => (introSeen ? BOOT.length : 0));
+  const resting = useKineticResting();
+  const restingIcon = resting ? playIcon : pauseIcon;
 
   useEffect(() => {
     const html = document.documentElement;
@@ -148,6 +165,14 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
       >
         <KineticText text={text} />
       </div>
+      <Toggle
+        pressed={resting}
+        onPressedChange={setKineticResting}
+        aria-label={pauseLabel}
+        className={pauseClasses}
+      >
+        <StrokeIcon strokes={restingIcon} />
+      </Toggle>
     </div>
   );
 };
