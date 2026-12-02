@@ -166,10 +166,8 @@ describe('Hero headline with enlarged text', () => {
     cy.viewport(390, 844);
     cy.visit('/');
     fontsReady();
-    cy.get('main h1').then(($h1) => {
-      $h1[0].style.fontSize = '130%';
-      $h1[0].ownerDocument.defaultView!.dispatchEvent(new Event('resize'));
-    });
+    cy.get('main h1').invoke('css', 'font-size', '130%');
+    cy.window().trigger('resize');
     cy.get('main h1 [data-i]').should(($letters) => {
       $letters.each((_, letter) => {
         const { left, right } = letter.getBoundingClientRect();

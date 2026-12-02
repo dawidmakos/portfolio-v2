@@ -39,7 +39,7 @@ export const About = () => {
               width={96}
               height={96}
               preload
-              className="size-24 rounded-full object-cover"
+              className="size-24 rounded-full bg-accent object-cover"
             />
             <div>
               <p className="text-[26px] leading-tight font-semibold">{name}</p>
