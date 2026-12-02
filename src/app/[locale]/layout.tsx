@@ -11,7 +11,7 @@ import { siteUrl } from '@/site';
 import '../globals.css';
 
 const themeScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}`;
-const introScript = `setTimeout(function(){var d=document.documentElement;if(!d.dataset.intro&&document.getElementById("hero-boot"))d.dataset.intro="off"},3000)`;
+const introScript = `try{if(localStorage.getItem("kinetic")==="still")document.documentElement.dataset.intro="off"}catch(e){}setTimeout(function(){var d=document.documentElement;if(!d.dataset.intro&&document.getElementById("hero-boot"))d.dataset.intro="off"},3000)`;
 
 const jost = Jost({ variable: '--font-jost', subsets: ['latin'] });
 const anybody = Anybody({

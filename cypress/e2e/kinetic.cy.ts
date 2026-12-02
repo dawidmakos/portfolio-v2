@@ -61,7 +61,7 @@ describe('Hero headline', () => {
 });
 
 describe('Hero headline breathing', () => {
-  it('settles within 5 seconds, then swells again under the pointer', () => {
+  it('breathes for 10 seconds after the boot, settles, then swells again under the pointer', () => {
     const axes = ($letters: JQuery<HTMLElement>) => {
       return $letters
         .toArray()
@@ -71,7 +71,17 @@ describe('Hero headline breathing', () => {
     cy.viewport(1440, 900);
     cy.visit('/');
     cy.get('main h1').parent().should('have.attr', 'data-booted');
-    cy.wait(5000);
+    cy.wait(9000);
+    cy.get('main button[aria-pressed]').should(
+      'have.attr',
+      'aria-pressed',
+      'false',
+    );
+    cy.get('main button[aria-pressed]', { timeout: 8000 }).should(
+      'have.attr',
+      'aria-pressed',
+      'true',
+    );
     cy.get('main h1 [data-i]').then(($letters) => {
       const rest = axes($letters);
       cy.wait(300);
@@ -121,12 +131,12 @@ describe('Hero headline pause', () => {
     cy.visit('/');
     pressed('false');
     breath((level) => expect(level).to.be.above(0.9));
-    pressed('true', 8000);
+    pressed('true', 18000);
     breath((level) => expect(level).to.eq(0));
     settled(true);
   });
 
-  it('stops early, remembers it after a reload and plays until paused', () => {
+  it('stops early, skips the intro after a reload and plays until paused', () => {
     cy.viewport(1440, 900);
     cy.visit('/');
     cy.get('main h1').parent().should('have.attr', 'data-booted');
@@ -136,6 +146,7 @@ describe('Hero headline pause', () => {
     pressed('true');
     settled(true);
     cy.reload();
+    cy.get('html').should('have.attr', 'data-intro', 'off');
     pressed('true');
     settled(true);
     cy.get('main button[aria-pressed]').click();
