@@ -99,7 +99,7 @@
         "subtitle": "Strona i sklep internetowy",
         "description": "Brytyjska strona i sklep internetowy igus, producenta tworzyw ruchomych (motion plastics) z dużym katalogiem części technicznych. Dbałem o aktualność produktów, cen i stanów magazynowych, budowałem własne podstrony oraz stworzyłem blog i serwis prasowy.",
         "challenge": "Duży katalog produktów musiał pozostać aktualny w autorskim CMS firmy, a strony musiały szybko się ładować i dobrze pozycjonować w wyszukiwarce.",
-        "solution": "Budowałem własne podstrony w HTML, CSS i JavaScript oraz zaprojektowałem i zbudowałem responsywny blog i serwis prasowy w WordPressie z SASS. Optymalizowałem obrazy, dodawałem dane strukturalne, naprawiałem niedziałające linki i błędy 404 za pomocą Search Console oraz raportowałem ruch w Google Analytics i Data Studio. Napisałem też prosty scraper w Pythonie, który eksportował dane produktów do CSV.",
+        "solution": "Budowałem własne podstrony w HTML, CSS i JavaScript oraz zaprojektowałem i zbudowałem responsywny blog i serwis prasowy w WordPressie z SASS. Optymalizowałem obrazy, dodawałem dane strukturalne, naprawiałem niedziałające linki i błędy 404 za pomocą Search Console oraz raportowałem ruch w Google Analytics i Data Studio.",
         "role": "E-commerce & web specialist"
       }
     },
