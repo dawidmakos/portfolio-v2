@@ -151,7 +151,7 @@ A two-theme palette of near-black or near-white ground, one warm off-white or sl
 
 ### Primary
 - **Signal Yellow** (signal-yellow): dark-theme accent, heading colour and CTA fill. It marks primary actions (pill CTAs), the selected and current state (timeline "now" marker, focus outlines, caret), the logo pixels, the home display type, the theme toggle, the disc behind the About avatar, and the engineering category on the About career timeline. Text selection uses it in both themes.
-- **Haze Blue** (haze-blue): light-theme accent. It takes over every accent role in light (focus outlines, the theme toggle's hover fill, engineering timeline bars, now marker, caret) but never the CTA fill, nor the toggle's border and thumb, which take the cornflower heading colour so they hold 3:1 on the light ground.
+- **Haze Blue** (haze-blue): light-theme accent. It takes over every accent role in light (focus outlines, the theme toggle's hover fill, the selected engineering timeline bar, now marker, caret) but never the CTA fill, nor the toggle's border and thumb or the engineering bars' resting ring, which take the cornflower heading colour so they hold 3:1 on the light ground.
 - **Cornflower** (cornflower): light-theme heading colour for the kinetic display type, and the lit-pixel colour of the logo in light. Darkened from haze blue to keep large-text contrast.
 
 ### Neutral
