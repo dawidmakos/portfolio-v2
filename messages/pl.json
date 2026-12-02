@@ -115,9 +115,9 @@
         "title": "Order Hall",
         "subtitle": "Planer postaci i spis serwera",
         "description": "Zbrojownia postaci, planer i spis serwera dla światów World of Warcraft: Legion na TauriWoW. Gracze sprawdzają ekwipunek, talenty i artefakt dowolnej postaci, planują buildy w kalkulatorach artefaktów i talentów, układają trasy Mythic+ pod afiksy danego tygodnia oraz przeglądają rankingi i spis ponad miliona postaci.",
-        "challenge": "API TauriWoW jest nieudokumentowane i ukryte za logowaniem, jedyna publiczna biblioteka jest zarchiwizowana i napisana dla starszego dodatku, a talenty zwraca jako pozycje w rzędach, bez nazw. Zanim cokolwiek dało się pokazać, dane musiały stać się wiarygodne.",
-        "solution": "Zweryfikowałem kontrakt API bezpośrednio na działającym serwerze i sprawdzam odpowiedzi schematami Zod, bo to samo pole zmienia typ między endpointami. Nazwy, ikony i opisy talentów pochodzą z danych samej gry, łączonych skryptami przy budowaniu. Każde wywołanie API działa po stronie serwera, więc sekret nigdy nie trafia do przeglądarki, a GitHub Actions regularnie przeszukują serwer, odbudowując spis i rankingi. Zbudowane w Next.js 16, Tailwind CSS 4 i Base UI.",
-        "role": "Author"
+        "challenge": "API TauriWoW jest nieudokumentowane i ukryte za logowaniem, jedyna publiczna biblioteka jest zarchiwizowana i napisana dla starszego dodatku, a samo API zwraca talenty jako pozycje w rzędach, bez nazw. Zanim cokolwiek dało się pokazać, dane musiały stać się wiarygodne.",
+        "solution": "Zweryfikowałem kontrakt API bezpośrednio na działającym serwerze i sprawdzam odpowiedzi schematami Zod, bo to samo pole zmienia typ między endpointami. Nazwy, ikony i opisy talentów pochodzą z danych samej gry, łączonych skryptami przy budowaniu. Każde wywołanie API działa po stronie serwera, więc dane dostępowe do API nigdy nie trafiają do przeglądarki, a GitHub Actions regularnie pobierają dane z serwera, odbudowując spis i rankingi. Całość zbudowałem w Next.js 16, Tailwind CSS 4 i Base UI.",
+        "role": "Autor"
       }
     },
     "count": "{current} / {total}",

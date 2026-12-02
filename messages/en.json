@@ -115,8 +115,8 @@
         "title": "Order Hall",
         "subtitle": "Character planner and realm census",
         "description": "A character armoury, planner and realm census for the World of Warcraft: Legion realms on TauriWoW. Players look up any character's gear, talents and artifact, plan builds with artifact and talent calculators, route Mythic+ dungeons around each week's affixes, and browse leaderboards and a census of more than a million characters.",
-        "challenge": "TauriWoW's API is undocumented behind a login, its only public wrapper is archived and written for an older expansion, and it returns talents as row positions with no names. The data had to be made trustworthy before any of it could be shown.",
-        "solution": "I verified the API contract directly against the live server and validate its responses with Zod schemas, since the same field changes type between endpoints. Talent names, icons and tooltips come from the game's own client data, joined in by build scripts. Every API call runs server-side so the secret never reaches the browser, and GitHub Actions crawl the realm on a schedule to rebuild the census and leaderboards. It is built with Next.js 16, Tailwind CSS 4 and Base UI.",
+        "challenge": "TauriWoW's API is undocumented behind a login, its only public wrapper is archived and written for an older expansion, and the API itself returns talents as row positions with no names. The data had to be made trustworthy before any of it could be shown.",
+        "solution": "I verified the API contract directly against the live server and validate its responses with Zod schemas, since the same field changes type between endpoints. Talent names, icons and tooltips come from the game's own client data, joined in by build scripts. Every API call runs server-side so the API credentials never reach the browser, and GitHub Actions crawl the realm on a schedule to rebuild the census and leaderboards. It is built with Next.js 16, Tailwind CSS 4 and Base UI.",
         "role": "Author"
       }
     },
