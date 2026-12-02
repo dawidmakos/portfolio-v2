@@ -260,8 +260,8 @@ The Outside work sentence stays word for word; each hobby word is a button with 
 
 ### Inputs / Fields
 - **Style:** fields live inside the "New message" window as mail-style rows: a 72 to 88px muted key column, a transparent borderless control, and a 10 percent ink row divider. No boxed inputs.
-- **Focus:** the key brightens from muted to ink; the caret is the accent. No focus ring on the bare control; the row is the field.
-- **Error:** a 2px inset bottom rule in red (red-700 light, red-400 dark) plus a red 15px message.
+- **Focus:** the key brightens from muted to ink, a 2px inset bottom rule in the CTA colour marks the row, and the caret is the CTA colour. No outline on the bare control; the row is the field.
+- **Error:** a 2px inset bottom rule in red (red-700 light, red-400 dark) plus a red 15px message. The red rule wins over the focus rule.
 - **Send moment:** on success the window dips, then lifts up and right, shrinking, rotating and blurring away (750ms); an accent circle with a check that draws in (500ms, 800ms delay) takes its place.
 
 ### Pixel Headline (signature, home hero)

@@ -1,7 +1,7 @@
 'use server';
 
 import { Resend } from 'resend';
-import { parseMessage } from '../validate.ts';
+import { parseMessage, readFields } from '../validate.ts';
 
 type SendMessageState = {
   status: 'idle' | 'sent' | 'invalid' | 'error';
@@ -14,11 +14,7 @@ export const sendMessage = async (
 ): Promise<SendMessageState> => {
   if (formData.get('company')) return { status: 'sent' };
 
-  const fields = {
-    name: String(formData.get('name') ?? ''),
-    email: String(formData.get('email') ?? ''),
-    message: String(formData.get('message') ?? ''),
-  };
+  const fields = readFields(formData);
   const parsed = parseMessage(formData);
   if (!parsed) return { status: 'invalid', fields };
   const { name, email, message } = parsed;

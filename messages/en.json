@@ -82,7 +82,8 @@
     "sending": "Sending…",
     "errors": {
       "required": "This field is required.",
-      "invalidEmail": "Enter a valid email address."
+      "invalidEmail": "Enter a valid email address.",
+      "tooLong": "Keep it to {max, number} characters."
     },
     "status": {
       "sent": "Thanks! Your message is on its way.",
