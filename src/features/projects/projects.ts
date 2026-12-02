@@ -91,6 +91,19 @@ export const projects: Project[] = [
     image: '/projects/dojo/page.png',
     url: 'https://tm470-project.vercel.app/',
   },
+  {
+    id: 'cardamom',
+    year: 2026,
+    tags: [
+      'React 19',
+      'AdonisJS',
+      'PostgreSQL',
+      'TanStack Query',
+      'Tailwind CSS',
+    ],
+    image: '/projects/cardamom/page.png',
+    url: 'https://cardamom-beryl.vercel.app/',
+  },
 ];
 
 const endYear = ({ year }: Project) => Number(String(year).slice(-4));
