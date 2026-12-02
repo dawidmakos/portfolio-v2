@@ -98,6 +98,7 @@
     "name": "Dawid Makos",
     "role": "Front-end Engineer",
     "currently": "Obecnie",
+    "location": "Zdalnie",
     "education": "Wykształcenie",
     "clearance": "Poświadczenie bezpieczeństwa",
     "intro1": "Jestem inżynierem front-endu. Buduję aplikacje webowe w TypeScript, React i Next.js, od współdzielonych bibliotek komponentów po proces zakupu i płatności, i dbam o to, żeby działały z klawiaturą i czytnikiem ekranu. Ostatnio wchodzę też w back-end i buduję aplikacje full-stack, zaczynając od bazy danych.",
@@ -137,7 +138,7 @@
       "marketing": "Marketing cyfrowy"
     },
     "sideTitle": "Po godzinach",
-    "sideIntro": "Poza pracą <lift>trenuję siłowo</lift>, <cook>gotuję</cook> i <travel>podróżuję</travel>, kiedy tylko mogę. Uwielbiam <cats>koty</cats>, <games>gram w gry</games> i coraz bardziej interesuję się <fungi>mykologią</fungi>.",
+    "sideIntro": "Poza pracą <lift>trenuję siłowo</lift>, <cook>gotuję</cook> <nb>i <travel>podróżuję</travel></nb>, kiedy tylko mogę. Uwielbiam <cats>koty</cats>, <games>gram w gry</games> i coraz bardziej interesuję się <fungi>mykologią</fungi>.",
     "hobbies": {
       "lift": {
         "title": "Trening siłowy",

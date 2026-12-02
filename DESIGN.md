@@ -108,13 +108,13 @@ components:
     textColor: "{colors.bone-ink}"
     rounded: "{rounded.panel}"
     padding: "0 10px"
-    height: "64px"
+    height: "76px"
   timeline-bar-engineering:
     backgroundColor: "{colors.signal-yellow}"
     textColor: "{colors.slate-ink}"
     rounded: "{rounded.panel}"
     padding: "0 10px"
-    height: "64px"
+    height: "76px"
   theme-toggle:
     backgroundColor: "{colors.night-ground}"
     rounded: "{rounded.full}"
@@ -133,7 +133,7 @@ components:
 
 The site proves front-end craft by handing the visitor real interface objects: a home headline that resolves from square pixels into live type and answers the pointer with a pixel lens, a deck of browser windows they can drag and flick, a career they can scrub, a "New message" window that sends. The recurring object is the browser window; the logo's square-pixel grid is the material of the home hero. Everything else stays quiet so the objects carry the page: a near-black ground, off-white ink, generous gutters, one yellow for whatever is actionable or selected, and type that is loud on the home page and calm everywhere else.
 
-Dark is the default (the html element ships with `.dark`). Light is a real second theme, not an inversion of yellow: the light accent is a cool haze blue, light headings are cornflower, and the primary CTA turns to ink because yellow on the light ground does not hold contrast. Motion is physical and short: a pixel boot for the home headline, springs for the deck, an 8px lift for selection, a shared-element morph from deck to case study on forward navigation, and a theme switch that grows as a circle from the toggle. Every motion respects `prefers-reduced-motion`.
+Dark is the default (the html element ships with `.dark`). Light is a real second theme, not an inversion of yellow: the light accent is a cool haze blue, light headings are cornflower, and the primary CTA turns to ink because yellow on the light ground does not hold contrast. Motion is physical and short: a pixel boot for the home headline, springs for the deck, a shared-element morph from deck to case study on forward navigation, and a theme switch that grows as a circle from the toggle. Every motion respects `prefers-reduced-motion`.
 
 The site reads as an engineer's interaction work, never as a graphic-design metaphor. There are no eyebrow labels, card grids, scroll-driven reveals, or 3D type.
 
@@ -151,7 +151,7 @@ A two-theme palette of near-black or near-white ground, one warm off-white or sl
 
 ### Primary
 - **Signal Yellow** (signal-yellow): dark-theme accent, heading colour and CTA fill. It marks primary actions (pill CTAs), the selected and current state (timeline "now" marker, focus outlines, caret), the logo pixels, the home display type, the theme toggle, the disc behind the About avatar, and the engineering category on the About career timeline. Text selection uses it in both themes.
-- **Haze Blue** (haze-blue): light-theme accent. It takes over every accent role in light (focus outlines, the theme toggle's hover fill, engineering timeline bars, now marker, caret) but never the CTA fill, nor the toggle's border and thumb, which take the cornflower heading colour so they hold 3:1 on the light ground.
+- **Haze Blue** (haze-blue): light-theme accent. It takes over every accent role in light (focus outlines, the theme toggle's hover fill, the selected engineering timeline bar, now marker, caret) but never the CTA fill, nor the toggle's border and thumb or the engineering bars' resting ring, which take the cornflower heading colour so they hold 3:1 on the light ground.
 - **Cornflower** (cornflower): light-theme heading colour for the kinetic display type, and the lit-pixel colour of the logo in light. Darkened from haze blue to keep large-text contrast.
 
 ### Neutral
@@ -162,7 +162,7 @@ A two-theme palette of near-black or near-white ground, one warm off-white or sl
 - **Day Ground** (day-ground), **Slate Ink** (slate-ink), **Slate Muted** (slate-muted), **Day Window** (day-window): the light-theme equivalents. Slate Ink is also the light CTA fill and the light logo colour.
 
 ### Named Rules
-**The One Accent Rule.** Each theme has exactly one accent, and it means "act here", "this is selected", or "this is me" (logo, toggle, the About avatar disc: a cut-out photo on the accent). The About timeline is the one categorical use: engineering roles take the accent, product and web roles take a neutral ink tint. The one sanctioned exception is the About toolkit graph, where a lit tool pill shows its brand mark in its brand colour (marks are ink at rest); the accent marks the lit path in dark, and Slate Ink marks it in light.
+**The One Accent Rule.** Each theme has exactly one accent, and it means "act here", "this is selected", or "this is me" (logo, toggle, the About avatar disc: a cut-out photo on the accent). The About timeline is the one categorical use: engineering roles take an accent ring at rest and the accent fill when selected, and product and web roles take a neutral ink ring. In light the engineering ring is cornflower, because haze blue is too pale for a 1px ring. The one sanctioned exception is the About toolkit graph, where a lit tool pill shows its brand mark in its brand colour (marks are ink at rest); the accent marks the lit path in dark, and Slate Ink marks it in light.
 
 **The Ink CTA Rule.** In light, the primary pill is Slate Ink on Day Ground, never yellow or haze blue. Contrast decides the CTA, not brand colour.
 
@@ -195,20 +195,20 @@ Pages sit in a centred container (max 96rem) with gutters of 20px, 32px from sm,
 
 The dominant desktop composition is a **5/7 split** (5fr information, 7fr object) with a 4 to 5vw gap: Projects (info column beside the window deck), case studies (text beside the window), About intro, the timeline detail panel, and Contact (heading beside the "New message" window). Under lg the split stacks; on Projects the deck comes first and the info sits below.
 
-Sections are separated by large vertical space (96 to 112px) and a 15 percent ink hairline, not by panels or background bands. The career timeline is a proportional, horizontally scrollable track below lg, with a right-edge fade mask as the scroll cue; its scroll opens at the left, the start of the career.
+Sections are separated by large vertical space (96 to 112px) and a 15 percent ink hairline, not by panels or background bands. The career timeline is a proportional, horizontally scrollable track below lg, with a right-edge fade mask as the scroll cue; its scroll opens at the right end, on the latest job.
 
 ## Elevation & Depth
 
-The ground is flat. Depth belongs to objects: windows float on long, soft, offset shadows, and a selected timeline bar lifts. Shadows are deep and diffuse, never hard-edged.
+The ground is flat. Depth belongs to objects: windows float on long, soft, offset shadows, and a dragged toolkit pill lifts. Shadows are deep and diffuse, never hard-edged.
 
 ### Shadow Vocabulary
 - **Window, light** (`0 30px 60px -30px rgb(2 6 23 / 0.35)`): every browser window in light.
 - **Window, dark** (`0 40px 80px -30px rgb(0 0 0 / 0.85)`): every browser window in dark.
-- **Selected lift** (`0 18px 30px -12px rgb(0 0 0 / 0.6)`, with an 8px upward translate): the selected career bar.
+- **Selected lift** (`0 18px 30px -12px rgb(0 0 0 / 0.6)` in dark, `rgb(2 6 23 / 0.3)` in light, with a 1.06 scale): a dragged toolkit pill.
 - **Popover**: the locale menu uses a large soft shadow over a 10 percent ink border.
 
 ### Named Rules
-**The Objects Float Rule.** Only handled objects (windows, the selected bar, the popover) cast shadows. Text, sections and the ground never do.
+**The Objects Float Rule.** Only handled objects (windows, a dragged toolkit pill, the popover) cast shadows. Text, sections and the ground never do.
 
 **The Stacked Deck Rule.** Depth in the deck is position, scale and dimming: each back window steps 34px right and 30px up, rotates 4 degrees, scales by 0.94, and sits under a ground-coloured veil at 0.42 opacity.
 
@@ -246,17 +246,17 @@ Rounded, warm and responsive: the arrow pulls away as you approach.
 Front window up to 640px wide. Drag or flick it with a spring (stiffness 260, damping 24) and velocity throw; a thrown window fades past 220px and tucks behind. Back windows follow the Stacked Deck Rule. The info column renders every project's block in one grid cell with only the current one visible, so the controls never move; the new block enters with the swap animation (10px rise, 450ms). One polite live region announces the current project. The front window shares a view-transition name with the case-study window and morphs into it (550ms, house ease) on forward navigation only; going back is a plain crossfade.
 
 ### Career Timeline (signature)
-A tabs pattern drawn as proportional bars on a month scale with dashed year ticks. Product and web roles are 10 percent ink with a 14 percent inset ring; engineering roles are filled with the accent and slate text. A 2px accent line with a dot marks "now". The selected bar lifts 8px with the selected shadow; its detail panel below (5/7 split, hairline top) enters with the swap animation. Arrow keys move between tabs.
+A tabs pattern drawn as proportional bars on a month scale with dashed year ticks. The track starts in January of the first job's year, and a dashed stub fills the lead-in before the first job. Bars are 76px tall; the company and the role can each take two lines. At rest, product and web roles carry a 14 percent ink inset ring and muted text, and engineering roles carry an accent ring (half strength in dark, cornflower in light) with accent text in dark. Selection is a fill: the accent with slate text for engineering, 15 percent ink with a 60 percent ink ring for product. There is no lift. A 2px accent line with a dot marks "now". The detail panel below (5/7 split, hairline top) enters with the swap animation. A mouse selects a bar by moving over it, never by scrolling; touch and pen select on tap; arrow keys, Home and End move between tabs. The legend shows the resting rings.
 
 ### Toolkit Graph (signature, About)
-A live module graph, full width below the Toolkit heading, above Experience. The pixel d is the root node (a window-coloured disc that replays the logo's pixel run on hover); six category hubs are pills (Jost 600, 20 percent ink border), and each tool is a smaller pill (Jost 500) with its mark in the pill's ink. Tools Dawid uses day to day (the `everyday` list) are full ink with a 20 percent border; the rest are 70 percent ink with a 12 percent border. A lit tool shows its mark in brand colour, falling back to ink when the colour is too dark or too light for the theme. Edges are curved ink hairlines at 15 to 20 percent. Every name is readable at rest, and there are no counts.
+A live module graph, full width below the Toolkit heading, after Experience. The pixel d is the root node (a window-coloured disc that replays the logo's pixel run on hover); six category hubs are pills (Jost 600, 20 percent ink border), and each tool is a smaller pill (Jost 500) with its mark in the pill's ink. Tools Dawid uses day to day (the `everyday` list) are full ink with a 20 percent border; the rest are 70 percent ink with a 12 percent border. A lit tool shows its mark in brand colour, falling back to ink when the colour is too dark or too light for the theme. Edges are curved ink hairlines at 15 to 20 percent. Every name is readable at rest, and there are no counts.
 - **Wide (container 900px and up):** hubs are pinned on an ellipse, each given an arc in proportion to its tools, and tools settle outward from their hub through a force simulation run before first paint, then passes nudge any tool an unrelated edge would pass under and pull back any tool that sits nearer another hub than its own. The stage is max(620px, min(820px, 62vw, 100svh minus 200px)) tall so the whole graph fits one screen. On first view the nodes spring out from near the root, with collisions off until they arrive.
 - **Narrow:** the server-rendered nested list (an h3 per category, then a list of tools) stays in flow as an indented tree; edges become rounded elbows: down one spine per level and into the first pill of each row.
 - **Handling:** any pill can be dragged (horizontally on touch, so the page still scrolls); it lifts with the selected shadow and scales to 1.06, its neighbours react through the edge springs, and everything springs back to its home layout. A dragged hub carries its tools with it, and the root never moves unless it is the one dragged. Hovering a tool lights its path to the root (accent in dark, Slate Ink in light) and dims the rest (text and icon to 28 percent, the pill itself stays opaque so lit edges never show through); hovering a hub lights its cluster. The hint line appears only once the graph is live and on fine pointers.
 - **Accessibility:** the list is the content and the no-JS layout; the edges, the root and the hint line are aria-hidden. Reduced motion drops the spring-out, and a dragged pill snaps home.
 
 ### Hobby Cards (About, Outside work)
-The Outside work sentence stays word for word; each hobby word is a button with a small stroke icon and a dashed ink underline that turns solid accent on hover, focus or open. Hover, focus or tap opens one popover card above the word (below it when there is no room): 12px radius, hairline border, popover shadow, an icon disc and a title with one muted line. Esc, blur or leaving closes it.
+The Outside work sentence stays word for word; each hobby word is a button with a small stroke icon and a dashed ink underline that turns solid accent on hover, focus or open. Hover, focus or tap opens one popover card above the word (below it when there is no room): 12px radius, hairline border, popover shadow, an icon disc and a title with one muted line. Esc, blur or leaving closes it. The card ignores the pointer, so the words under it stay reachable.
 
 ### Inputs / Fields
 - **Style:** fields live inside the "New message" window as mail-style rows: a 72 to 88px muted key column, a transparent borderless control, and a 10 percent ink row divider. No boxed inputs.
