@@ -79,7 +79,7 @@ export const projects: Project[] = [
   },
   {
     id: 'mrz-checker',
-    year: 2026,
+    year: 2019,
     tags: ['Vue 3', 'Tailwind CSS', 'Reka UI', 'Vite', 'Accessibility'],
     image: '/projects/mrz-checker/page.png',
   },
