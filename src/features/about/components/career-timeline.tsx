@@ -1,7 +1,7 @@
 'use client';
 
 import { useFormatter, useTranslations } from 'next-intl';
-import { type KeyboardEvent, useId, useState } from 'react';
+import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
 import { experience, type Job } from '../about';
 
 const monthIndex = (yearMonth: string) => {
@@ -21,6 +21,12 @@ export const CareerTimeline = ({ now }: { now: string }) => {
   const format = useFormatter();
   const uid = useId();
   const [selected, setSelected] = useState(experience.length - 1);
+  const scroller = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = scroller.current;
+    if (el) el.scrollLeft = el.scrollWidth;
+  }, []);
 
   const nowIndex = monthIndex(now);
   const firstStart = monthIndex(experience[0].start);
@@ -91,7 +97,10 @@ export const CareerTimeline = ({ now }: { now: string }) => {
 
   return (
     <>
-      <div className="mt-9 scrollbar-thin [scrollbar-color:rgb(156_158_166/0.4)_transparent] overflow-x-auto pt-2.5 max-lg:mask-[linear-gradient(to_right,#000_calc(100%-4rem),transparent)] max-lg:pr-16">
+      <div
+        ref={scroller}
+        className="mt-9 scrollbar-thin [scrollbar-color:rgb(156_158_166/0.4)_transparent] overflow-x-auto pt-2.5 max-lg:mask-[linear-gradient(to_right,#000_calc(100%-4rem),transparent)] max-lg:pr-16"
+      >
         <div
           role="tablist"
           aria-label={t('experienceTitle')}
