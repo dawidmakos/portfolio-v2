@@ -110,11 +110,19 @@ describe('Hero headline pause', () => {
       .should('have.attr', 'aria-pressed', value);
   };
 
-  it('offers play once the breathing settles by itself', () => {
+  const breath = (check: (level: number) => void) => {
+    return cy.get('main button[aria-pressed]').should(($button) => {
+      check(Number($button.css('--breath')));
+    });
+  };
+
+  it('drains its ring and offers play once the breathing settles by itself', () => {
     cy.viewport(1440, 900);
     cy.visit('/');
     pressed('false');
+    breath((level) => expect(level).to.be.above(0.9));
     pressed('true', 8000);
+    breath((level) => expect(level).to.eq(0));
     settled(true);
   });
 

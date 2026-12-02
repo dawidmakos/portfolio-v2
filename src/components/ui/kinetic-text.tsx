@@ -4,6 +4,7 @@ import { Fragment, useEffect, useRef, useSyncExternalStore } from 'react';
 
 // One loop and one pointer listener drive every KineticText on the page.
 const letters = new Set<HTMLElement>();
+const meters = new Set<HTMLElement>();
 let pointer: { x: number; y: number } | null = null;
 let running = false;
 let listening = false;
@@ -31,6 +32,7 @@ const frame = (t: number) => {
   const els = [...letters].filter((el) => el.checkVisibility());
   const reach = innerWidth * 0.28;
   const breath = amplitude(t);
+  meters.forEach((el) => el.style.setProperty('--breath', breath.toFixed(3)));
   if (!tween.to && !resting && t >= tween.at + tween.dur) showResting(true);
   const ks = els.map((el) => {
     const at = drawn.get(el);
@@ -163,6 +165,14 @@ export const useKineticResting = () => {
     () => resting,
     () => false,
   );
+};
+
+export const meterBreath = (el: HTMLElement) => {
+  meters.add(el);
+  wake();
+  return () => {
+    meters.delete(el);
+  };
 };
 
 export const setKineticResting = (next: boolean) => {
