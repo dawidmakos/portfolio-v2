@@ -58,7 +58,8 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
     const el = ref.current;
     if (
       !el ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)')
+        .matches ||
       document.documentElement.dataset.intro !== 'run'
     )
       return;
