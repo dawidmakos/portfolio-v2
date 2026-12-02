@@ -113,16 +113,23 @@ export const KineticText = ({ text }: { text: string }) => {
 
   useEffect(() => {
     const box = ref.current;
-    if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const root = box?.parentElement;
+    if (!box || !root) return;
     const own = [...box.querySelectorAll<HTMLElement>('[data-i]')];
     const words = [...box.querySelectorAll<HTMLElement>('[data-word]')];
     const gaps = [...box.querySelectorAll<HTMLElement>('[data-gap]')];
 
     const lockLines = () => {
+      root.style.fontSize = '';
       box.style.whiteSpace = '';
       gaps.forEach((gap) => (gap.style.display = ''));
       words.forEach((word) => (word.style.width = ''));
       own.forEach((el) => (el.style.fontVariationSettings = ''));
+      const widest = Math.max(
+        ...words.map((word) => word.getBoundingClientRect().width),
+      );
+      if (widest > root.clientWidth)
+        root.style.fontSize = `${root.clientWidth / widest}em`;
       const probe = document.createElement('span');
       probe.style.cssText = 'position:absolute;visibility:hidden';
       const cells = [...new Set(text)].map((char) => {
@@ -153,8 +160,10 @@ export const KineticText = ({ text }: { text: string }) => {
     document.fonts.ready.then(lockLines);
     addEventListener('resize', lockLines);
 
-    own.forEach((el) => letters.add(el));
-    start();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      own.forEach((el) => letters.add(el));
+      start();
+    }
     return () => {
       removeEventListener('resize', lockLines);
       own.forEach((el) => letters.delete(el));
@@ -168,7 +177,7 @@ export const KineticText = ({ text }: { text: string }) => {
   const gap = (w: number) => w > 0 && <span data-gap> </span>;
 
   return (
-    <span>
+    <span className="block">
       <span className="sr-only">{text}</span>
       <span ref={ref} aria-hidden style={restStyle}>
         {words.map((chars, w) => {
