@@ -22,8 +22,17 @@ const Timeline = async () => {
 export const About = () => {
   const t = useTranslations('About');
   const name = t('name');
-  const { company, location } = currently;
+  const { company } = currently;
   const { degree, school } = education;
+
+  const actions = (
+    <>
+      <LinkButton href="/contact">{t('cta')}</LinkButton>
+      <ExternalLink href={href} icon={<StrokeIcon strokes={icon} />}>
+        {label}
+      </ExternalLink>
+    </>
+  );
 
   return (
     <div className="mx-auto w-full max-w-384 px-5 pt-10 pb-20 sm:px-8 sm:pt-14 lg:px-[3vw]">
@@ -35,7 +44,7 @@ export const About = () => {
           <div className="mt-9 flex items-center gap-5">
             <Image
               src={photo}
-              alt={name}
+              alt=""
               width={96}
               height={96}
               preload
@@ -49,40 +58,35 @@ export const About = () => {
           <dl className="mt-8 grid gap-4">
             <div>
               <dt className="text-[13px] text-muted">{t('currently')}</dt>
-              <dd className="mt-0.5 text-[17px] font-medium">
-                {company} · {location}
+              <dd className="mt-0.5 text-lg font-medium">
+                {company} · {t('location')}
               </dd>
             </div>
             <div>
               <dt className="text-[13px] text-muted">{t('education')}</dt>
-              <dd className="mt-0.5 text-[17px] font-medium">{degree}</dd>
-              <dd className="text-[17px] text-muted">{school}</dd>
+              <dd className="mt-0.5 text-lg font-medium text-pretty">
+                {degree}
+              </dd>
+              <dd className="text-lg text-muted">{school}</dd>
             </div>
             <div>
               <dt className="text-[13px] text-muted">{t('clearance')}</dt>
-              <dd className="mt-0.5 text-[17px] font-medium">{clearance}</dd>
+              <dd className="mt-0.5 text-lg font-medium">{clearance}</dd>
             </div>
           </dl>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <LinkButton href="/contact">{t('cta')}</LinkButton>
-            <ExternalLink href={href} icon={<StrokeIcon strokes={icon} />}>
-              {label}
-            </ExternalLink>
+            {actions}
           </div>
         </div>
         <div className="lg:pt-3">
           <p className="max-w-[48ch] text-[clamp(19px,1.6vw,23px)] leading-normal">
             {t('intro1')}
           </p>
-          <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-muted">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-fg/80">
             {t('intro2')}
           </p>
         </div>
       </div>
-
-      <section className="mt-24 sm:mt-28">
-        <Toolkit heading={<h2 className={h2Classes}>{t('toolkitTitle')}</h2>} />
-      </section>
 
       <section className="mt-24 sm:mt-28">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
@@ -91,12 +95,15 @@ export const About = () => {
             <span className="inline-flex items-center gap-2">
               <span
                 aria-hidden
-                className="size-3.5 rounded bg-fg/14 ring-1 ring-fg/14 ring-inset"
+                className="size-3.5 rounded ring-1 ring-fg/30 ring-inset"
               />
               {t('productAndWeb')}
             </span>
             <span className="inline-flex items-center gap-2">
-              <span aria-hidden className="size-3.5 rounded bg-accent" />
+              <span
+                aria-hidden
+                className="size-3.5 rounded ring-1 ring-heading ring-inset"
+              />
               {t('engineering')}
             </span>
           </p>
@@ -104,9 +111,18 @@ export const About = () => {
         <Timeline />
       </section>
 
+      <section className="mt-24 sm:mt-28">
+        <Toolkit heading={<h2 className={h2Classes}>{t('toolkitTitle')}</h2>} />
+      </section>
+
       <section className="mt-24 grid gap-5 sm:mt-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[5vw]">
         <h2 className={h2Classes}>{t('sideTitle')}</h2>
-        <Hobbies />
+        <div>
+          <Hobbies />
+          <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
+            {actions}
+          </div>
+        </div>
       </section>
     </div>
   );
