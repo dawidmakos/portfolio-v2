@@ -1,13 +1,17 @@
 'use client';
 
-import { Fragment, useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef, useSyncExternalStore } from 'react';
 
 // One loop and one pointer listener drive every KineticText on the page.
 const letters = new Set<HTMLElement>();
 let pointer: { x: number; y: number } | null = null;
 let running = false;
 let listening = false;
-const drawn = new WeakMap<HTMLElement, { rect: DOMRect; scale: number }>();
+let lastShape = '';
+const drawn = new WeakMap<
+  HTMLElement,
+  { rect: DOMRect; scale: number; dx: number; x: number; y: number }
+>();
 const stepWidths = new WeakMap<HTMLElement, number[]>();
 
 // 0 = narrowest and lightest, 1 = widest and heaviest. Text is laid out (and server-rendered) at REST.
@@ -26,20 +30,19 @@ const frame = (t: number) => {
   }
   const els = [...letters].filter((el) => el.checkVisibility());
   const reach = innerWidth * 0.28;
+  const breath = amplitude(t);
+  if (!tween.to && !resting && t >= tween.at + tween.dur) showResting(true);
   const ks = els.map((el) => {
-    const r = drawn.get(el)?.rect;
+    const at = drawn.get(el);
     const wave =
-      ((Math.sin(t / 900 - Number(el.dataset.i) * 0.45) + 1) / 2) * 0.7;
+      ((Math.sin(t / 900 - Number(el.dataset.i) * 0.45) + 1) / 2) *
+      0.7 *
+      breath;
     const near =
-      pointer && r
+      pointer && at
         ? Math.max(
             0,
-            1 -
-              Math.hypot(
-                pointer.x - (r.left + r.width / 2),
-                pointer.y - (r.top + r.height / 2),
-              ) /
-                reach,
+            1 - Math.hypot(pointer.x - at.x, pointer.y - at.y) / reach,
           )
         : 0;
     return Math.max(wave, near * 0.6);
@@ -54,6 +57,9 @@ const frame = (t: number) => {
     const shift = REST - ns.reduce((sum, n) => sum + ks[n], 0) / ns.length;
     ns.forEach((n) => (ks[n] = Math.min(1, Math.max(0, ks[n] + shift))));
   });
+  const shape = ks.map(variation).join();
+  const still = !breath && shape === lastShape;
+  lastShape = shape;
   const live = els.map((el) => {
     const r = drawn.get(el)?.rect;
     return !r || (r.bottom >= 0 && r.top <= innerHeight);
@@ -78,34 +84,97 @@ const frame = (t: number) => {
     let dx = total / 2;
     ns.forEach((n) => {
       const scale = wanted[n] / laid[n];
-      drawn.set(els[n], { rect: rects[n], scale });
+      const { left, top, height } = rects[n];
+      const x = left - (drawn.get(els[n])?.dx ?? 0) + dx + wanted[n] / 2;
+      drawn.set(els[n], { rect: rects[n], scale, dx, x, y: top + height / 2 });
       els[n].style.transform =
         `translateX(${dx.toFixed(2)}px) scaleX(${scale.toFixed(4)})`;
       dx += wanted[n] - laid[n];
     });
   });
-  requestAnimationFrame(frame);
+  if (still) running = false;
+  else requestAnimationFrame(frame);
 };
 
 const restStyle = { fontVariationSettings: variation(REST) };
+
+const wake = () => {
+  if (!running) {
+    running = true;
+    requestAnimationFrame(frame);
+  }
+};
 
 const start = () => {
   if (!listening) {
     listening = true;
     const track = ({ clientX, clientY }: PointerEvent) => {
       pointer = { x: clientX, y: clientY };
+      wake();
     };
     addEventListener('pointermove', track);
     addEventListener('pointerdown', track);
-    document.documentElement.addEventListener(
-      'pointerleave',
-      () => (pointer = null),
-    );
+    document.documentElement.addEventListener('pointerleave', () => {
+      pointer = null;
+      wake();
+    });
   }
-  if (!running) {
-    running = true;
-    requestAnimationFrame(frame);
+  wake();
+};
+
+const storedPause = () => {
+  try {
+    return localStorage.getItem('kinetic') === 'still';
+  } catch {
+    return false;
   }
+};
+let paused = storedPause();
+let resting = paused;
+let tween = { from: 0, to: 0, at: 0, dur: 1 };
+const restingListeners = new Set<() => void>();
+
+const amplitude = (t: number) => {
+  const { from, to, at, dur } = tween;
+  const k = Math.min(1, Math.max(0, (t - at) / dur));
+  return from + (to - from) * k * k * (3 - 2 * k);
+};
+
+const showResting = (next: boolean) => {
+  resting = next;
+  restingListeners.forEach((onChange) => onChange());
+};
+
+const breathe = () => {
+  tween = { from: 1, to: 0, at: performance.now() + 2000, dur: 3000 };
+  showResting(false);
+};
+
+const subscribeResting = (onChange: () => void) => {
+  restingListeners.add(onChange);
+  return () => {
+    restingListeners.delete(onChange);
+  };
+};
+
+export const useKineticResting = () => {
+  return useSyncExternalStore(
+    subscribeResting,
+    () => resting,
+    () => false,
+  );
+};
+
+export const setKineticResting = (next: boolean) => {
+  const now = performance.now();
+  tween = { from: amplitude(now), to: Number(!next), at: now, dur: 600 };
+  paused = next;
+  try {
+    if (next) localStorage.setItem('kinetic', 'still');
+    else localStorage.removeItem('kinetic');
+  } catch {}
+  showResting(next);
+  wake();
 };
 
 export const KineticText = ({ text }: { text: string }) => {
@@ -113,16 +182,23 @@ export const KineticText = ({ text }: { text: string }) => {
 
   useEffect(() => {
     const box = ref.current;
-    if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const root = box?.parentElement;
+    if (!box || !root) return;
     const own = [...box.querySelectorAll<HTMLElement>('[data-i]')];
     const words = [...box.querySelectorAll<HTMLElement>('[data-word]')];
     const gaps = [...box.querySelectorAll<HTMLElement>('[data-gap]')];
 
     const lockLines = () => {
+      root.style.fontSize = '';
       box.style.whiteSpace = '';
       gaps.forEach((gap) => (gap.style.display = ''));
       words.forEach((word) => (word.style.width = ''));
       own.forEach((el) => (el.style.fontVariationSettings = ''));
+      const widest = Math.max(
+        ...words.map((word) => word.getBoundingClientRect().width),
+      );
+      if (widest > root.clientWidth)
+        root.style.fontSize = `${root.clientWidth / widest}em`;
       const probe = document.createElement('span');
       probe.style.cssText = 'position:absolute;visibility:hidden';
       const cells = [...new Set(text)].map((char) => {
@@ -149,12 +225,16 @@ export const KineticText = ({ text }: { text: string }) => {
         (gap, g) => (gap.style.display = tops[g + 1] > tops[g] ? 'block' : ''),
       );
       box.style.whiteSpace = 'nowrap';
+      wake();
     };
     document.fonts.ready.then(lockLines);
     addEventListener('resize', lockLines);
 
-    own.forEach((el) => letters.add(el));
-    start();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      own.forEach((el) => letters.add(el));
+      if (!paused && !tween.to) breathe();
+      start();
+    }
     return () => {
       removeEventListener('resize', lockLines);
       own.forEach((el) => letters.delete(el));
@@ -168,7 +248,7 @@ export const KineticText = ({ text }: { text: string }) => {
   const gap = (w: number) => w > 0 && <span data-gap> </span>;
 
   return (
-    <span>
+    <span className="block">
       <span className="sr-only">{text}</span>
       <span ref={ref} aria-hidden style={restStyle}>
         {words.map((chars, w) => {

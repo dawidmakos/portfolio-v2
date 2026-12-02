@@ -387,7 +387,7 @@ export const ProjectDeck = ({
 
       <div
         ref={deckRef}
-        className="-order-1 grid touch-pan-y items-center pt-7.5 pr-8.5 select-none lg:order-0"
+        className="-order-1 grid touch-pan-y items-center pt-24 pr-8.5 select-none lg:order-0 lg:pt-7.5"
       >
         {projects.map(({ id, url, image }, i) => {
           return (

@@ -18,7 +18,8 @@
   "Home": {
     "title": "Front-end Engineer",
     "tagline": "<lead>Enhancing the web,</lead> <px>one pixel at a time</px>",
-    "cta": "Projects"
+    "cta": "Projects",
+    "pause": "Pause title animation"
   },
   "Projects": {
     "title": "Projects",
@@ -98,6 +99,7 @@
     "name": "Dawid Makos",
     "role": "Front-end Engineer",
     "currently": "Currently",
+    "location": "Remote",
     "education": "Education",
     "clearance": "Security clearance",
     "intro1": "I'm a front-end engineer. I build web apps in TypeScript, React and Next.js, from shared component libraries to checkout and payment flows, and I make sure they work with a keyboard and a screen reader. Lately I've been going further down the stack too, building full-stack apps from the database up.",
@@ -137,7 +139,7 @@
       "marketing": "Digital marketing"
     },
     "sideTitle": "Outside work",
-    "sideIntro": "Away from the desk I <lift>lift</lift>, <cook>cook</cook> and <travel>travel</travel> whenever I can. I'm a big <cats>cat</cats> person, a <games>gamer</games> and have a growing interest in <fungi>mycology</fungi>.",
+    "sideIntro": "Away from the desk I <lift>lift</lift>, <cook>cook</cook> <nb>and <travel>travel</travel></nb> whenever I can. I'm a big <cats>cat</cats> person, a <games>gamer</games> and have a growing interest in <fungi>mycology</fungi>.",
     "hobbies": {
       "lift": {
         "title": "Lifting",
