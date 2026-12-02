@@ -159,11 +159,11 @@ export const ContactForm = () => {
               <span className="py-4.5 text-[15px] text-muted">{t('to')}</span>
               <span className="flex items-center gap-2.5 py-3.5 text-lg font-medium">
                 <Image
-                  src="/about/dawid.png"
+                  src="/about/dawid-cutout.png"
                   alt=""
                   width={28}
                   height={28}
-                  className="size-7 rounded-full object-cover"
+                  className="size-7 rounded-full bg-accent object-cover"
                 />
                 {about('name')}
               </span>

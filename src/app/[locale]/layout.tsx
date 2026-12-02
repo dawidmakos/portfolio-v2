@@ -11,6 +11,7 @@ import { siteUrl } from '@/site';
 import '../globals.css';
 
 const themeScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}`;
+const introScript = `setTimeout(function(){var d=document.documentElement;if(!d.dataset.intro&&document.getElementById("hero-boot"))d.dataset.intro="off"},3000)`;
 
 const jost = Jost({ variable: '--font-jost', subsets: ['latin'] });
 const anybody = Anybody({
@@ -45,6 +46,7 @@ export default async function RootLayout({
     <html lang={locale} className={htmlClasses} suppressHydrationWarning>
       <body className="bg-bg font-sans text-fg">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <NextIntlClientProvider>
           <div className="isolate flex h-dvh flex-col overflow-hidden">
             <Header />

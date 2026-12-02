@@ -44,7 +44,7 @@ A product-minded engineer. Dawid came to engineering from product and web roles 
 
 - Case studies: E-commerce platform (sign-in and checkout for Sign In App), `public/projects/ecommerce.jpg`; Whitehall-UI (open-source React 19 and Tailwind CSS 4 component library based on the GOV.UK Design System, on npm and as a shadcn registry, with a Storybook), `public/projects/whitehall-ui.png`.
 - Experience history (NEC Software Solutions, Sign In App, Reed, doTERRA, igus UK) and toolkit in `messages/*.json`.
-- Portrait: `public/about/dawid.png`.
+- Portrait: `public/about/dawid-cutout.png` (cut-out, shown on the accent disc).
 - None of these exist, and none may be invented: testimonials, client logos, quantified impact metrics, employer endorsements.
 
 ## Product Principles
