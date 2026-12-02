@@ -126,7 +126,7 @@ describe('Hero headline pause', () => {
     settled(true);
   });
 
-  it('stops early, remembers it after a reload and plays until paused', () => {
+  it('stops early, skips the intro after a reload and plays until paused', () => {
     cy.viewport(1440, 900);
     cy.visit('/');
     cy.get('main h1').parent().should('have.attr', 'data-booted');
@@ -136,6 +136,7 @@ describe('Hero headline pause', () => {
     pressed('true');
     settled(true);
     cy.reload();
+    cy.get('html').should('have.attr', 'data-intro', 'off');
     pressed('true');
     settled(true);
     cy.get('main button[aria-pressed]').click();
