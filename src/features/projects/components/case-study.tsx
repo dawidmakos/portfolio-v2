@@ -16,11 +16,42 @@ const SECTIONS = [
 
 export const CaseStudy = ({ project }: { project: Project }) => {
   const t = useTranslations('Projects');
-  const { id, year, tags, url, image } = project;
+  const { id, year, tags, url, image, app } = project;
   const demoLink = url && (
     <ExternalLink href={url} button className="mt-9">
       {t('demo')}
     </ExternalLink>
+  );
+  const address = url && (
+    <ExternalLink href={url}>{displayUrl(url)}</ExternalLink>
+  );
+  const shot = (fit: string) => {
+    return (
+      <Image
+        src={image}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 800px, 100vw"
+        loading="eager"
+        fetchPriority="high"
+        className={fit}
+      />
+    );
+  };
+  const frame = app ? (
+    <div className="relative aspect-16/11 w-full max-w-200 justify-self-center">
+      {shot('object-contain')}
+    </div>
+  ) : (
+    <BrowserWindow
+      url={address}
+      title={t(`items.${id}.title`)}
+      className="w-full max-w-200 justify-self-center"
+    >
+      <div className="relative aspect-16/11 bg-[#e8e8e8]">
+        {shot('object-cover object-top')}
+      </div>
+    </BrowserWindow>
   );
 
   return (
@@ -73,23 +104,7 @@ export const CaseStudy = ({ project }: { project: Project }) => {
           share={{ 'nav-forward': 'morph', default: 'none' }}
           default="none"
         >
-          <BrowserWindow
-            url={displayUrl(url)}
-            title={t(`items.${id}.title`)}
-            className="w-full max-w-200 justify-self-center"
-          >
-            <div className="relative aspect-16/11 bg-[#e8e8e8]">
-              <Image
-                src={image}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 800px, 100vw"
-                loading="eager"
-                fetchPriority="high"
-                className="object-cover object-top"
-              />
-            </div>
-          </BrowserWindow>
+          {frame}
         </ViewTransition>
       </header>
       <div className="mt-16 border-t border-fg/15 motion-safe:animate-rise motion-safe:[animation-delay:100ms]">

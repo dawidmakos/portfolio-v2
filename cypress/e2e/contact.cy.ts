@@ -1,4 +1,3 @@
-// Before hydration the form posts as plain HTML (validated only on the server), so wait for React to own it.
 const waitForHydration = () => {
   return cy.get('form').should(($form) => {
     expect(
@@ -23,6 +22,45 @@ describe('Contact form', () => {
     cy.contains('button', 'Send message').click();
     cy.contains('Enter a valid email address.').should('be.visible');
     cy.get('[role=status]').should('be.empty');
+  });
+
+  it('catches what the browser lets through', () => {
+    cy.get('input[name=name]').type('   ');
+    cy.get('input[name=email]').type('ada@example');
+    cy.get('textarea[name=message]').type('Hi');
+    cy.contains('button', 'Send message').click();
+
+    cy.contains('This field is required.').should('be.visible');
+    cy.contains('Enter a valid email address.').should('be.visible');
+    cy.get('textarea[name=message]').should('not.have.attr', 'maxlength');
+    cy.get('[role=status]').should('be.empty');
+  });
+
+  it('confirms the send and hands focus back for another', () => {
+    cy.get('input[name=company]').invoke('val', 'bot');
+    cy.get('input[name=name]').type('Ada Lovelace');
+    cy.get('input[name=email]').type('ada@example.com');
+    cy.get('textarea[name=message]').type('Hello from Cypress');
+    cy.contains('button', 'Send message').click();
+
+    cy.contains('Message sent').should('be.visible');
+    cy.contains('button', 'Send another').click();
+    cy.focused().should('have.attr', 'name', 'name');
+  });
+
+  it('keeps the message when the connection drops', () => {
+    cy.intercept(
+      { method: 'POST', pathname: '/contact' },
+      { forceNetworkError: true },
+    );
+    cy.get('input[name=name]').type('Ada Lovelace');
+    cy.get('input[name=email]').type('ada@example.com');
+    cy.get('textarea[name=message]').type('Hello from Cypress');
+    cy.contains('button', 'Send message').click();
+
+    cy.get('[role=status]').should('contain.text', 'Something went wrong');
+    cy.get('header').should('be.visible');
+    cy.get('textarea[name=message]').should('have.value', 'Hello from Cypress');
   });
 
   // The test server has no RESEND_API_KEY, so sending fails on purpose.

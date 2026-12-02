@@ -1,7 +1,14 @@
 'use client';
 
 import { useFormatter, useTranslations } from 'next-intl';
-import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
+import {
+  type KeyboardEvent,
+  type PointerEvent,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from 'react';
 import { experience, type Job } from '../about';
 
 const monthIndex = (yearMonth: string) => {
@@ -11,9 +18,9 @@ const monthIndex = (yearMonth: string) => {
 
 const kindClasses: Record<Job['kind'], string> = {
   engineering:
-    'text-fg ring-accent focus-visible:outline-cta aria-selected:bg-accent aria-selected:text-slate-950 dark:text-accent',
+    'text-fg ring-heading focus-visible:outline-cta aria-selected:bg-accent aria-selected:text-slate-950 dark:text-accent dark:ring-heading/50',
   product:
-    'text-muted ring-fg/14 focus-visible:outline-fg/60 aria-selected:bg-fg/15 aria-selected:text-fg',
+    'text-muted ring-fg/14 focus-visible:outline-fg/60 aria-selected:bg-fg/15 aria-selected:text-fg aria-selected:ring-fg/60',
 };
 
 export const CareerTimeline = ({ now }: { now: string }) => {
@@ -30,7 +37,7 @@ export const CareerTimeline = ({ now }: { now: string }) => {
 
   const nowIndex = monthIndex(now);
   const firstStart = monthIndex(experience[0].start);
-  const from = firstStart - 6;
+  const from = Math.floor(firstStart / 12) * 12;
   const to = nowIndex + 2;
   const firstYear = Math.ceil(from / 12);
   const years = Array.from(
@@ -81,6 +88,12 @@ export const CareerTimeline = ({ now }: { now: string }) => {
     document.getElementById(tabId(i))?.focus();
   };
 
+  const hover = (i: number) => {
+    return ({ pointerType, movementX, movementY }: PointerEvent) => {
+      if (pointerType === 'mouse' && (movementX || movementY)) setSelected(i);
+    };
+  };
+
   const onKeyDown = (e: KeyboardEvent) => {
     const last = experience.length - 1;
     const keys: Record<string, number> = {
@@ -121,7 +134,7 @@ export const CareerTimeline = ({ now }: { now: string }) => {
           })}
           <span
             aria-hidden
-            className="absolute top-8.5 left-0 h-16 rounded-xl mask-l-from-0% ring-1 ring-fg/14 ring-inset"
+            className="absolute top-8.5 left-0 h-19 rounded-xl border border-dashed border-fg/14 mask-l-from-0%"
             style={beforeStyle}
           />
           {experience.map(({ id, company, kind }, i) => {
@@ -134,12 +147,12 @@ export const CareerTimeline = ({ now }: { now: string }) => {
                 aria-selected={i === selected}
                 aria-controls={panelId(i)}
                 tabIndex={tabIndex(i)}
-                onPointerEnter={() => setSelected(i)}
+                onPointerMove={hover(i)}
                 onClick={() => setSelected(i)}
                 style={barStyle(i)}
-                className={`absolute top-8.5 grid h-16 content-center gap-0.5 overflow-hidden rounded-xl px-2.5 text-left ring-1 outline-2 outline-offset-1 outline-transparent transition-[outline-color,background-color,color] duration-300 ring-inset ${kindClasses[kind]}`}
+                className={`absolute top-8.5 grid h-19 content-center gap-0.5 overflow-hidden rounded-xl px-2.5 text-left ring-1 outline-2 outline-offset-1 outline-transparent transition-[outline-color,background-color,color,box-shadow] duration-300 ring-inset ${kindClasses[kind]}`}
               >
-                <span className="truncate text-[15px] font-semibold">
+                <span className="line-clamp-2 text-[15px] leading-tight font-semibold">
                   {company}
                 </span>
                 <span className="line-clamp-2 text-[13px] leading-tight text-ellipsis opacity-75">
@@ -168,7 +181,7 @@ export const CareerTimeline = ({ now }: { now: string }) => {
               className={`col-start-1 row-start-1 grid gap-5 py-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[5vw] ${panelClasses(i)}`}
             >
               <div>
-                <p className="text-[17px] text-muted tabular-nums">
+                <p className="text-lg text-muted tabular-nums">
                   {date(start)} – {date(end)}
                 </p>
                 <h3 className="mt-1.5 text-[28px] leading-tight font-semibold">
@@ -176,7 +189,7 @@ export const CareerTimeline = ({ now }: { now: string }) => {
                 </h3>
                 <p className="mt-1 text-lg text-muted">{company}</p>
               </div>
-              <p className="max-w-[62ch] text-lg leading-relaxed text-fg/80">
+              <p className="max-w-xl text-lg leading-relaxed text-fg/80">
                 {t(`experience.${id}.summary`)}
               </p>
             </div>

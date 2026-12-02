@@ -60,6 +60,86 @@ describe('Hero headline', () => {
   });
 });
 
+describe('Hero headline breathing', () => {
+  it('settles within 5 seconds, then swells again under the pointer', () => {
+    const axes = ($letters: JQuery<HTMLElement>) => {
+      return $letters
+        .toArray()
+        .map((el) => el.style.fontVariationSettings)
+        .join();
+    };
+    cy.viewport(1440, 900);
+    cy.visit('/');
+    cy.get('main h1').parent().should('have.attr', 'data-booted');
+    cy.wait(5000);
+    cy.get('main h1 [data-i]').then(($letters) => {
+      const rest = axes($letters);
+      cy.wait(300);
+      cy.get('main h1 [data-i]').then(($now) => {
+        expect(axes($now)).to.eq(rest);
+      });
+      const { left, top, height } = $letters[0].getBoundingClientRect();
+      cy.window().trigger('pointermove', {
+        clientX: left,
+        clientY: top + height / 2,
+      });
+      cy.get('main h1 [data-i]').should(($now) => {
+        expect(axes($now)).not.to.eq(rest);
+      });
+    });
+  });
+});
+
+describe('Hero headline pause', () => {
+  const settled = (expected: boolean) => {
+    return cy.get('main h1 [data-i]').should(($letters) => {
+      const poses = new Set(
+        [...$letters].map((el) => el.style.fontVariationSettings),
+      );
+      expect(poses.size === 1).to.eq(expected);
+    });
+  };
+  const leave = () => {
+    return cy.document().then((doc) => {
+      doc.documentElement.dispatchEvent(new PointerEvent('pointerleave'));
+    });
+  };
+  const pressed = (value: string, timeout = 4000) => {
+    return cy
+      .get('main button[aria-pressed]', { timeout })
+      .should('have.attr', 'aria-pressed', value);
+  };
+
+  it('offers play once the breathing settles by itself', () => {
+    cy.viewport(1440, 900);
+    cy.visit('/');
+    pressed('false');
+    pressed('true', 8000);
+    settled(true);
+  });
+
+  it('stops early, remembers it after a reload and plays until paused', () => {
+    cy.viewport(1440, 900);
+    cy.visit('/');
+    cy.get('main h1').parent().should('have.attr', 'data-booted');
+    settled(false);
+    cy.get('main button[aria-pressed]').click();
+    leave();
+    pressed('true');
+    settled(true);
+    cy.reload();
+    pressed('true');
+    settled(true);
+    cy.get('main button[aria-pressed]').click();
+    leave();
+    pressed('false');
+    settled(false);
+    cy.wait(6000);
+    pressed('false');
+    settled(false);
+  });
+});
+
 describe('Hero headline on touch', () => {
   it('opens the lens while a finger is held on it and closes it on release', () => {
     cy.viewport(390, 844);
@@ -77,6 +157,23 @@ describe('Hero headline on touch', () => {
         doc.documentElement.dispatchEvent(new PointerEvent('pointerleave'));
       });
       cy.wrap($h1).parent().should('not.have.attr', 'data-lens');
+    });
+  });
+});
+
+describe('Hero headline with enlarged text', () => {
+  it('shrinks to fit the screen when the browser zooms text', () => {
+    cy.viewport(390, 844);
+    cy.visit('/');
+    fontsReady();
+    cy.get('main h1').invoke('css', 'font-size', '130%');
+    cy.window().trigger('resize');
+    cy.get('main h1 [data-i]').should(($letters) => {
+      $letters.each((_, letter) => {
+        const { left, right } = letter.getBoundingClientRect();
+        expect(left).to.be.at.least(0);
+        expect(right).to.be.at.most(390);
+      });
     });
   });
 });

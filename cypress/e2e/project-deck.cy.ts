@@ -78,7 +78,7 @@ describe('Project deck', () => {
     title().should('have.text', 'Whitehall-UI');
     drag(-260);
     cy.location('pathname').should('eq', '/projects');
-    title().should('have.text', 'E-commerce platform');
+    title().should('have.text', 'Sign In App Kiosk');
   });
 
   it("opens the front project's case study when its window is clicked", () => {

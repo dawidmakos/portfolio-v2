@@ -11,7 +11,7 @@ const pill =
   'select-none touch-pan-y rounded-full border bg-window whitespace-nowrap transition-[color,border-color,box-shadow,scale] duration-350 motion-reduce:transition-none ease-[cubic-bezier(.16,1,.3,1)] group-data-graph:absolute group-data-graph:top-0 group-data-graph:left-0 group-data-graph:cursor-grab group-data-graph:will-change-transform data-dim:border-fg/6 data-dim:text-fg/28 data-dim:[&>svg]:opacity-28 data-on:border-fg dark:data-on:border-accent data-drag:z-10 data-drag:scale-106 data-drag:cursor-grabbing data-drag:shadow-[0_18px_30px_-12px_rgb(2_6_23/0.3)] dark:data-drag:shadow-[0_18px_30px_-12px_rgb(0_0_0/0.6)]';
 
 const tool =
-  'flex h-8.5 items-center gap-2 pr-3 pl-2.25 text-[13px] font-medium data-on:text-fg data-on:[&>svg]:text-(--ic-l,var(--fg)) dark:data-on:[&>svg]:text-(--ic-d,var(--fg)) @min-[56.25rem]:h-9.5 @min-[56.25rem]:pr-3.75 @min-[56.25rem]:pl-2.75 @min-[56.25rem]:text-[14.5px]';
+  'flex h-8.5 items-center gap-2 pr-3 pl-2.25 text-[13px] font-medium data-on:text-fg data-on:[&>svg]:text-(--ic-l,var(--fg)) dark:data-on:[&>svg]:text-(--ic-d,var(--fg)) @min-[56.25rem]:h-9.5 @min-[56.25rem]:pr-3.75 @min-[56.25rem]:pl-2.75 @min-[56.25rem]:text-sm';
 
 const luminance = (hex: string) => {
   const n = parseInt(hex.slice(1), 16);
@@ -86,7 +86,7 @@ export const Toolkit = ({ heading }: { heading: ReactNode }) => {
       {heading}
       <div
         ref={stage}
-        className="group peer relative mt-7 @min-[56.25rem]:min-h-[max(620px,min(820px,62vw,calc(100svh-200px)))] @min-[56.25rem]:[&:not([data-graph])]:invisible"
+        className="group peer relative mt-7 @min-[56.25rem]:min-h-[max(620px,min(820px,62vw,calc(100svh-200px)))] @min-[56.25rem]:[@media(scripting:enabled)]:[&:not([data-graph])]:invisible"
       >
         <svg
           ref={edges}
@@ -108,7 +108,7 @@ export const Toolkit = ({ heading }: { heading: ReactNode }) => {
                 <h3
                   data-node="hub"
                   data-group={i}
-                  className={`${pill} inline-flex h-10 items-center border-fg/20 px-3.5 text-[14.5px] font-semibold @min-[56.25rem]:h-11.5 @min-[56.25rem]:px-4.5 @min-[56.25rem]:text-base`}
+                  className={`${pill} inline-flex h-10 items-center border-fg/20 px-3.5 text-sm font-semibold @min-[56.25rem]:h-11.5 @min-[56.25rem]:px-4.5 @min-[56.25rem]:text-base`}
                 >
                   {t(`toolkit.${group}`)}
                 </h3>

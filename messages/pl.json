@@ -18,7 +18,8 @@
   "Home": {
     "title": "Front-end Engineer",
     "tagline": "<lead>Ulepszam sieć,</lead> <px>piksel po pikselu</px>",
-    "cta": "Projekty"
+    "cta": "Projekty",
+    "pause": "Wstrzymaj animację tytułu"
   },
   "Projects": {
     "title": "Projekty",
@@ -33,9 +34,9 @@
       "ecommerce": {
         "title": "Platforma e-\u2060commerce",
         "subtitle": "Aplikacja logowania",
-        "description": "W pełni dostępny proces logowania i zakupu dla platformy e-commerce. Obsługuje złożoną walidację formularzy z czytelnymi komunikatami, pokazuje podsumowanie zamówienia na żywo i prowadzi użytkownika przez wieloetapowy proces zakupu. Zintegrowany z operatorem płatności i naszym backendem w celu bezpiecznych płatności, tworzenia zamówień i aktualizacji statusów.",
+        "description": "W pełni dostępny proces logowania i zakupu dla platformy e-commerce. Obsługuje złożoną walidację formularzy z czytelnymi komunikatami, pokazuje podsumowanie zamówienia na żywo i prowadzi użytkownika przez wieloetapowy proces zakupu. Zintegrowany z operatorem płatności i naszym backendem w celu bezpiecznych płatności, tworzenia zamówień i aktualizacji statusów. Mikrointerakcje, takie jak liczniki ilości przewijające się w górę i w dół czy pole wyboru, które rozbłyskuje po zaznaczeniu, sprawiają, że każdy krok żywo reaguje na działania użytkownika.",
         "challenge": "Zakup subskrypcji wymagał wybrania planu, skonfigurowania go i zapłaty w kilku krokach. Każdy krok musiał jasno mówić, co poszło nie tak i co dalej, oraz działać równie dobrze z klawiaturą i czytnikiem ekranu.",
-        "solution": "Zbudowałem proces logowania i zakupu w Next.js i Tailwind CSS, z walidacją, która wyjaśnia każdy błąd tam, gdzie wystąpił, oraz podsumowaniem zamówienia aktualizowanym na bieżąco. Proces komunikuje się z operatorem płatności i naszym backendem, aby przyjmować płatności, tworzyć zamówienia i informować o ich statusie, we wszystkich obsługiwanych językach. Proces pokryłem też testami end-to-end w Cypress.",
+        "solution": "Zbudowałem proces logowania i zakupu w Next.js i Tailwind CSS, z walidacją, która wyjaśnia każdy błąd tam, gdzie wystąpił, oraz podsumowaniem zamówienia aktualizowanym na bieżąco. Proces komunikuje się z operatorem płatności i naszym backendem, aby przyjmować płatności, tworzyć zamówienia i informować o ich statusie, we wszystkich obsługiwanych językach. W całym procesie dodałem mikrointerakcje: licznik ilości przewija cyfrę w górę lub w dół, zgodnie z kierunkiem zmiany, zaznaczone pole wyboru pojawia się z małym rozbłyskiem iskier, a sekcje, które przestają być potrzebne, jak adres dostawy, płynnie znikają. Animacje leżą nad prawdziwymi kontrolkami formularza, więc obsługa klawiaturą i czytnikiem ekranu działa dokładnie tak samo. Proces pokryłem też testami end-to-end w Cypress.",
         "role": "Front-end engineer"
       },
       "whitehall-ui": {
@@ -61,6 +62,46 @@
         "challenge": "CV mówi, co zrobiłem, ale nie pokazuje, jak buduję. Chciałem strony, którą zespół rekrutacyjny przeczyta w minutę i na której ruch, interakcje i dostępność pokazują warsztat, w dwóch językach.",
         "solution": "Zbudowałem ją w Next.js 16, React 19 i Tailwind CSS 4, z next-intl dla angielskiego i polskiego oraz Resend dla formularza kontaktowego. Animacje i fizyka są napisane od zera, bez biblioteki do animacji. Testy jednostkowe uruchamiam w Node test runner, a testy end-to-end w Cypress, wszystko w GitHub Actions. Strona działa na Vercel.",
         "role": "Autor"
+      },
+      "signinapp-website": {
+        "title": "Strona Sign In App",
+        "subtitle": "Migracja z Nuxt do Next.js",
+        "description": "Strona marketingowa Sign In App, platformy do zarządzania gośćmi i miejscem pracy. Przeniosłem ją z Vue i Nuxt.js na React i Next.js z App Routerem oraz połączyłem z Prismic, dzięki czemu zespół marketingu sam publikuje i aktualizuje podstrony.",
+        "challenge": "Strona firmowa działała na Vue i Nuxt.js, a aktualizowanie treści szło powoli. Musiała stać się szybsza, a marketing potrzebował prowadzić ją bez czekania na programistów.",
+        "solution": "Zaplanowałem i przeprowadziłem całą migrację na React i Next.js z App Routerem oraz zintegrowałem Prismic jako headless CMS. Marketing edytuje treści w Prismic, Next.js buduje z nich podstrony, a strona jest szybsza i prostsza w utrzymaniu.",
+        "role": "Front-end engineer"
+      },
+      "signinapp-kiosk": {
+        "title": "Sign In App Kiosk",
+        "subtitle": "Aplikacja na tablety we Flutterze",
+        "description": "Aplikacja kioskowa działająca na iPadach i tabletach z Androidem w recepcjach. Goście logują wejście i wyjście, skanują kod QR i zgłaszają dostawy w wybranym języku, w barwach marki danego klienta.",
+        "challenge": "Kiosk to pierwsza rzecz, której gość dotyka w recepcji, i to na wielu różnych tabletach. Musiał działać szybko i niezawodnie przez cały dzień, a nowe funkcje wciąż trafiały do użytkowników.",
+        "solution": "Utrzymywałem i rozwijałem aplikację we Flutterze i Darcie: dodawałem nowe funkcje, poprawiałem błędy i wydajność na tabletach z iOS i Androidem.",
+        "role": "Front-end engineer"
+      },
+      "signinapp-companion": {
+        "title": "Sign In App Companion",
+        "subtitle": "Aplikacja mobilna we Flutterze",
+        "description": "Aplikacja mobilna dla pracowników. Pozwala zalogować się w biurze z telefonu po przyjeździe, z mapą lokalizacji biura, przypomnieniami o logowaniu, śledzeniem godzin i rezerwacjami na dany dzień. Wersja 3 wprowadziła tryb ciemny.",
+        "challenge": "Pracownicy potrzebowali logować wejście i wyjście bez kolejki do kiosku w recepcji, z tym samym doświadczeniem na iOS i Androidzie.",
+        "solution": "Budowałem funkcje we Flutterze i Darcie dla iOS i Androida z jednej bazy kodu, w ścisłej współpracy z projektantami i backend developerami.",
+        "role": "Front-end engineer"
+      },
+      "reed": {
+        "title": "reed.com",
+        "subtitle": "Strona marketingowa i ekosystem stron",
+        "description": "Strona marketingowa Reed, firmy rekrutacyjnej, zbudowana w Next.js z treściami w Contentful. Jako product owner odpowiadałem za ekosystem stron wokół niej: uruchamiałem kolejne mikrostrony, konsolidowałem starsze serwisy w mniejszą liczbę łatwiejszych w utrzymaniu i pomagałem przy front-endzie reed.com.",
+        "challenge": "Reed miał rozbudowany ekosystem stron: nowe mikrostrony do uruchomienia i starsze serwisy do konsolidacji. Każde wdrożenie wymagało jasnej specyfikacji, uporządkowanego backlogu i rzetelnych testów, często przy stronach budowanych przez zewnętrzne agencje.",
+        "solution": "Jako product owner pisałem specyfikacje i kryteria akceptacji, ustalałem priorytety backlogu i współpracowałem z agencjami oraz zespołami budującymi strony, uruchamiając kolejne mikrostrony i konsolidując ekosystem. Przy reed.com pomagałem też przy front-endzie w Next.js i Contentful, a skuteczność stron śledziłem w analityce i opiniach klientów.",
+        "role": "Product owner"
+      },
+      "igus": {
+        "title": "igus UK",
+        "subtitle": "Strona i sklep internetowy",
+        "description": "Brytyjska strona i sklep internetowy igus, producenta tworzyw ruchomych (motion plastics) z dużym katalogiem części technicznych. Dbałem o aktualność produktów, cen i stanów magazynowych, budowałem własne podstrony oraz stworzyłem blog i serwis prasowy.",
+        "challenge": "Duży katalog produktów musiał pozostać aktualny w autorskim CMS firmy, a strony musiały szybko się ładować i dobrze pozycjonować w wyszukiwarce.",
+        "solution": "Budowałem własne podstrony w HTML, CSS i JavaScript oraz zaprojektowałem i zbudowałem responsywny blog i serwis prasowy w WordPressie z SASS. Optymalizowałem obrazy, dodawałem dane strukturalne, naprawiałem niedziałające linki i błędy 404 za pomocą Search Console oraz raportowałem ruch w Google Analytics i Data Studio.",
+        "role": "E-commerce & web specialist"
       }
     },
     "count": "{current} / {total}",
@@ -73,7 +114,7 @@
   },
   "Contact": {
     "title": "Kontakt",
-    "intro": "Masz pomysł na projekt albo chcesz się przywitać? Napisz do mnie, a odpowiem najszybciej, jak to możliwe.",
+    "intro": "Chętnie porozmawiam o stanowiskach front-endowych. Mieszkam w Wielkiej Brytanii i pracuję zdalnie lub hybrydowo.",
     "name": "Imię",
     "email": "E-mail",
     "message": "Wiadomość",
@@ -81,14 +122,16 @@
     "sending": "Wysyłanie…",
     "errors": {
       "required": "To pole jest wymagane.",
-      "invalidEmail": "Podaj poprawny adres e-mail."
+      "invalidEmail": "Podaj poprawny adres e-mail.",
+      "tooLong": "{max, plural, few {Maksymalnie # znaki.} other {Maksymalnie # znaków.}}"
     },
     "status": {
-      "sent": "Dzięki! Wiadomość została wysłana.",
+      "sent": "Dzięki! Wiadomość została wysłana, odezwę się do Ciebie.",
       "invalid": "Sprawdź formularz i spróbuj ponownie.",
       "error": "Coś poszło nie tak. Spróbuj ponownie później."
     },
     "newMessage": "Nowa wiadomość",
+    "sentTitle": "Wiadomość wysłana",
     "to": "Do",
     "sendAnother": "Wyślij kolejną"
   },
@@ -97,6 +140,7 @@
     "name": "Dawid Makos",
     "role": "Front-end Engineer",
     "currently": "Obecnie",
+    "location": "Zdalnie",
     "education": "Wykształcenie",
     "clearance": "Poświadczenie bezpieczeństwa",
     "intro1": "Jestem inżynierem front-endu. Buduję aplikacje webowe w TypeScript, React i Next.js, od współdzielonych bibliotek komponentów po proces zakupu i płatności, i dbam o to, żeby działały z klawiaturą i czytnikiem ekranu. Ostatnio wchodzę też w back-end i buduję aplikacje full-stack, zaczynając od bazy danych.",
@@ -136,7 +180,7 @@
       "marketing": "Marketing cyfrowy"
     },
     "sideTitle": "Po godzinach",
-    "sideIntro": "Poza pracą <lift>trenuję siłowo</lift>, <cook>gotuję</cook> i <travel>podróżuję</travel>, kiedy tylko mogę. Uwielbiam <cats>koty</cats>, <games>gram w gry</games> i coraz bardziej interesuję się <fungi>mykologią</fungi>.",
+    "sideIntro": "Poza pracą <lift>trenuję siłowo</lift>, <cook>gotuję</cook> <nb>i <travel>podróżuję</travel></nb>, kiedy tylko mogę. Uwielbiam <cats>koty</cats>, <games>gram w gry</games> i coraz bardziej interesuję się <fungi>mykologią</fungi>.",
     "hobbies": {
       "lift": {
         "title": "Trening siłowy",
@@ -175,5 +219,10 @@
     "text": "Nie mogę znaleźć tej strony. Wróćmy na właściwą drogę.",
     "cta": "Wróć na stronę główną",
     "metaTitle": "Nie znaleziono strony | Dawid Makos"
+  },
+  "Error": {
+    "title": "Coś poszło nie tak",
+    "text": "Na tej stronie wystąpił problem. Spróbuj ponownie albo wróć na stronę główną.",
+    "retry": "Spróbuj ponownie"
   }
 }

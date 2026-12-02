@@ -297,6 +297,12 @@ export const ProjectDeck = ({
   const panelClasses = (i: number) => {
     return i === current ? 'motion-safe:animate-swap' : 'invisible';
   };
+  const shotBoxClasses = (app?: true) => {
+    return app ? 'box-content pb-11' : 'bg-[#e8e8e8]';
+  };
+  const shotClasses = (app?: true) => {
+    return app ? 'object-contain p-8' : 'object-cover object-top';
+  };
   const showPrev = () => engine.current?.prev();
   const showNext = () => engine.current?.next();
   const pick = (value: unknown) => {
@@ -329,7 +335,7 @@ export const ProjectDeck = ({
   const onCardClick = (e: MouseEvent) => {
     if (engine.current?.wasDragged()) e.preventDefault();
   };
-  const shot = (i: number, image: string) => {
+  const shot = (i: number, image: string, app?: true) => {
     return (
       depth(i) <= BACK + 1 && (
         <Image
@@ -340,7 +346,7 @@ export const ProjectDeck = ({
           loading="eager"
           fetchPriority={imagePriority(i)}
           draggable={false}
-          className="object-cover object-top"
+          className={shotClasses(app)}
         />
       )
     );
@@ -376,7 +382,7 @@ export const ProjectDeck = ({
             ref={deckRef}
             className="grid touch-pan-y items-center pt-12 select-none lg:pt-7.5"
           >
-            {projects.map(({ id, url, image }, i) => {
+            {projects.map(({ id, url, image, app }, i) => {
               return (
                 <Link
                   key={id}
@@ -400,9 +406,12 @@ export const ProjectDeck = ({
                     <BrowserWindow
                       url={displayUrl(url)}
                       title={t(`items.${id}.title`)}
+                      bare={app}
                     >
-                      <div className="relative aspect-16/11 bg-[#e8e8e8]">
-                        {shot(i, image)}
+                      <div
+                        className={`relative aspect-16/11 ${shotBoxClasses(app)}`}
+                      >
+                        {shot(i, image, app)}
                       </div>
                     </BrowserWindow>
                   </ViewTransition>
