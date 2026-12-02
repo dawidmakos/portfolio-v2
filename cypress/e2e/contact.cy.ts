@@ -36,6 +36,18 @@ describe('Contact form', () => {
     cy.get('[role=status]').should('be.empty');
   });
 
+  it('confirms the send and hands focus back for another', () => {
+    cy.get('input[name=company]').invoke('val', 'bot');
+    cy.get('input[name=name]').type('Ada Lovelace');
+    cy.get('input[name=email]').type('ada@example.com');
+    cy.get('textarea[name=message]').type('Hello from Cypress');
+    cy.contains('button', 'Send message').click();
+
+    cy.contains('Message sent').should('be.visible');
+    cy.contains('button', 'Send another').click();
+    cy.focused().should('have.attr', 'name', 'name');
+  });
+
   it('keeps the message when the connection drops', () => {
     cy.intercept(
       { method: 'POST', pathname: '/contact' },
