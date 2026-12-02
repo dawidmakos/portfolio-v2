@@ -102,7 +102,7 @@ export const About = () => {
             <span className="inline-flex items-center gap-2">
               <span
                 aria-hidden
-                className="size-3.5 rounded bg-accent/15 ring-1 ring-heading ring-inset dark:bg-accent/10"
+                className="size-3.5 rounded bg-accent/15 ring-1 ring-heading ring-inset dark:bg-accent/10 dark:ring-heading/50"
               />
               {t('engineering')}
             </span>
