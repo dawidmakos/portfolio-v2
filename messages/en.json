@@ -18,7 +18,8 @@
   "Home": {
     "title": "Front-end Engineer",
     "tagline": "<lead>Enhancing the web,</lead> <px>one pixel at a time</px>",
-    "cta": "Projects"
+    "cta": "Projects",
+    "pause": "Pause title animation"
   },
   "Projects": {
     "title": "Projects",
@@ -113,7 +114,7 @@
   },
   "Contact": {
     "title": "Contact",
-    "intro": "Have a project in mind or just want to say hi? Send me a message and I will get back to you.",
+    "intro": "Happy to talk about front-end roles. I'm based in the UK and work remotely or hybrid.",
     "name": "Name",
     "email": "Email",
     "message": "Message",
@@ -121,14 +122,16 @@
     "sending": "Sending…",
     "errors": {
       "required": "This field is required.",
-      "invalidEmail": "Enter a valid email address."
+      "invalidEmail": "Enter a valid email address.",
+      "tooLong": "Keep it to {max, number} characters."
     },
     "status": {
-      "sent": "Thanks! Your message is on its way.",
+      "sent": "Thanks! Your message is on its way, and I'll get back to you.",
       "invalid": "Please check the form and try again.",
       "error": "Something went wrong. Please try again later."
     },
     "newMessage": "New message",
+    "sentTitle": "Message sent",
     "to": "To",
     "sendAnother": "Send another"
   },
@@ -137,6 +140,7 @@
     "name": "Dawid Makos",
     "role": "Front-end Engineer",
     "currently": "Currently",
+    "location": "Remote",
     "education": "Education",
     "clearance": "Security clearance",
     "intro1": "I'm a front-end engineer. I build web apps in TypeScript, React and Next.js, from shared component libraries to checkout and payment flows, and I make sure they work with a keyboard and a screen reader. Lately I've been going further down the stack too, building full-stack apps from the database up.",
@@ -176,7 +180,7 @@
       "marketing": "Digital marketing"
     },
     "sideTitle": "Outside work",
-    "sideIntro": "Away from the desk I <lift>lift</lift>, <cook>cook</cook> and <travel>travel</travel> whenever I can. I'm a big <cats>cat</cats> person, a <games>gamer</games> and have a growing interest in <fungi>mycology</fungi>.",
+    "sideIntro": "Away from the desk I <lift>lift</lift>, <cook>cook</cook> <nb>and <travel>travel</travel></nb> whenever I can. I'm a big <cats>cat</cats> person, a <games>gamer</games> and have a growing interest in <fungi>mycology</fungi>.",
     "hobbies": {
       "lift": {
         "title": "Lifting",
@@ -215,5 +219,10 @@
     "text": "I couldn't find that page. Let's get you back on track.",
     "cta": "Back to home",
     "metaTitle": "Page not found | Dawid Makos"
+  },
+  "Error": {
+    "title": "Something went wrong",
+    "text": "This page ran into a problem. Try again, or head back home.",
+    "retry": "Try again"
   }
 }

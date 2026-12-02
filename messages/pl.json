@@ -18,7 +18,8 @@
   "Home": {
     "title": "Front-end Engineer",
     "tagline": "<lead>Ulepszam sieć,</lead> <px>piksel po pikselu</px>",
-    "cta": "Projekty"
+    "cta": "Projekty",
+    "pause": "Wstrzymaj animację tytułu"
   },
   "Projects": {
     "title": "Projekty",
@@ -113,7 +114,7 @@
   },
   "Contact": {
     "title": "Kontakt",
-    "intro": "Masz pomysł na projekt albo chcesz się przywitać? Napisz do mnie, a odpowiem najszybciej, jak to możliwe.",
+    "intro": "Chętnie porozmawiam o stanowiskach front-endowych. Mieszkam w Wielkiej Brytanii i pracuję zdalnie lub hybrydowo.",
     "name": "Imię",
     "email": "E-mail",
     "message": "Wiadomość",
@@ -121,14 +122,16 @@
     "sending": "Wysyłanie…",
     "errors": {
       "required": "To pole jest wymagane.",
-      "invalidEmail": "Podaj poprawny adres e-mail."
+      "invalidEmail": "Podaj poprawny adres e-mail.",
+      "tooLong": "{max, plural, few {Maksymalnie # znaki.} other {Maksymalnie # znaków.}}"
     },
     "status": {
-      "sent": "Dzięki! Wiadomość została wysłana.",
+      "sent": "Dzięki! Wiadomość została wysłana, odezwę się do Ciebie.",
       "invalid": "Sprawdź formularz i spróbuj ponownie.",
       "error": "Coś poszło nie tak. Spróbuj ponownie później."
     },
     "newMessage": "Nowa wiadomość",
+    "sentTitle": "Wiadomość wysłana",
     "to": "Do",
     "sendAnother": "Wyślij kolejną"
   },
@@ -137,6 +140,7 @@
     "name": "Dawid Makos",
     "role": "Front-end Engineer",
     "currently": "Obecnie",
+    "location": "Zdalnie",
     "education": "Wykształcenie",
     "clearance": "Poświadczenie bezpieczeństwa",
     "intro1": "Jestem inżynierem front-endu. Buduję aplikacje webowe w TypeScript, React i Next.js, od współdzielonych bibliotek komponentów po proces zakupu i płatności, i dbam o to, żeby działały z klawiaturą i czytnikiem ekranu. Ostatnio wchodzę też w back-end i buduję aplikacje full-stack, zaczynając od bazy danych.",
@@ -176,7 +180,7 @@
       "marketing": "Marketing cyfrowy"
     },
     "sideTitle": "Po godzinach",
-    "sideIntro": "Poza pracą <lift>trenuję siłowo</lift>, <cook>gotuję</cook> i <travel>podróżuję</travel>, kiedy tylko mogę. Uwielbiam <cats>koty</cats>, <games>gram w gry</games> i coraz bardziej interesuję się <fungi>mykologią</fungi>.",
+    "sideIntro": "Poza pracą <lift>trenuję siłowo</lift>, <cook>gotuję</cook> <nb>i <travel>podróżuję</travel></nb>, kiedy tylko mogę. Uwielbiam <cats>koty</cats>, <games>gram w gry</games> i coraz bardziej interesuję się <fungi>mykologią</fungi>.",
     "hobbies": {
       "lift": {
         "title": "Trening siłowy",
@@ -215,5 +219,10 @@
     "text": "Nie mogę znaleźć tej strony. Wróćmy na właściwą drogę.",
     "cta": "Wróć na stronę główną",
     "metaTitle": "Nie znaleziono strony | Dawid Makos"
+  },
+  "Error": {
+    "title": "Coś poszło nie tak",
+    "text": "Na tej stronie wystąpił problem. Spróbuj ponownie albo wróć na stronę główną.",
+    "retry": "Spróbuj ponownie"
   }
 }

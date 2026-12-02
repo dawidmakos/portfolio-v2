@@ -5,7 +5,6 @@ export const photo = '/about/dawid-cutout.png';
 
 export const currently = {
   company: 'NEC Software Solutions',
-  location: 'Remote',
 };
 
 export const education = {

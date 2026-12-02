@@ -59,7 +59,7 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
     if (
       !el ||
       matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      document.querySelector('[data-booted]')
+      document.documentElement.dataset.intro !== 'run'
     )
       return;
     const canvas = document.createElement('canvas');
@@ -186,7 +186,10 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   return (
-    <span ref={ref} className="relative inline-block whitespace-nowrap">
+    <span
+      ref={ref}
+      className="relative inline-block whitespace-nowrap [opacity:var(--hero-o,1)]"
+    >
       {children}
     </span>
   );

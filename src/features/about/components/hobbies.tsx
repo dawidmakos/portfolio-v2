@@ -154,6 +154,7 @@ export const Hobbies = () => {
     cats: trigger('cats'),
     games: trigger('games'),
     fungi: trigger('fungi'),
+    nb: (chunks) => <span className="whitespace-nowrap">{chunks}</span>,
   });
 
   const onPointerDown = ({ target, pointerType }: PointerEvent) => {
@@ -194,8 +195,6 @@ export const Hobbies = () => {
     if (type !== 'mouse' && isOpen(hobby)) hide(0);
     else show(hobby, el);
   };
-  const keepCard = () => clearTimeout(timer.current);
-  const hideCard = () => hide();
   const cardClasses = open
     ? 'visible'
     : 'invisible translate-y-1.5 scale-95 opacity-0';
@@ -216,15 +215,13 @@ export const Hobbies = () => {
       <div
         ref={card}
         id={id}
-        onPointerEnter={keepCard}
-        onPointerLeave={hideCard}
-        className={`absolute top-0 left-0 z-10 grid w-75 max-w-full grid-cols-[auto_1fr] gap-3.5 rounded-xl border border-fg/10 bg-window p-4.5 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)] transition-[opacity,scale,translate,visibility] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none ${cardClasses}`}
+        className={`pointer-events-none absolute top-0 left-0 z-10 grid w-75 max-w-full grid-cols-[auto_1fr] gap-3.5 rounded-xl border border-fg/10 bg-window p-4.5 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)] transition-[opacity,scale,translate,visibility] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none ${cardClasses}`}
       >
         <span className="grid size-11 place-items-center rounded-full border border-fg/13">
           <Icon hobby={shown} className="size-5.5 stroke-accent stroke-[1.5]" />
         </span>
         <span>
-          <span className="block text-[17px] font-semibold">
+          <span className="block text-lg font-semibold">
             {t(`hobbies.${shown}.title`)}
           </span>
           <span className="mt-1 block text-[15px] leading-normal text-muted">
