@@ -74,7 +74,7 @@
   },
   "Contact": {
     "title": "Kontakt",
-    "intro": "Masz pomysł na projekt albo chcesz się przywitać? Napisz do mnie, a odpowiem najszybciej, jak to możliwe.",
+    "intro": "Chętnie porozmawiam o stanowiskach front-endowych. Mieszkam w Wielkiej Brytanii i pracuję zdalnie lub hybrydowo.",
     "name": "Imię",
     "email": "E-mail",
     "message": "Wiadomość",
@@ -86,11 +86,12 @@
       "tooLong": "{max, plural, few {Maksymalnie # znaki.} other {Maksymalnie # znaków.}}"
     },
     "status": {
-      "sent": "Dzięki! Wiadomość została wysłana.",
+      "sent": "Dzięki! Wiadomość została wysłana, odezwę się do Ciebie.",
       "invalid": "Sprawdź formularz i spróbuj ponownie.",
       "error": "Coś poszło nie tak. Spróbuj ponownie później."
     },
     "newMessage": "Nowa wiadomość",
+    "sentTitle": "Wiadomość wysłana",
     "to": "Do",
     "sendAnother": "Wyślij kolejną"
   },
@@ -178,5 +179,10 @@
     "text": "Nie mogę znaleźć tej strony. Wróćmy na właściwą drogę.",
     "cta": "Wróć na stronę główną",
     "metaTitle": "Nie znaleziono strony | Dawid Makos"
+  },
+  "Error": {
+    "title": "Coś poszło nie tak",
+    "text": "Na tej stronie wystąpił problem. Spróbuj ponownie albo wróć na stronę główną.",
+    "retry": "Spróbuj ponownie"
   }
 }

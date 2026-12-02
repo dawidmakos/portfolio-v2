@@ -58,9 +58,17 @@ type RowProps = {
   type?: 'email';
   autoComplete: string;
   defaultValue?: string;
+  autoFocus?: boolean;
 };
 
-const Row = ({ name, label, type, autoComplete, defaultValue }: RowProps) => {
+const Row = ({
+  name,
+  label,
+  type,
+  autoComplete,
+  defaultValue,
+  autoFocus,
+}: RowProps) => {
   const validate = useFieldCheck(name);
 
   return (
@@ -76,6 +84,7 @@ const Row = ({ name, label, type, autoComplete, defaultValue }: RowProps) => {
         type={type}
         autoComplete={autoComplete}
         defaultValue={defaultValue}
+        autoFocus={autoFocus}
         required
         className="w-full bg-transparent py-4.5 text-lg caret-cta outline-none"
       />
@@ -108,32 +117,33 @@ export const ContactForm = () => {
     if (pending) e.preventDefault();
   };
   const sendAnother = () => setDismissed(state);
-  const confirmClasses = sent
-    ? 'delay-300'
-    : 'pointer-events-none translate-y-4 opacity-0';
+  const refocus = Boolean(dismissed);
+  const confirmClasses = sent ? 'delay-300' : 'pointer-events-none opacity-0';
   const confirmation = sent && (
-    <>
-      <svg aria-hidden viewBox="0 0 64 64" className="size-16">
-        <circle cx="32" cy="32" r="32" className="fill-accent" />
-        <path
-          d="M20 33l8 8 16-17"
-          fill="none"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="stroke-bg [stroke-dasharray:30] motion-safe:animate-tick"
-        />
-      </svg>
-      <p className="text-2xl font-medium">{t('status.sent')}</p>
-      <button
-        type="button"
-        autoFocus
-        onClick={sendAnother}
-        className={`${linkClasses} text-muted transition-colors hover:text-fg`}
-      >
-        <span className={linkLabelClasses}>{t('sendAnother')}</span>
-      </button>
-    </>
+    <BrowserWindow title={t('sentTitle')} className="w-full max-w-md">
+      <div className="grid justify-items-center gap-4 px-6 py-10 text-center">
+        <svg aria-hidden viewBox="0 0 64 64" className="size-16">
+          <circle cx="32" cy="32" r="32" className="fill-cta" />
+          <path
+            d="M20 33l8 8 16-17"
+            fill="none"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="stroke-bg [stroke-dasharray:30] motion-safe:animate-tick"
+          />
+        </svg>
+        <p className="text-2xl font-medium text-balance">{t('status.sent')}</p>
+        <button
+          type="button"
+          autoFocus
+          onClick={sendAnother}
+          className={`${linkClasses} text-muted transition-colors hover:text-fg`}
+        >
+          <span className={linkLabelClasses}>{t('sendAnother')}</span>
+        </button>
+      </div>
+    </BrowserWindow>
   );
 
   return (
@@ -163,6 +173,7 @@ export const ContactForm = () => {
               label={t('name')}
               autoComplete="name"
               defaultValue={name}
+              autoFocus={refocus}
             />
             <Row
               name="email"
@@ -218,7 +229,7 @@ export const ContactForm = () => {
       </div>
       <div
         aria-live="polite"
-        className={`col-start-1 row-start-1 grid place-content-center justify-items-center gap-4 text-center transition-[opacity,translate] duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${confirmClasses}`}
+        className={`col-start-1 row-start-1 grid place-items-center transition-opacity duration-700 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none ${confirmClasses}`}
       >
         {confirmation}
       </div>

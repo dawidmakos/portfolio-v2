@@ -20,7 +20,7 @@ export const generateMetadata = async () => {
 const email = 'makosdawid@gmail.com';
 const mailto = `mailto:${email}`;
 const { github, linkedin, instagram } = socials;
-const links = [github, linkedin, instagram];
+const links = [linkedin, github, instagram];
 
 export default function ContactPage() {
   const t = useTranslations('Contact');
@@ -32,7 +32,7 @@ export default function ContactPage() {
           <h1 className="font-display text-[clamp(44px,4.4vw,64px)] leading-[0.95] font-extrabold tracking-tight">
             {t('title')}
           </h1>
-          <p className="mt-6 max-w-[24ch] text-[clamp(21px,1.9vw,26px)] leading-snug">
+          <p className="mt-6 max-w-[24ch] text-[clamp(21px,1.9vw,26px)] leading-snug text-pretty">
             {t('intro')}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
