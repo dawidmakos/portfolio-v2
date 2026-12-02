@@ -1,8 +1,10 @@
 'use client';
 
+import { Tabs } from '@base-ui/react/tabs';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import {
+  type CSSProperties,
   type MouseEvent,
   useEffect,
   useEffectEvent,
@@ -19,18 +21,13 @@ import { displayUrl, type Project, projects } from '../projects';
 type Pose = { x: number; y: number; r: number; s: number; d: number };
 const KEYS = ['x', 'y', 'r', 's', 'd'] as const;
 const MORPH = { 'nav-forward': 'morph', default: 'none' };
+const BACK = 2;
 
 const slot = (n: number): Pose => {
-  const depth = Math.min(n, 3);
-  return depth === 0
+  const k = Math.min(n, BACK);
+  return k === 0
     ? { x: 0, y: 0, r: 0, s: 1, d: 0 }
-    : {
-        x: 34 * depth,
-        y: -30 * depth,
-        r: 4 * depth,
-        s: 1 - 0.06 * depth,
-        d: 0.42,
-      };
+    : { x: 34 * k, y: -30 * k, r: 4 * k, s: 1 - 0.06 * k, d: 0.42 };
 };
 const toTransform = ({ x, y, r, s }: Pose) => {
   return `translate(${x}px, ${y}px) rotate(${r}deg) scale(${s})`;
@@ -116,7 +113,7 @@ const createDeck = (
     kick();
   };
 
-  const next = (dir = -1) => {
+  const next = (dir = -1, k = 1) => {
     if (pending) return;
     const c = order[0];
     c.t = { ...c.t, x: dir * 760, y: 40, r: dir * 16 };
@@ -125,7 +122,7 @@ const createDeck = (
     setTimeout(
       () => {
         pending = false;
-        order = [...order.slice(1), c];
+        order = [...order.slice(k), ...order.slice(0, k)];
         restack();
       },
       still ? 0 : 200,
@@ -138,6 +135,12 @@ const createDeck = (
     if (!still) c.s = { ...c.s, x: 760, r: 16 };
     order = [c, ...order.slice(0, -1)];
     restack();
+  };
+
+  const goTo = (i: number) => {
+    const k = order.findIndex((c) => c.i === i);
+    if (k === order.length - 1) prev();
+    else if (k > 0) next(-1, k);
   };
 
   const down = ({
@@ -199,6 +202,7 @@ const createDeck = (
   return {
     next,
     prev,
+    goTo,
     wasDragged: () => dragged,
     destroy() {
       cancelAnimationFrame(raf);
@@ -219,9 +223,11 @@ export const ProjectDeck = ({
   const [order, setOrder] = useState(() => projects.map((_, i) => i));
   const sectionRef = useRef<HTMLElement>(null);
   const deckRef = useRef<HTMLDivElement>(null);
+  const panelsRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<HTMLAnchorElement[]>([]);
   const engine = useRef<ReturnType<typeof createDeck>>(null);
-  const refocus = useRef(false);
+  const refocus = useRef<'deck' | 'panel' | null>(null);
   const currentOrder = useEffectEvent(() => order);
 
   useEffect(() => {
@@ -243,7 +249,9 @@ export const ProjectDeck = ({
       const active = document.activeElement;
       if (active !== document.body && !sectionRef.current!.contains(active))
         return;
-      refocus.current = deckRef.current!.contains(active);
+      if (active?.closest('[role=tablist]')) return;
+      if (deckRef.current!.contains(active)) refocus.current = 'deck';
+      if (panelsRef.current!.contains(active)) refocus.current = 'panel';
       if (key === 'ArrowRight') engine.current?.next();
       else engine.current?.prev();
     };
@@ -255,13 +263,26 @@ export const ProjectDeck = ({
   }, []);
 
   useEffect(() => {
-    if (refocus.current) cardRefs.current[order[0]]?.focus();
-    refocus.current = false;
+    const [first] = order;
+    if (refocus.current === 'deck') cardRefs.current[first]?.focus();
+    if (refocus.current === 'panel')
+      panelsRef.current?.children[first]?.querySelector('a')?.focus();
+    refocus.current = null;
+    const strip = stripRef.current!;
+    const tab = strip.querySelector<HTMLElement>('[aria-selected=true]');
+    if (!tab) return;
+    strip.scrollTo({
+      left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'instant'
+        : 'smooth',
+    });
   }, [order]);
 
   const current = order[0];
   const { id: currentId } = projects[current];
 
+  const depth = (i: number) => order.indexOf(i);
   const count = (i: number) => {
     return t('count', { current: i + 1, total: projects.length });
   };
@@ -284,6 +305,9 @@ export const ProjectDeck = ({
   };
   const showPrev = () => engine.current?.prev();
   const showNext = () => engine.current?.next();
+  const pick = (value: unknown) => {
+    engine.current?.goTo(projects.findIndex(({ id }) => id === value));
+  };
 
   const cardRef = (i: number) => {
     return (el: HTMLAnchorElement | null) => {
@@ -296,10 +320,13 @@ export const ProjectDeck = ({
   const cardLabel = (id: Project['id']) => {
     return `${t(`items.${id}.title`)}, ${t('cta')}`;
   };
-  const cardStyle = (i: number) => {
+  const cardStyle = (i: number): CSSProperties => {
+    const hidden = depth(i) > BACK + 1;
     return {
       transform: toTransform(slot(i)),
-      zIndex: projects.length - order.indexOf(i),
+      zIndex: projects.length - depth(i),
+      visibility: hidden ? 'hidden' : undefined,
+      willChange: hidden ? 'auto' : undefined,
     };
   };
   const cardShare = (i: number) => (i === current ? MORPH : 'none');
@@ -307,6 +334,22 @@ export const ProjectDeck = ({
   const shadeStyle = (i: number) => ({ opacity: slot(i).d });
   const onCardClick = (e: MouseEvent) => {
     if (engine.current?.wasDragged()) e.preventDefault();
+  };
+  const shot = (i: number, image: string, app?: true) => {
+    return (
+      depth(i) <= BACK + 1 && (
+        <Image
+          src={image}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 640px, 90vw"
+          loading="eager"
+          fetchPriority={imagePriority(i)}
+          draggable={false}
+          className={shotClasses(app)}
+        />
+      )
+    );
   };
 
   const arrow = (d: string) => {
@@ -331,127 +374,155 @@ export const ProjectDeck = ({
       ref={sectionRef}
       aria-roledescription="carousel"
       aria-label={t('title')}
-      className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[4vw]"
+      className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[4vw]"
     >
-      <div className="flex flex-col justify-end gap-10">
-        <p aria-live="polite" className="sr-only">
-          {count(current)}, {t(`items.${currentId}.title`)}
-        </p>
-        <div className="grid items-start lg:items-end">
-          {projects.map(({ id, url }, i) => {
-            return (
-              <div
-                key={id}
-                aria-hidden={i !== current}
-                className={`col-start-1 row-start-1 ${panelClasses(i)}`}
-              >
-                <p className="text-[15px] text-muted tabular-nums">
-                  {count(i)}
-                </p>
-                <Title className="mt-3 font-display text-[clamp(40px,4vw,56px)] leading-[0.95] font-extrabold tracking-tight text-balance">
-                  {t(`items.${id}.title`)}
-                </Title>
-                <p className="mt-2.5 text-xl text-muted">
-                  {t(`items.${id}.subtitle`)}
-                </p>
-                <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-fg/80">
-                  {t(`items.${id}.challenge`)}
-                </p>
-                <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4">
-                  {facts(i).map(([key, value]) => {
-                    return (
-                      <div key={key}>
-                        <dt className="text-[13px] text-muted">{key}</dt>
-                        <dd className="mt-1 font-medium">{value}</dd>
+      <Tabs.Root value={currentId} onValueChange={pick} className="contents">
+        <div className="pr-16 lg:order-last">
+          <div
+            ref={deckRef}
+            className="grid touch-pan-y items-center pt-12 select-none lg:pt-7.5"
+          >
+            {projects.map(({ id, url, image, app }, i) => {
+              return (
+                <Link
+                  key={id}
+                  ref={cardRef(i)}
+                  href={`/projects/${id}`}
+                  prefetch={i === current}
+                  transitionTypes={['nav-forward']}
+                  draggable={false}
+                  inert={i !== current}
+                  tabIndex={-1}
+                  aria-label={cardLabel(id)}
+                  onClick={onCardClick}
+                  style={cardStyle(i)}
+                  className="relative col-start-1 row-start-1 block w-full max-w-160 cursor-grab justify-self-center rounded-2xl will-change-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cta active:cursor-grabbing short:max-w-120"
+                >
+                  <ViewTransition
+                    name={`project-${id}`}
+                    share={cardShare(i)}
+                    default="none"
+                  >
+                    <BrowserWindow
+                      url={displayUrl(url)}
+                      title={t(`items.${id}.title`)}
+                      bare={app}
+                    >
+                      <div
+                        className={`relative aspect-16/11 ${shotBoxClasses(app)}`}
+                      >
+                        {shot(i, image, app)}
                       </div>
+                    </BrowserWindow>
+                  </ViewTransition>
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 rounded-2xl bg-bg"
+                    style={shadeStyle(i)}
+                  />
+                </Link>
+              );
+            })}
+          </div>
+          <div className="mx-auto mt-7 max-w-160 short:max-w-120">
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                aria-label={t('previous')}
+                onClick={showPrev}
+                className="grid size-12 shrink-0 place-items-center rounded-full border border-fg/20 transition-colors hover:border-fg hover:bg-fg/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta"
+              >
+                {arrow('M13.5 8h-11M7 3.5 2.5 8 7 12.5')}
+              </button>
+              <button
+                type="button"
+                aria-label={t('next')}
+                onClick={showNext}
+                className="grid size-12 shrink-0 place-items-center rounded-full border border-fg/20 transition-colors hover:border-fg hover:bg-fg/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta"
+              >
+                {arrow('M2.5 8h11M9 3.5 13.5 8 9 12.5')}
+              </button>
+              <div
+                ref={stripRef}
+                className="ml-3 min-w-0 flex-1 scrollbar-none overflow-x-auto mask-[linear-gradient(to_right,#000_calc(100%-4rem),transparent)] pr-16"
+              >
+                <Tabs.List
+                  aria-label={t('title')}
+                  className="relative flex w-max gap-6 py-1"
+                >
+                  {projects.map(({ id, year }) => {
+                    return (
+                      <Tabs.Tab
+                        key={id}
+                        value={id}
+                        className="rounded-sm pb-1.5 text-left text-[15px] whitespace-nowrap text-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta aria-selected:text-fg"
+                      >
+                        <span className="block text-[13px] text-muted tabular-nums">
+                          {year}
+                        </span>
+                        {t(`items.${id}.title`)}
+                      </Tabs.Tab>
                     );
                   })}
-                </dl>
-                <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-                  <LinkButton href={`/projects/${id}`} prefetch>
-                    {t('cta')}
-                  </LinkButton>
-                  {demoLink(url)}
-                </div>
+                  <Tabs.Indicator className="absolute bottom-1 left-0 h-0.5 w-(--active-tab-width) translate-x-(--active-tab-left) bg-fg transition-[translate,width] duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none" />
+                </Tabs.List>
               </div>
-            );
-          })}
+            </div>
+            <p className="mt-3 text-sm text-muted">{t('dragHint')}</p>
+          </div>
         </div>
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            aria-label={t('previous')}
-            onClick={showPrev}
-            className="grid size-12 shrink-0 place-items-center rounded-full border border-fg/20 transition-colors hover:border-fg hover:bg-fg/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta"
-          >
-            {arrow('M13.5 8h-11M7 3.5 2.5 8 7 12.5')}
-          </button>
-          <button
-            type="button"
-            aria-label={t('next')}
-            onClick={showNext}
-            className="grid size-12 shrink-0 place-items-center rounded-full border border-fg/20 transition-colors hover:border-fg hover:bg-fg/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta"
-          >
-            {arrow('M2.5 8h11M9 3.5 13.5 8 9 12.5')}
-          </button>
-          <span className="ml-3.5 text-sm text-muted">{t('dragHint')}</span>
-        </div>
-      </div>
 
-      <div
-        ref={deckRef}
-        className="-order-1 grid touch-pan-y items-center pt-24 pr-8.5 select-none lg:order-0 lg:pt-7.5"
-      >
-        {projects.map(({ id, url, image, app }, i) => {
-          return (
-            <Link
-              key={id}
-              ref={cardRef(i)}
-              href={`/projects/${id}`}
-              prefetch
-              transitionTypes={['nav-forward']}
-              draggable={false}
-              inert={i !== current}
-              aria-label={cardLabel(id)}
-              onClick={onCardClick}
-              style={cardStyle(i)}
-              className="relative col-start-1 row-start-1 block w-full max-w-160 cursor-grab justify-self-center rounded-2xl will-change-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cta active:cursor-grabbing"
-            >
-              <ViewTransition
-                name={`project-${id}`}
-                share={cardShare(i)}
-                default="none"
-              >
-                <BrowserWindow
-                  url={displayUrl(url)}
-                  title={t(`items.${id}.title`)}
-                  bare={app}
+        <div>
+          <p aria-live="polite" className="sr-only">
+            {count(current)}, {t(`items.${currentId}.title`)}
+          </p>
+          <div ref={panelsRef} className="grid items-start lg:items-end">
+            {projects.map(({ id, url }, i) => {
+              return (
+                <Tabs.Panel
+                  key={id}
+                  value={id}
+                  keepMounted
+                  tabIndex={-1}
+                  className={`col-start-1 row-start-1 block ${panelClasses(i)}`}
                 >
-                  <div
-                    className={`relative aspect-16/11 ${shotBoxClasses(app)}`}
-                  >
-                    <Image
-                      src={image}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1024px) 640px, 90vw"
-                      loading="eager"
-                      fetchPriority={imagePriority(i)}
-                      draggable={false}
-                      className={shotClasses(app)}
-                    />
+                  <p className="text-[15px] text-muted tabular-nums">
+                    {count(i)}
+                  </p>
+                  <Title className="mt-3 font-display text-[clamp(40px,4vw,56px)] leading-[0.95] font-extrabold tracking-tight text-balance">
+                    {t(`items.${id}.title`)}
+                  </Title>
+                  <p className="mt-2.5 text-xl text-muted">
+                    {t(`items.${id}.subtitle`)}
+                  </p>
+                  <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-fg/80">
+                    {t(`items.${id}.challenge`)}
+                  </p>
+                  <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4">
+                    {facts(i).map(([key, value]) => {
+                      return (
+                        <div key={key}>
+                          <dt className="text-[13px] text-muted">{key}</dt>
+                          <dd className="mt-1 font-medium">{value}</dd>
+                        </div>
+                      );
+                    })}
+                  </dl>
+                  <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+                    <LinkButton
+                      href={`/projects/${id}`}
+                      prefetch={i === current}
+                    >
+                      {t('cta')}
+                    </LinkButton>
+                    {demoLink(url)}
                   </div>
-                </BrowserWindow>
-              </ViewTransition>
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0 rounded-2xl bg-bg"
-                style={shadeStyle(i)}
-              />
-            </Link>
-          );
-        })}
-      </div>
+                </Tabs.Panel>
+              );
+            })}
+          </div>
+        </div>
+      </Tabs.Root>
     </section>
   );
 };

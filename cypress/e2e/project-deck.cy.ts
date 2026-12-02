@@ -28,7 +28,7 @@ describe('Project deck', () => {
   });
 
   it('throws the front window to show the next project', () => {
-    title().should('have.text', 'E-commerce platform');
+    title().should('have.text', 'damyco');
     drag(-260);
     title().should('have.text', 'Whitehall-UI');
     front().should('have.attr', 'href', '/projects/whitehall-ui');
@@ -37,16 +37,35 @@ describe('Project deck', () => {
   it('springs back after a short drag and stays on the page', () => {
     drag(-50);
     cy.location('pathname').should('eq', '/projects');
-    title().should('have.text', 'E-commerce platform');
+    title().should('have.text', 'damyco');
   });
 
   it('flips with the buttons and the arrow keys', () => {
     cy.get("button[aria-label='Next project']").click();
     title().should('have.text', 'Whitehall-UI');
     cy.get("button[aria-label='Previous project']").click();
-    title().should('have.text', 'E-commerce platform');
+    title().should('have.text', 'damyco');
     front().focus().trigger('keydown', { key: 'ArrowRight' });
     title().should('have.text', 'Whitehall-UI');
+  });
+
+  it('brings the chosen project to the front from the index', () => {
+    cy.get('[role=tab]').contains('Volcanic CMS user guide').click();
+    title().should('have.text', 'Volcanic CMS user guide');
+    front().should('have.attr', 'href', '/projects/volcanic-docs');
+    cy.get('[role=tab][aria-selected=true]').should('contain', 'Volcanic');
+  });
+
+  it('keeps focus on the case study link when flipping with the arrow keys', () => {
+    front().should('have.attr', 'tabindex', '-1');
+    cy.get('[role=tabpanel]')
+      .filter(':visible')
+      .find('a')
+      .first()
+      .focus()
+      .trigger('keydown', { key: 'ArrowRight' });
+    title().should('have.text', 'Whitehall-UI');
+    cy.focused().should('have.attr', 'href', '/projects/whitehall-ui');
   });
 
   it('keeps flipping after leaving the page and coming back', () => {
@@ -59,12 +78,12 @@ describe('Project deck', () => {
     title().should('have.text', 'Whitehall-UI');
     drag(-260);
     cy.location('pathname').should('eq', '/projects');
-    title().should('have.text', 'Sign In App website');
+    title().should('have.text', 'Sign In App Kiosk');
   });
 
   it("opens the front project's case study when its window is clicked", () => {
     front().click();
-    cy.location('pathname').should('eq', '/projects/ecommerce');
-    cy.get('h1').filter(':visible').should('have.text', 'E-commerce platform');
+    cy.location('pathname').should('eq', '/projects/damyco');
+    cy.get('h1').filter(':visible').should('have.text', 'damyco');
   });
 });

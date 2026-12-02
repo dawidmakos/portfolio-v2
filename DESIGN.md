@@ -193,7 +193,7 @@ A two-theme palette of near-black or near-white ground, one warm off-white or sl
 
 Pages sit in a centred container (max 96rem) with gutters of 20px, 32px from sm, and 3vw from lg. From sm the header is a three-column grid (logo, centred nav, locale and theme); below sm it is one 48px row (logo, locale and theme) and the nav moves to a tab bar docked under the main area. The main area scrolls inside a full-height shell, so neither the header nor the tab bar ever moves.
 
-The dominant desktop composition is a **5/7 split** (5fr information, 7fr object) with a 4 to 5vw gap: Projects (info column beside the window deck), case studies (text beside the window), About intro, the timeline detail panel, and Contact (heading beside the "New message" window). Under lg the split stacks; on Projects the deck comes first and the info sits below.
+The dominant desktop composition is a **5/7 split** (5fr information, 7fr object) with a 4 to 5vw gap: Projects (info column beside the window deck), case studies (text beside the window), About intro, the timeline detail panel, and Contact (heading beside the "New message" window). Under lg the split stacks; on Projects the deck and its controls come first and the info sits below. On short desktop screens (64rem wide and up, 50rem tall or less) the Projects page tightens its top spacing and the deck windows narrow to 480px so the index and the call to action stay in the first view.
 
 Sections are separated by large vertical space (96 to 112px) and a 15 percent ink hairline, not by panels or background bands. The career timeline is a proportional, horizontally scrollable track below lg, with a right-edge fade mask as the scroll cue; its scroll opens at the right end, on the latest job.
 
@@ -210,7 +210,7 @@ The ground is flat. Depth belongs to objects: windows float on long, soft, offse
 ### Named Rules
 **The Objects Float Rule.** Only handled objects (windows, a dragged toolkit pill, the popover) cast shadows. Text, sections and the ground never do.
 
-**The Stacked Deck Rule.** Depth in the deck is position, scale and dimming: each back window steps 34px right and 30px up, rotates 4 degrees, scales by 0.94, and sits under a ground-coloured veil at 0.42 opacity.
+**The Stacked Deck Rule.** Depth in the deck is position, scale and dimming: each back window steps 34px right and 30px up, rotates 4 degrees, scales by 0.94, and sits under a ground-coloured veil at 0.42 opacity. At most two back windows show; deeper ones sit hidden under the second, so the stack keeps its shape at any project count.
 
 ## Shapes
 
@@ -243,7 +243,7 @@ Rounded, warm and responsive: the arrow pulls away as you approach.
 - **Use:** project deck, case-study hero, contact form. Screenshots fill a 16:11 frame anchored to the top.
 
 ### Window Deck (signature)
-Front window up to 640px wide. Drag or flick it with a spring (stiffness 260, damping 24) and velocity throw; a thrown window fades past 220px and tucks behind. Back windows follow the Stacked Deck Rule. The info column renders every project's block in one grid cell with only the current one visible, so the controls never move; the new block enters with the swap animation (10px rise, 450ms). One polite live region announces the current project. The front window shares a view-transition name with the case-study window and morphs into it (550ms, house ease) on forward navigation only; going back is a plain crossfade.
+Front window up to 640px wide. Drag or flick it with a spring (stiffness 260, damping 24) and velocity throw; a thrown window fades past 220px and tucks behind. Back windows follow the Stacked Deck Rule. Under the windows sit the previous and next round controls, then an index strip of every project, newest first: the year above the title, the current one in ink with a 2px underline that slides between tabs, scrolling sideways with an edge fade when the titles do not fit. Choosing a title brings that window to the front. The drag hint sits under the strip. The info column renders every project's block in one grid cell with only the current one visible, so the call to action never moves; the new block enters with the swap animation (10px rise, 450ms). One polite live region announces the current project. The front window shares a view-transition name with the case-study window and morphs into it (550ms, house ease) on forward navigation only; going back is a plain crossfade.
 
 ### Career Timeline (signature)
 A tabs pattern drawn as proportional bars on a month scale with dashed year ticks. The track starts in January of the first job's year, and a dashed stub fills the lead-in before the first job. Bars are 76px tall; the company and the role can each take two lines. At rest, product and web roles carry a 14 percent ink inset ring and muted text, and engineering roles carry an accent ring (half strength in dark, cornflower in light) with accent text in dark. Selection is a fill: the accent with slate text for engineering, 15 percent ink with a 60 percent ink ring for product. There is no lift. A 2px accent line with a dot marks "now". The detail panel below (5/7 split, hairline top) enters with the swap animation. A mouse selects a bar by moving over it, never by scrolling; touch and pen select on tap; arrow keys, Home and End move between tabs. The legend shows the resting rings.

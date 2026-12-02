@@ -78,3 +78,7 @@ export const projects: Project[] = [
     image: '/projects/damyco/page.png',
   },
 ];
+
+const endYear = ({ year }: Project) => Number(String(year).slice(-4));
+
+projects.sort((a, b) => endYear(b) - endYear(a));
