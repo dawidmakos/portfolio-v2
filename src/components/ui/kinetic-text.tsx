@@ -147,8 +147,9 @@ const showResting = (next: boolean) => {
   restingListeners.forEach((onChange) => onChange());
 };
 
-const breathe = () => {
-  tween = { from: 1, to: 0, at: performance.now() + 2000, dur: 3000 };
+export const breathe = () => {
+  if (paused || tween.to) return;
+  tween = { from: 1, to: 0, at: performance.now() + 10000, dur: 3000 };
   showResting(false);
 };
 
@@ -242,7 +243,7 @@ export const KineticText = ({ text }: { text: string }) => {
 
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       own.forEach((el) => letters.add(el));
-      if (!paused && !tween.to) breathe();
+      breathe();
       start();
     }
     return () => {

@@ -3,6 +3,7 @@
 import { Toggle } from '@base-ui/react/toggle';
 import { useEffect, useRef, useState } from 'react';
 import {
+  breathe,
   KineticText,
   meterBreath,
   setKineticResting,
@@ -130,6 +131,7 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
       else {
         introSeen = true;
         html.dataset.intro = 'done';
+        breathe();
         dispatchEvent(new Event('hero-booted'));
       }
     };
