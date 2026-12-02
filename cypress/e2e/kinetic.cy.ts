@@ -93,14 +93,14 @@ describe('Logo', () => {
           const { top: logoTop, height: logoHeight } =
             $logo[0].getBoundingClientRect();
           const { left: navLeft, top: navTop } =
-            Cypress.$('header nav')[0].getBoundingClientRect();
+            Cypress.$('nav:visible')[0].getBoundingClientRect();
           for (let x = 0; x < 300; x += 50) {
             cy.window().trigger('pointermove', {
               clientX: x,
               clientY: logoTop + logoHeight / 2,
             });
             cy.wait(120);
-            cy.get('header nav').should(($n) => {
+            cy.get('nav:visible').should(($n) => {
               const { left, top } = $n[0].getBoundingClientRect();
               expect(left).to.be.closeTo(navLeft, 1);
               expect(top).to.be.closeTo(navTop, 1);

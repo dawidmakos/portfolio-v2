@@ -52,9 +52,9 @@ describe('Project deck', () => {
   it('keeps flipping after leaving the page and coming back', () => {
     drag(-260);
     title().should('have.text', 'Whitehall-UI');
-    cy.get("nav a[href='/about']").click();
+    cy.get("header nav a[href='/about']").click();
     cy.location('pathname').should('eq', '/about');
-    cy.get("nav a[href='/projects']").click();
+    cy.get("header nav a[href='/projects']").click();
     cy.location('pathname').should('eq', '/projects');
     title().should('have.text', 'Whitehall-UI');
     drag(-260);
