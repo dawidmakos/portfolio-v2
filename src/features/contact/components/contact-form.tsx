@@ -4,7 +4,13 @@ import { Field } from '@base-ui/react/field';
 import { Form } from '@base-ui/react/form';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { type MouseEvent, useActionState, useState } from 'react';
+import {
+  type MouseEvent,
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { BrowserWindow } from '@/components/ui/browser-window';
 import {
   Arrow,
@@ -98,6 +104,7 @@ const MessageField = ({ defaultValue }: { defaultValue?: string }) => {
   const t = useTranslations('Contact');
   const validate = useFieldCheck('message');
   const [length, setLength] = useState(defaultValue?.trim().length ?? 0);
+  const ref = useRef<HTMLTextAreaElement>(null);
   const { message: max } = LIMITS;
   const counterClasses = length > max ? errorClasses : 'text-sm text-muted';
   const counter = length >= COUNT_FROM && (
@@ -106,6 +113,16 @@ const MessageField = ({ defaultValue }: { defaultValue?: string }) => {
     </Field.Description>
   );
   const onValueChange = (value: string) => setLength(value.trim().length);
+
+  useEffect(() => {
+    const area = ref.current!;
+    const { form } = area;
+    const sync = () => {
+      queueMicrotask(() => setLength(area.value.trim().length));
+    };
+    form?.addEventListener('reset', sync);
+    return () => form?.removeEventListener('reset', sync);
+  }, []);
 
   return (
     <Field.Root
@@ -123,6 +140,7 @@ const MessageField = ({ defaultValue }: { defaultValue?: string }) => {
         </div>
       </div>
       <Field.Control
+        ref={ref}
         defaultValue={defaultValue}
         required
         onValueChange={onValueChange}
