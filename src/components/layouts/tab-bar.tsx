@@ -247,7 +247,9 @@ export const TabBar = () => {
     return href === pathname ? 'page' : undefined;
   };
   const tabClasses = (i: number) => {
-    return i === shown ? 'text-fg' : 'text-muted hover:text-fg';
+    return i === shown
+      ? 'text-fg forced-colors:underline'
+      : 'text-muted hover:text-fg';
   };
   const squishClasses = (i: number) => {
     return i === pressed
@@ -278,7 +280,7 @@ export const TabBar = () => {
                   aria-current={ariaCurrent(href)}
                   transitionTypes={transitionTypes(href, i)}
                   onClick={onTabClick(i, href)}
-                  className={`flex h-16 flex-col items-center pt-2 text-xs font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cta forced-colors:aria-[current=page]:underline ${tabClasses(i)}`}
+                  className={`flex h-16 flex-col items-center pt-2 text-xs font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cta ${tabClasses(i)}`}
                 >
                   <span
                     data-tab={i}

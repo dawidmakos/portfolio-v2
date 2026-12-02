@@ -34,6 +34,9 @@ export const NavLinks = () => {
   const ariaCurrent = (href: string) => {
     return href === pathname ? 'page' : undefined;
   };
+  const linkClasses = (i: number) => {
+    return i === current ? 'forced-colors:underline' : '';
+  };
   const underlineClasses = (i: number) => {
     return i === current
       ? 'left-0 w-full'
@@ -49,7 +52,7 @@ export const NavLinks = () => {
               href={href}
               aria-current={ariaCurrent(href)}
               transitionTypes={transitionTypes(href, i)}
-              className="group relative block py-1.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cta sm:text-[15px] lg:text-lg forced-colors:aria-[current=page]:underline"
+              className={`group relative block py-1.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cta sm:text-[15px] lg:text-lg ${linkClasses(i)}`}
             >
               {t(label)}
               <span
