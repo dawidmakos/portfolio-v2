@@ -4,10 +4,11 @@ import { Toggle } from '@base-ui/react/toggle';
 import { useEffect, useRef, useState } from 'react';
 import {
   KineticText,
+  meterBreath,
   setKineticResting,
   useKineticResting,
 } from '@/components/ui/kinetic-text';
-import { pauseIcon, playIcon, StrokeIcon } from '@/components/ui/stroke-icon';
+import { pauseIcon, playIcon } from '@/components/ui/stroke-icon';
 
 const BOOT = [
   { size: 96, gap: 10, ms: 320 },
@@ -56,19 +57,63 @@ const Pixelate = ({
 let introSeen = false;
 
 const pauseClasses =
-  'invisible absolute top-full right-0 grid size-10 place-items-center rounded-full border-2 border-heading text-base text-heading opacity-0 transition-[opacity,visibility,background-color] duration-300 group-data-booted:visible group-data-booted:opacity-100 in-data-[intro=off]:visible in-data-[intro=off]:opacity-100 hover:bg-accent/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta motion-reduce:hidden lg:right-[3vw]';
+  'invisible absolute right-4 bottom-4 grid size-10 place-items-center rounded-full text-muted opacity-0 transition-[opacity,visibility,background-color,color] duration-300 peer-data-booted:visible peer-data-booted:opacity-100 in-data-[intro=off]:visible in-data-[intro=off]:opacity-100 hover:bg-accent/15 hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta motion-reduce:hidden sm:right-6 sm:bottom-6 lg:right-8 lg:bottom-8';
 
-export const EnhanceTitle = ({
-  text,
-  pauseLabel,
-}: {
-  text: string;
-  pauseLabel: string;
-}) => {
+const drawIn =
+  '[stroke-dasharray:1] transition-[stroke-dashoffset] delay-130 duration-280 ease-[cubic-bezier(.16,1,.3,1)]';
+const drawOut =
+  '[stroke-dasharray:1] [stroke-dashoffset:1] transition-[stroke-dashoffset] duration-150 ease-in';
+
+export const PauseTitle = ({ label }: { label: string }) => {
+  const ref = useRef<HTMLButtonElement>(null);
+  const resting = useKineticResting();
+  const pauseStroke = resting ? drawOut : drawIn;
+  const playStroke = resting ? drawIn : drawOut;
+
+  useEffect(() => meterBreath(ref.current!), []);
+
+  return (
+    <Toggle
+      ref={ref}
+      pressed={resting}
+      onPressedChange={setKineticResting}
+      aria-label={label}
+      className={pauseClasses}
+    >
+      <svg aria-hidden viewBox="0 0 40 40" className="size-10 fill-none">
+        <circle cx="20" cy="20" r="19.5" className="stroke-fg/20" />
+        <circle
+          cx="20"
+          cy="20"
+          r="19"
+          pathLength={1}
+          transform="rotate(-90 20 20)"
+          className="stroke-heading stroke-2 [stroke-dasharray:var(--breath,0)_2]"
+        />
+        <g
+          transform="translate(11 11) scale(0.75)"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          {pauseIcon.map((d) => {
+            return (
+              <path key={d} d={d} pathLength={1} className={pauseStroke} />
+            );
+          })}
+          {playIcon.map((d) => {
+            return <path key={d} d={d} pathLength={1} className={playStroke} />;
+          })}
+        </g>
+      </svg>
+    </Toggle>
+  );
+};
+
+export const EnhanceTitle = ({ text }: { text: string }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(() => (introSeen ? BOOT.length : 0));
-  const resting = useKineticResting();
-  const restingIcon = resting ? playIcon : pauseIcon;
 
   useEffect(() => {
     const html = document.documentElement;
@@ -165,14 +210,6 @@ export const EnhanceTitle = ({
       >
         <KineticText text={text} />
       </div>
-      <Toggle
-        pressed={resting}
-        onPressedChange={setKineticResting}
-        aria-label={pauseLabel}
-        className={pauseClasses}
-      >
-        <StrokeIcon strokes={restingIcon} />
-      </Toggle>
     </div>
   );
 };
