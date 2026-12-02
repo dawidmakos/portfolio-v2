@@ -43,6 +43,7 @@ test('rejects fields over their limit', () => {
 test('names the first problem with a field', () => {
   assert.equal(fieldError('name', ''), 'required');
   assert.equal(fieldError('email', 'ada@example'), 'invalidEmail');
+  assert.equal(fieldError('email', 'ada@ex..com'), 'invalidEmail');
   assert.equal(fieldError('name', 'x'.repeat(LIMITS.name + 1)), 'tooLong');
   assert.equal(fieldError('email', 'ada@example.com'), null);
 });
