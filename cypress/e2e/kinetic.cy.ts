@@ -81,6 +81,25 @@ describe('Hero headline on touch', () => {
   });
 });
 
+describe('Hero headline with enlarged text', () => {
+  it('shrinks to fit the screen when the browser zooms text', () => {
+    cy.viewport(390, 844);
+    cy.visit('/');
+    fontsReady();
+    cy.get('main h1').then(($h1) => {
+      $h1[0].style.fontSize = '130%';
+      $h1[0].ownerDocument.defaultView!.dispatchEvent(new Event('resize'));
+    });
+    cy.get('main h1 [data-i]').should(($letters) => {
+      $letters.each((_, letter) => {
+        const { left, right } = letter.getBoundingClientRect();
+        expect(left).to.be.at.least(0);
+        expect(right).to.be.at.most(390);
+      });
+    });
+  });
+});
+
 describe('Logo', () => {
   [1440, 390].forEach((w) => {
     it(`does not nudge the header while hovered at ${w}px`, () => {

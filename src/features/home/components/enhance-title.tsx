@@ -78,7 +78,7 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
 
   useEffect(() => {
     const box = ref.current;
-    const text = box?.querySelector('h1 > span');
+    const text = box?.querySelector('h1 [aria-hidden]');
     if (!box || !text || matchMedia('(prefers-reduced-motion: reduce)').matches)
       return;
     let r = 0;
