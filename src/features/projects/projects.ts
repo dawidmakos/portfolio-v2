@@ -14,13 +14,15 @@ export const displayUrl = (url?: string) => {
   return url?.replace(/^https?:\/\//, '').replace(/\/$/, '');
 };
 
-export const screenshots = ({ image, light }: Project) => {
+type Screenshot = { src: string; theme: string; loading: 'eager' | 'lazy' };
+
+export const screenshots = ({ image, light }: Project): Screenshot[] => {
   return light
     ? [
-        { src: image, theme: 'hidden dark:block' },
-        { src: light, theme: 'dark:hidden' },
+        { src: image, theme: 'hidden dark:block', loading: 'eager' },
+        { src: light, theme: 'dark:hidden', loading: 'lazy' },
       ]
-    : [{ src: image, theme: '' }];
+    : [{ src: image, theme: '', loading: 'eager' }];
 };
 
 export const projects: Project[] = [

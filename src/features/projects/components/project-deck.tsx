@@ -353,7 +353,7 @@ export const ProjectDeck = ({
     const fit = shotClasses(project.app);
     return (
       depth(i) <= BACK + 1 &&
-      screenshots(project).map(({ src, theme }) => {
+      screenshots(project).map(({ src, theme, loading }) => {
         return (
           <Image
             key={src}
@@ -361,7 +361,7 @@ export const ProjectDeck = ({
             alt=""
             fill
             sizes="(min-width: 1024px) 640px, 90vw"
-            loading="eager"
+            loading={loading}
             fetchPriority={imagePriority(i)}
             draggable={false}
             className={`${fit} ${theme}`}

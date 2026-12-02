@@ -29,7 +29,7 @@ export const CaseStudy = ({ project }: { project: Project }) => {
     <ExternalLink href={url}>{displayUrl(url)}</ExternalLink>
   );
   const shot = (fit: string) => {
-    return screenshots(project).map(({ src, theme }) => {
+    return screenshots(project).map(({ src, theme, loading }) => {
       return (
         <Image
           key={src}
@@ -37,7 +37,7 @@ export const CaseStudy = ({ project }: { project: Project }) => {
           alt=""
           fill
           sizes="(min-width: 1024px) 800px, 100vw"
-          loading="eager"
+          loading={loading}
           fetchPriority="high"
           className={`${fit} ${theme}`}
         />
