@@ -35,7 +35,7 @@
         "subtitle": "Aplikacja logowania",
         "description": "W pełni dostępny proces logowania i zakupu dla platformy e-commerce. Obsługuje złożoną walidację formularzy z czytelnymi komunikatami, pokazuje podsumowanie zamówienia na żywo i prowadzi użytkownika przez wieloetapowy proces zakupu. Zintegrowany z operatorem płatności i naszym backendem w celu bezpiecznych płatności, tworzenia zamówień i aktualizacji statusów.",
         "challenge": "Zakup subskrypcji wymagał wybrania planu, skonfigurowania go i zapłaty w kilku krokach. Każdy krok musiał jasno mówić, co poszło nie tak i co dalej, oraz działać równie dobrze z klawiaturą i czytnikiem ekranu.",
-        "solution": "Zbudowałem proces logowania i zakupu w Next.js i Tailwind CSS, z walidacją, która wyjaśnia każdy błąd tam, gdzie wystąpił, oraz podsumowaniem zamówienia aktualizowanym na bieżąco. Proces komunikuje się z operatorem płatności i naszym backendem, aby przyjmować płatności, tworzyć zamówienia i informować o ich statusie, we wszystkich obsługiwanych językach.",
+        "solution": "Zbudowałem proces logowania i zakupu w Next.js i Tailwind CSS, z walidacją, która wyjaśnia każdy błąd tam, gdzie wystąpił, oraz podsumowaniem zamówienia aktualizowanym na bieżąco. Proces komunikuje się z operatorem płatności i naszym backendem, aby przyjmować płatności, tworzyć zamówienia i informować o ich statusie, we wszystkich obsługiwanych językach. Proces pokryłem też testami end-to-end w Cypress.",
         "role": "Front-end engineer"
       },
       "whitehall-ui": {
