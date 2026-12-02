@@ -150,7 +150,7 @@ The site reads as an engineer's interaction work, never as a graphic-design meta
 A two-theme palette of near-black or near-white ground, one warm off-white or slate ink, and a single accent per theme.
 
 ### Primary
-- **Signal Yellow** (signal-yellow): dark-theme accent, heading colour and CTA fill. It marks primary actions (pill CTAs), the selected and current state (timeline "now" marker, focus outlines, caret), the logo pixels, the home display type, the theme toggle, and the engineering category on the About career timeline. Text selection uses it in both themes.
+- **Signal Yellow** (signal-yellow): dark-theme accent, heading colour and CTA fill. It marks primary actions (pill CTAs), the selected and current state (timeline "now" marker, focus outlines, caret), the logo pixels, the home display type, the theme toggle, the disc behind the About avatar, and the engineering category on the About career timeline. Text selection uses it in both themes.
 - **Haze Blue** (haze-blue): light-theme accent. It takes over every accent role in light (focus outlines, theme toggle, engineering timeline bars, now marker, caret) but never the CTA fill.
 - **Cornflower** (cornflower): light-theme heading colour for the kinetic display type, and the lit-pixel colour of the logo in light. Darkened from haze blue to keep large-text contrast.
 
@@ -162,7 +162,7 @@ A two-theme palette of near-black or near-white ground, one warm off-white or sl
 - **Day Ground** (day-ground), **Slate Ink** (slate-ink), **Slate Muted** (slate-muted), **Day Window** (day-window): the light-theme equivalents. Slate Ink is also the light CTA fill and the light logo colour.
 
 ### Named Rules
-**The One Accent Rule.** Each theme has exactly one accent, and it means "act here", "this is selected", or "this is me" (logo, toggle). The About timeline is the one categorical use: engineering roles take the accent, product and web roles take a neutral ink tint. The one sanctioned exception is the About toolkit graph, where a lit tool pill shows its brand mark in its brand colour (marks are ink at rest); the accent marks the lit path in dark, and Slate Ink marks it in light.
+**The One Accent Rule.** Each theme has exactly one accent, and it means "act here", "this is selected", or "this is me" (logo, toggle, the About avatar disc: a cut-out photo on the accent). The About timeline is the one categorical use: engineering roles take the accent, product and web roles take a neutral ink tint. The one sanctioned exception is the About toolkit graph, where a lit tool pill shows its brand mark in its brand colour (marks are ink at rest); the accent marks the lit path in dark, and Slate Ink marks it in light.
 
 **The Ink CTA Rule.** In light, the primary pill is Slate Ink on Day Ground, never yellow or haze blue. Contrast decides the CTA, not brand colour.
 
