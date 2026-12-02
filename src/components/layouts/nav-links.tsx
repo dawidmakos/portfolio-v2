@@ -3,15 +3,14 @@
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 
-const NAV_ITEMS = [
+export const NAV_ITEMS = [
   { href: '/', label: 'home' },
   { href: '/projects', label: 'projects' },
   { href: '/about', label: 'about' },
   { href: '/contact', label: 'contact' },
 ] as const;
 
-export const NavLinks = () => {
-  const t = useTranslations('Nav');
+export const useNav = () => {
   const pathname = usePathname();
   const current = NAV_ITEMS.findIndex(({ href }) => {
     return (
@@ -19,13 +18,21 @@ export const NavLinks = () => {
     );
   });
 
-  const ariaCurrent = (href: string) => {
-    return href === pathname ? 'page' : undefined;
-  };
   const transitionTypes = (href: string, i: number) => {
     return href === pathname
       ? undefined
       : [i > current ? 'nav-forward' : 'nav-back'];
+  };
+
+  return { pathname, current, transitionTypes };
+};
+
+export const NavLinks = () => {
+  const t = useTranslations('Nav');
+  const { pathname, current, transitionTypes } = useNav();
+
+  const ariaCurrent = (href: string) => {
+    return href === pathname ? 'page' : undefined;
   };
   const underlineClasses = (i: number) => {
     return i === current

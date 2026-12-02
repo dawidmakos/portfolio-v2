@@ -5,6 +5,7 @@ import { Anybody, Jost } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { locale as rootLocale } from 'next/root-params';
 import { Header } from '@/components/layouts/header';
+import { TabBar } from '@/components/layouts/tab-bar';
 import { routing } from '@/i18n/routing';
 import { siteUrl } from '@/site';
 import '../globals.css';
@@ -50,6 +51,7 @@ export default async function RootLayout({
             <main className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
               {children}
             </main>
+            <TabBar />
           </div>
         </NextIntlClientProvider>
         <Analytics />
