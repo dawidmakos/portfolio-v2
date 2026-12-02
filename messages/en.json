@@ -88,11 +88,11 @@
       },
       "reed": {
         "title": "reed.com",
-        "subtitle": "Marketing website",
-        "description": "The marketing website for Reed, a specialist recruitment company. It is built in Next.js with its content in Contentful, so the marketing team can create and update pages without a developer.",
-        "challenge": "Reed's marketing team, working with the content and demand teams, needed to launch and change pages quickly, without waiting on a development cycle for every update.",
-        "solution": "I built the site in Next.js on top of Contentful, turning business requirements into features and content models the marketing team could manage on its own.",
-        "role": "Front-end engineer"
+        "subtitle": "Marketing website and web estate",
+        "description": "The marketing website for Reed, a specialist recruitment company, built in Next.js with its content in Contentful. As product owner I looked after the web estate around it: launching a run of micro websites, consolidating older sites into fewer, easier to manage ones, and helping out on the front end of reed.com.",
+        "challenge": "Reed had a large web estate, with new micro websites to launch and older sites to consolidate. Every launch needed clear specs, a prioritised backlog and proper testing, often with outside agencies building the sites.",
+        "solution": "As product owner I wrote specifications and acceptance criteria, prioritised the backlog and worked with the agencies and teams building the sites, launching several micro websites and consolidating the estate. On reed.com I also helped with the front end in Next.js and Contentful, and I tracked how the sites performed using analytics and customer feedback.",
+        "role": "Product owner"
       },
       "igus": {
         "title": "igus UK",

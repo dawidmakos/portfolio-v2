@@ -88,11 +88,11 @@
       },
       "reed": {
         "title": "reed.com",
-        "subtitle": "Strona marketingowa",
-        "description": "Strona marketingowa Reed, firmy rekrutacyjnej. Zbudowana w Next.js, z treściami w Contentful, dzięki czemu zespół marketingu tworzy i aktualizuje podstrony bez programisty.",
-        "challenge": "Zespół marketingu Reed, pracujący z zespołami contentu i demand, musiał szybko uruchamiać i zmieniać podstrony, bez czekania na cykl developerski przy każdej zmianie.",
-        "solution": "Zbudowałem stronę w Next.js w oparciu o Contentful, zamieniając wymagania biznesowe na funkcje i modele treści, którymi marketing zarządza samodzielnie.",
-        "role": "Front-end engineer"
+        "subtitle": "Strona marketingowa i ekosystem stron",
+        "description": "Strona marketingowa Reed, firmy rekrutacyjnej, zbudowana w Next.js z treściami w Contentful. Jako product owner odpowiadałem za ekosystem stron wokół niej: uruchamiałem kolejne mikrostrony, konsolidowałem starsze serwisy w mniejszą liczbę łatwiejszych w utrzymaniu i pomagałem przy front-endzie reed.com.",
+        "challenge": "Reed miał rozbudowany ekosystem stron: nowe mikrostrony do uruchomienia i starsze serwisy do konsolidacji. Każde wdrożenie wymagało jasnej specyfikacji, uporządkowanego backlogu i rzetelnych testów, często przy stronach budowanych przez zewnętrzne agencje.",
+        "solution": "Jako product owner pisałem specyfikacje i kryteria akceptacji, ustalałem priorytety backlogu i współpracowałem z agencjami oraz zespołami budującymi strony, uruchamiając kolejne mikrostrony i konsolidując ekosystem. Przy reed.com pomagałem też przy front-endzie w Next.js i Contentful, a skuteczność stron śledziłem w analityce i opiniach klientów.",
+        "role": "Product owner"
       },
       "igus": {
         "title": "igus UK",
