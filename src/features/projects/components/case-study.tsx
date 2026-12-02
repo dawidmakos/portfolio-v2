@@ -22,6 +22,9 @@ export const CaseStudy = ({ project }: { project: Project }) => {
       {t('demo')}
     </ExternalLink>
   );
+  const address = url && (
+    <ExternalLink href={url}>{displayUrl(url)}</ExternalLink>
+  );
   const shot = (fit: string) => {
     return (
       <Image
@@ -41,7 +44,7 @@ export const CaseStudy = ({ project }: { project: Project }) => {
     </div>
   ) : (
     <BrowserWindow
-      url={displayUrl(url)}
+      url={address}
       title={t(`items.${id}.title`)}
       className="w-full max-w-200 justify-self-center"
     >

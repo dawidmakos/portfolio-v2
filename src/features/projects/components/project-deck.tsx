@@ -276,6 +276,12 @@ export const ProjectDeck = ({
   const panelClasses = (i: number) => {
     return i === current ? 'motion-safe:animate-swap' : 'invisible';
   };
+  const shotBoxClasses = (app?: true) => {
+    return app ? 'box-content pb-11' : 'bg-[#e8e8e8]';
+  };
+  const shotClasses = (app?: true) => {
+    return app ? 'object-contain p-8' : 'object-cover object-top';
+  };
   const showPrev = () => engine.current?.prev();
   const showNext = () => engine.current?.next();
 
@@ -396,7 +402,7 @@ export const ProjectDeck = ({
         ref={deckRef}
         className="-order-1 grid touch-pan-y items-center pt-7.5 pr-8.5 select-none lg:order-0"
       >
-        {projects.map(({ id, url, card, app }, i) => {
+        {projects.map(({ id, url, image, app }, i) => {
           return (
             <Link
               key={id}
@@ -421,16 +427,18 @@ export const ProjectDeck = ({
                   title={t(`items.${id}.title`)}
                   bare={app}
                 >
-                  <div className="relative aspect-16/11 bg-[#e8e8e8]">
+                  <div
+                    className={`relative aspect-16/11 ${shotBoxClasses(app)}`}
+                  >
                     <Image
-                      src={card}
+                      src={image}
                       alt=""
                       fill
                       sizes="(min-width: 1024px) 640px, 90vw"
                       loading="eager"
                       fetchPriority={imagePriority(i)}
                       draggable={false}
-                      className="object-cover object-top"
+                      className={shotClasses(app)}
                     />
                   </div>
                 </BrowserWindow>
