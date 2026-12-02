@@ -69,8 +69,9 @@ export const LocaleSwitcher = () => {
                   key={l}
                   href={localeHref(l)}
                   hrefLang={l}
+                  lang={l}
                   aria-current={ariaCurrent(l)}
-                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm outline-none aria-[current]:font-semibold data-highlighted:bg-fg/10"
+                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cta aria-[current]:font-semibold data-highlighted:bg-fg/10"
                 >
                   <Flag locale={l} />
                   {NAMES[l]}

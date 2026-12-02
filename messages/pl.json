@@ -8,7 +8,8 @@
     "home": "Start",
     "projects": "Projekty",
     "about": "O mnie",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "skip": "Przejdź do treści"
   },
   "Header": {
     "homeLink": "damyco, strona główna",
@@ -118,7 +119,8 @@
     "builtWith": "Technologie",
     "previous": "Poprzedni projekt",
     "next": "Następny projekt",
-    "dragHint": "Przeciągnij okno lub użyj strzałek, aby przeglądać"
+    "dragHint": "Przeciągnij okno lub użyj strzałek, aby przeglądać",
+    "screenshotAlt": "Zrzut ekranu: {title}"
   },
   "Contact": {
     "title": "Kontakt",

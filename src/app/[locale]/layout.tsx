@@ -41,6 +41,7 @@ export default async function RootLayout({
 }: LayoutProps<'/[locale]'>) {
   const locale = await rootLocale();
   if (!hasLocale(routing.locales, locale)) notFound();
+  const t = await getTranslations('Nav');
 
   return (
     <html lang={locale} className={htmlClasses} suppressHydrationWarning>
@@ -49,8 +50,18 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <NextIntlClientProvider>
           <div className="isolate flex h-dvh flex-col overflow-hidden">
+            <a
+              href="#main"
+              className="pointer-events-none absolute top-2 left-3 z-50 rounded-full bg-cta px-5 py-2.5 text-base font-semibold whitespace-nowrap text-bg opacity-0 focus:pointer-events-auto focus:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cta sm:top-3 sm:left-5 lg:top-4 lg:left-7"
+            >
+              {t('skip')}
+            </a>
             <Header />
-            <main className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
+            <main
+              id="main"
+              tabIndex={-1}
+              className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto focus:outline-hidden"
+            >
               {children}
             </main>
             <TabBar />

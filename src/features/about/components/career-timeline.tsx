@@ -23,6 +23,11 @@ const kindClasses: Record<Job['kind'], string> = {
     'text-muted ring-fg/14 focus-visible:outline-fg/60 aria-selected:bg-fg/15 aria-selected:text-fg aria-selected:ring-fg/60',
 };
 
+const kindLabels = {
+  engineering: 'engineering',
+  product: 'productAndWeb',
+} as const;
+
 export const CareerTimeline = ({ now }: { now: string }) => {
   const t = useTranslations('About');
   const format = useFormatter();
@@ -150,7 +155,7 @@ export const CareerTimeline = ({ now }: { now: string }) => {
                 onPointerMove={hover(i)}
                 onClick={() => setSelected(i)}
                 style={barStyle(i)}
-                className={`absolute top-8.5 grid h-19 content-center gap-0.5 overflow-hidden rounded-xl px-2.5 text-left ring-1 outline-2 outline-offset-1 outline-transparent transition-[outline-color,background-color,color,box-shadow] duration-300 ring-inset ${kindClasses[kind]}`}
+                className={`absolute top-8.5 grid h-19 content-center gap-0.5 overflow-hidden rounded-xl px-2.5 text-left ring-1 outline-2 outline-offset-1 outline-transparent transition-[outline-color,background-color,color,box-shadow] duration-300 ring-inset forced-colors:aria-selected:underline ${kindClasses[kind]}`}
               >
                 <span className="line-clamp-2 text-[15px] leading-tight font-semibold">
                   {company}
@@ -158,6 +163,7 @@ export const CareerTimeline = ({ now }: { now: string }) => {
                 <span className="line-clamp-2 text-[13px] leading-tight text-ellipsis opacity-75">
                   {t(`experience.${id}.role`)}
                 </span>
+                <span className="sr-only">, {t(kindLabels[kind])}</span>
               </button>
             );
           })}

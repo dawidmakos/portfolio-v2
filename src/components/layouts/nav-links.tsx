@@ -49,7 +49,7 @@ export const NavLinks = () => {
               href={href}
               aria-current={ariaCurrent(href)}
               transitionTypes={transitionTypes(href, i)}
-              className="group relative block py-1.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cta sm:text-[15px] lg:text-lg"
+              className="group relative block py-1.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cta sm:text-[15px] lg:text-lg forced-colors:aria-[current=page]:underline"
             >
               {t(label)}
               <span

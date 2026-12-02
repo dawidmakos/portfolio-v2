@@ -86,7 +86,7 @@ const Row = ({
         defaultValue={defaultValue}
         autoFocus={autoFocus}
         required
-        className="w-full bg-transparent py-4.5 text-lg caret-cta outline-none"
+        className="w-full bg-transparent py-4.5 text-lg caret-cta focus:outline-hidden"
       />
       <Errors className="col-start-2 -mt-2.5 pb-3 sm:col-start-3 sm:m-0 sm:p-0" />
     </Field.Root>
@@ -197,7 +197,7 @@ export const ContactForm = () => {
                 defaultValue={message}
                 required
                 render={<textarea rows={7} />}
-                className="mt-2 w-full resize-none bg-transparent text-lg leading-relaxed caret-cta outline-none"
+                className="mt-2 w-full resize-none bg-transparent text-lg leading-relaxed caret-cta focus:outline-hidden"
               />
             </Field.Root>
             <input

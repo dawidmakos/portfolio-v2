@@ -110,6 +110,7 @@ export const Hobbies = () => {
     el.style.left = `${Math.max(0, Math.min(left - boxLeft + width / 2 - offsetWidth / 2, boxWidth - offsetWidth))}px`;
     el.style.top = `${below ? bottom - boxTop + 14 : top - boxTop - offsetHeight - 14}px`;
     el.style.transformOrigin = below ? '50% 0' : '50% 100%';
+    el.toggleAttribute('data-below', below);
   }, [open, shown]);
 
   useEffect(() => {
@@ -195,6 +196,10 @@ export const Hobbies = () => {
     if (type !== 'mouse' && isOpen(hobby)) hide(0);
     else show(hobby, el);
   };
+  const keepOpen = () => clearTimeout(timer.current);
+  const onCardLeave = ({ pointerType }: PointerEvent) => {
+    if (pointerType === 'mouse') hide();
+  };
   const cardClasses = open
     ? 'visible'
     : 'invisible translate-y-1.5 scale-95 opacity-0';
@@ -215,7 +220,9 @@ export const Hobbies = () => {
       <div
         ref={card}
         id={id}
-        className={`pointer-events-none absolute top-0 left-0 z-10 grid w-75 max-w-full grid-cols-[auto_1fr] gap-3.5 rounded-xl border border-fg/10 bg-window p-4.5 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)] transition-[opacity,scale,translate,visibility] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none ${cardClasses}`}
+        onPointerEnter={keepOpen}
+        onPointerLeave={onCardLeave}
+        className={`absolute top-0 left-0 z-10 grid w-75 max-w-full grid-cols-[auto_1fr] gap-3.5 rounded-xl border border-fg/10 bg-window p-4.5 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)] transition-[opacity,scale,translate,visibility] duration-300 ease-[cubic-bezier(.16,1,.3,1)] before:absolute before:inset-x-0 before:top-full before:h-3.5 data-below:before:top-auto data-below:before:bottom-full motion-reduce:transition-none ${cardClasses}`}
       >
         <span className="grid size-11 place-items-center rounded-full border border-fg/13">
           <Icon hobby={shown} className="size-5.5 stroke-accent stroke-[1.5]" />

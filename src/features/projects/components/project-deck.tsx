@@ -247,8 +247,8 @@ export const ProjectDeck = ({
       if (key !== 'ArrowRight' && key !== 'ArrowLeft') return;
       if (altKey || ctrlKey || metaKey || shiftKey) return;
       const active = document.activeElement;
-      if (active !== document.body && !sectionRef.current!.contains(active))
-        return;
+      const idle = active === document.body || active?.id === 'main';
+      if (!idle && !sectionRef.current!.contains(active)) return;
       if (active?.closest('[role=tablist]')) return;
       if (deckRef.current!.contains(active)) refocus.current = 'deck';
       if (panelsRef.current!.contains(active)) refocus.current = 'panel';
@@ -455,7 +455,7 @@ export const ProjectDeck = ({
                       <Tabs.Tab
                         key={id}
                         value={id}
-                        className="rounded-sm pb-1.5 text-left text-[15px] whitespace-nowrap text-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta aria-selected:text-fg"
+                        className="rounded-sm pb-1.5 text-left text-[15px] whitespace-nowrap text-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta aria-selected:text-fg forced-colors:aria-selected:underline"
                       >
                         <span className="block text-[13px] text-muted tabular-nums">
                           {year}

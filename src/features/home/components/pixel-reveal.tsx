@@ -65,7 +65,7 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
     const canvas = document.createElement('canvas');
     let timer: ReturnType<typeof setTimeout>;
     let frame = 0;
-    el.style.visibility = 'hidden';
+    el.style.color = 'transparent';
 
     const glow = document.createElement('span');
     const enhance = (lit: string, text: string) => {
@@ -77,10 +77,9 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
         color: lit,
         pointerEvents: 'none',
         userSelect: 'none',
-        visibility: 'visible',
       });
       canvas.replaceWith(glow);
-      el.style.visibility = '';
+      el.style.color = '';
       glow
         .animate([{ opacity: 1 }, { opacity: 0 }], {
           duration: COOL,
@@ -145,7 +144,6 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
         width: `${w / dpr}px`,
         height: `${h / dpr}px`,
         pointerEvents: 'none',
-        visibility: 'visible',
       });
       const ctx = canvas.getContext('2d')!;
       ctx.fillStyle = lit;
@@ -181,7 +179,7 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
       cancelAnimationFrame(frame);
       canvas.remove();
       glow.remove();
-      el.style.visibility = '';
+      el.style.color = '';
     };
   }, []);
 
