@@ -18,7 +18,8 @@
   "Home": {
     "title": "Front-end Engineer",
     "tagline": "<lead>Enhancing the web,</lead> <px>one pixel at a time</px>",
-    "cta": "Projects"
+    "cta": "Projects",
+    "pause": "Pause title animation"
   },
   "Projects": {
     "title": "Projects",

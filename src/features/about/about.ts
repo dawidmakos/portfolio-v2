@@ -1,7 +1,7 @@
 import type { Messages } from 'next-intl';
 import type { ToolName } from './toolkit-icons';
 
-export const photo = '/about/dawid.png';
+export const photo = '/about/dawid-cutout.png';
 
 export const currently = {
   company: 'NEC Software Solutions',
