@@ -87,7 +87,7 @@ export const projects: Project[] = [
   {
     id: 'order-hall',
     year: 2026,
-    tags: ['Next.js 16', 'Tailwind CSS', 'Base UI', 'Zod', 'GitHub Actions'],
+    tags: ['Next.js', 'Tailwind CSS', 'Base UI', 'Zod', 'GitHub Actions'],
     image: '/projects/order-hall/page.png',
     url: 'https://tauri-legion.vercel.app/',
   },
