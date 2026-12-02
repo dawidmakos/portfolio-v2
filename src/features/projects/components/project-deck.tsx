@@ -351,8 +351,9 @@ export const ProjectDeck = ({
   const shot = (i: number) => {
     const project = projects[i];
     const fit = shotClasses(project.app);
+    const d = depth(i);
     return (
-      depth(i) <= BACK + 1 &&
+      (d <= BACK + 1 || d === order.length - 1) &&
       screenshots(project).map(({ src, theme, loading }) => {
         return (
           <Image
