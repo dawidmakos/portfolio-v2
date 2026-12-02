@@ -61,6 +61,46 @@
         "challenge": "CV mówi, co zrobiłem, ale nie pokazuje, jak buduję. Chciałem strony, którą zespół rekrutacyjny przeczyta w minutę i na której ruch, interakcje i dostępność pokazują warsztat, w dwóch językach.",
         "solution": "Zbudowałem ją w Next.js 16, React 19 i Tailwind CSS 4, z next-intl dla angielskiego i polskiego oraz Resend dla formularza kontaktowego. Animacje i fizyka są napisane od zera, bez biblioteki do animacji. Testy jednostkowe uruchamiam w Node test runner, a testy end-to-end w Cypress, wszystko w GitHub Actions. Strona działa na Vercel.",
         "role": "Autor"
+      },
+      "signinapp-website": {
+        "title": "Strona Sign In App",
+        "subtitle": "Migracja z Nuxt do Next.js",
+        "description": "Strona marketingowa Sign In App, platformy do zarządzania gośćmi i miejscem pracy. Przeniosłem ją z Vue i Nuxt.js na React i Next.js z App Routerem oraz połączyłem z Prismic, dzięki czemu zespół marketingu sam publikuje i aktualizuje podstrony.",
+        "challenge": "Strona firmowa działała na Vue i Nuxt.js, a aktualizowanie treści szło powoli. Musiała stać się szybsza, a marketing potrzebował prowadzić ją bez czekania na programistów.",
+        "solution": "Zaplanowałem i przeprowadziłem całą migrację na React i Next.js z App Routerem oraz zintegrowałem Prismic jako headless CMS. Marketing edytuje treści w Prismic, Next.js buduje z nich podstrony, a strona jest szybsza i prostsza w utrzymaniu.",
+        "role": "Front-end engineer"
+      },
+      "signinapp-kiosk": {
+        "title": "Sign In App Kiosk",
+        "subtitle": "Aplikacja na tablety we Flutterze",
+        "description": "Aplikacja kioskowa działająca na iPadach i tabletach z Androidem w recepcjach. Goście logują wejście i wyjście, skanują kod QR i zgłaszają dostawy w wybranym języku, w barwach marki danego klienta.",
+        "challenge": "Kiosk to pierwsza rzecz, której gość dotyka w recepcji, i to na wielu różnych tabletach. Musiał działać szybko i niezawodnie przez cały dzień, a nowe funkcje wciąż trafiały do użytkowników.",
+        "solution": "Utrzymywałem i rozwijałem aplikację we Flutterze i Darcie: dodawałem nowe funkcje, poprawiałem błędy i wydajność na tabletach z iOS i Androidem.",
+        "role": "Front-end engineer"
+      },
+      "signinapp-companion": {
+        "title": "Sign In App Companion",
+        "subtitle": "Aplikacja mobilna we Flutterze",
+        "description": "Aplikacja mobilna dla pracowników. Pozwala zalogować się w biurze z telefonu po przyjeździe, z mapą lokalizacji biura, przypomnieniami o logowaniu, śledzeniem godzin i rezerwacjami na dany dzień. Wersja 3 wprowadziła tryb ciemny.",
+        "challenge": "Pracownicy potrzebowali logować wejście i wyjście bez kolejki do kiosku w recepcji, z tym samym doświadczeniem na iOS i Androidzie.",
+        "solution": "Budowałem funkcje we Flutterze i Darcie dla iOS i Androida z jednej bazy kodu, w ścisłej współpracy z projektantami i backend developerami.",
+        "role": "Front-end engineer"
+      },
+      "reed": {
+        "title": "reed.com",
+        "subtitle": "Strona marketingowa",
+        "description": "Strona marketingowa Reed, firmy rekrutacyjnej. Zbudowana w Next.js, z treściami w Contentful, dzięki czemu zespół marketingu tworzy i aktualizuje podstrony bez programisty.",
+        "challenge": "Zespół marketingu Reed, pracujący z zespołami contentu i demand, musiał szybko uruchamiać i zmieniać podstrony, bez czekania na cykl developerski przy każdej zmianie.",
+        "solution": "Zbudowałem stronę w Next.js w oparciu o Contentful, zamieniając wymagania biznesowe na funkcje i modele treści, którymi marketing zarządza samodzielnie.",
+        "role": "Front-end engineer"
+      },
+      "igus": {
+        "title": "igus UK",
+        "subtitle": "Strona i sklep internetowy",
+        "description": "Brytyjska strona i sklep internetowy igus, producenta tworzyw ruchomych (motion plastics) z dużym katalogiem części technicznych. Dbałem o aktualność produktów, cen i stanów magazynowych, budowałem własne podstrony oraz stworzyłem blog i serwis prasowy.",
+        "challenge": "Duży katalog produktów musiał pozostać aktualny w autorskim CMS firmy, a strony musiały szybko się ładować i dobrze pozycjonować w wyszukiwarce.",
+        "solution": "Budowałem własne podstrony w HTML, CSS i JavaScript oraz zaprojektowałem i zbudowałem responsywny blog i serwis prasowy w WordPressie z SASS. Optymalizowałem obrazy, dodawałem dane strukturalne, naprawiałem niedziałające linki i błędy 404 za pomocą Search Console oraz raportowałem ruch w Google Analytics i Data Studio. Napisałem też prosty scraper w Pythonie, który eksportował dane produktów do CSV.",
+        "role": "E-commerce & web specialist"
       }
     },
     "count": "{current} / {total}",

@@ -61,6 +61,46 @@
         "challenge": "A CV lists what I have done, but not how I build things. I wanted a site a hiring team can read in a minute, where the motion, interaction and accessibility show the craft, in two languages.",
         "solution": "I built it in Next.js 16, React 19 and Tailwind CSS 4, with next-intl for English and Polish and Resend for the contact form. The motion and physics are written from scratch, without an animation library. Unit tests run on the Node test runner and end-to-end tests in Cypress, both in GitHub Actions, and the site is deployed on Vercel.",
         "role": "Author"
+      },
+      "signinapp-website": {
+        "title": "Sign In App website",
+        "subtitle": "Nuxt to Next.js migration",
+        "description": "The marketing website for Sign In App, a visitor and workplace management platform. I moved it from Vue and Nuxt.js to React and Next.js with the App Router, and connected it to Prismic so the marketing team can publish and update pages on their own.",
+        "challenge": "The company website was built on Vue and Nuxt.js, and updating its content was slow. It needed to get faster, and the marketing team needed to manage it without waiting on developers.",
+        "solution": "I planned and carried out the full migration to React and Next.js with the App Router, and integrated Prismic as a headless CMS. Marketing now edits content in Prismic, Next.js builds the pages, and the site is faster and simpler to maintain.",
+        "role": "Front-end engineer"
+      },
+      "signinapp-kiosk": {
+        "title": "Sign In App Kiosk",
+        "subtitle": "Flutter tablet app",
+        "description": "The kiosk app that runs on iPads and Android tablets at reception desks. Visitors sign in and out, scan a QR code to check in and log deliveries, in the language they choose and under each customer's own branding.",
+        "challenge": "The kiosk is the first thing a visitor touches at reception, on many different tablets. It had to stay quick and reliable all day while new features kept shipping.",
+        "solution": "I maintained and enhanced the app in Flutter and Dart, shipping new features, fixing bugs and improving performance on iOS and Android tablets.",
+        "role": "Front-end engineer"
+      },
+      "signinapp-companion": {
+        "title": "Sign In App Companion",
+        "subtitle": "Flutter mobile app",
+        "description": "The mobile app for employees. It lets them sign in to their site from their phone when they arrive, with a map of the site's location, reminders to sign in and out, hours tracking and the day's bookings. Version 3 brought a dark mode.",
+        "challenge": "Employees needed to sign in and out without queuing at a reception kiosk, with the same experience on iOS and Android.",
+        "solution": "I built features in Flutter and Dart for iOS and Android from a single codebase, working closely with designers and backend engineers.",
+        "role": "Front-end engineer"
+      },
+      "reed": {
+        "title": "reed.com",
+        "subtitle": "Marketing website",
+        "description": "The marketing website for Reed, a specialist recruitment company. It is built in Next.js with its content in Contentful, so the marketing team can create and update pages without a developer.",
+        "challenge": "Reed's marketing team, working with the content and demand teams, needed to launch and change pages quickly, without waiting on a development cycle for every update.",
+        "solution": "I built the site in Next.js on top of Contentful, turning business requirements into features and content models the marketing team could manage on its own.",
+        "role": "Front-end engineer"
+      },
+      "igus": {
+        "title": "igus UK",
+        "subtitle": "Website and e-commerce",
+        "description": "The UK website and online shop for igus, a maker of motion plastics with a large catalogue of engineering parts. I kept products, prices and stock up to date, built custom pages, and created the blog and press sites.",
+        "challenge": "A large product catalogue had to stay accurate on the company's custom-built CMS, and the pages had to load fast and rank well in search.",
+        "solution": "I built custom pages in HTML, CSS and JavaScript, and designed and developed responsive blog and press sites in WordPress with SASS. I optimised images, added structured data, fixed broken links and 404s with Search Console, and reported on traffic in Google Analytics and Data Studio. I also wrote a small Python scraper that exported product data to CSV.",
+        "role": "E-commerce & web specialist"
       }
     },
     "count": "{current} / {total}",

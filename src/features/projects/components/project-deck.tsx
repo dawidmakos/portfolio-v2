@@ -21,9 +21,16 @@ const KEYS = ['x', 'y', 'r', 's', 'd'] as const;
 const MORPH = { 'nav-forward': 'morph', default: 'none' };
 
 const slot = (n: number): Pose => {
-  return n === 0
+  const depth = Math.min(n, 3);
+  return depth === 0
     ? { x: 0, y: 0, r: 0, s: 1, d: 0 }
-    : { x: 34 * n, y: -30 * n, r: 4 * n, s: 1 - 0.06 * n, d: 0.42 };
+    : {
+        x: 34 * depth,
+        y: -30 * depth,
+        r: 4 * depth,
+        s: 1 - 0.06 * depth,
+        d: 0.42,
+      };
 };
 const toTransform = ({ x, y, r, s }: Pose) => {
   return `translate(${x}px, ${y}px) rotate(${r}deg) scale(${s})`;
@@ -389,7 +396,7 @@ export const ProjectDeck = ({
         ref={deckRef}
         className="-order-1 grid touch-pan-y items-center pt-7.5 pr-8.5 select-none lg:order-0"
       >
-        {projects.map(({ id, url, image }, i) => {
+        {projects.map(({ id, url, card, app }, i) => {
           return (
             <Link
               key={id}
@@ -412,10 +419,11 @@ export const ProjectDeck = ({
                 <BrowserWindow
                   url={displayUrl(url)}
                   title={t(`items.${id}.title`)}
+                  bare={app}
                 >
                   <div className="relative aspect-16/11 bg-[#e8e8e8]">
                     <Image
-                      src={image}
+                      src={card}
                       alt=""
                       fill
                       sizes="(min-width: 1024px) 640px, 90vw"
