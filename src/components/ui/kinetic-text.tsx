@@ -7,7 +7,12 @@ const letters = new Set<HTMLElement>();
 let pointer: { x: number; y: number } | null = null;
 let running = false;
 let listening = false;
-const drawn = new WeakMap<HTMLElement, { rect: DOMRect; scale: number }>();
+let born = 0;
+let lastShape = '';
+const drawn = new WeakMap<
+  HTMLElement,
+  { rect: DOMRect; scale: number; dx: number; x: number; y: number }
+>();
 const stepWidths = new WeakMap<HTMLElement, number[]>();
 
 // 0 = narrowest and lightest, 1 = widest and heaviest. Text is laid out (and server-rendered) at REST.
@@ -26,20 +31,19 @@ const frame = (t: number) => {
   }
   const els = [...letters].filter((el) => el.checkVisibility());
   const reach = innerWidth * 0.28;
+  const calm = Math.min(1, Math.max(0, (t - born - 2000) / 3000));
+  const breath = 1 - calm * calm * (3 - 2 * calm);
   const ks = els.map((el) => {
-    const r = drawn.get(el)?.rect;
+    const at = drawn.get(el);
     const wave =
-      ((Math.sin(t / 900 - Number(el.dataset.i) * 0.45) + 1) / 2) * 0.7;
+      ((Math.sin(t / 900 - Number(el.dataset.i) * 0.45) + 1) / 2) *
+      0.7 *
+      breath;
     const near =
-      pointer && r
+      pointer && at
         ? Math.max(
             0,
-            1 -
-              Math.hypot(
-                pointer.x - (r.left + r.width / 2),
-                pointer.y - (r.top + r.height / 2),
-              ) /
-                reach,
+            1 - Math.hypot(pointer.x - at.x, pointer.y - at.y) / reach,
           )
         : 0;
     return Math.max(wave, near * 0.6);
@@ -54,6 +58,9 @@ const frame = (t: number) => {
     const shift = REST - ns.reduce((sum, n) => sum + ks[n], 0) / ns.length;
     ns.forEach((n) => (ks[n] = Math.min(1, Math.max(0, ks[n] + shift))));
   });
+  const shape = ks.map(variation).join();
+  const still = !breath && shape === lastShape;
+  lastShape = shape;
   const live = els.map((el) => {
     const r = drawn.get(el)?.rect;
     return !r || (r.bottom >= 0 && r.top <= innerHeight);
@@ -78,34 +85,42 @@ const frame = (t: number) => {
     let dx = total / 2;
     ns.forEach((n) => {
       const scale = wanted[n] / laid[n];
-      drawn.set(els[n], { rect: rects[n], scale });
+      const { left, top, height } = rects[n];
+      const x = left - (drawn.get(els[n])?.dx ?? 0) + dx + wanted[n] / 2;
+      drawn.set(els[n], { rect: rects[n], scale, dx, x, y: top + height / 2 });
       els[n].style.transform =
         `translateX(${dx.toFixed(2)}px) scaleX(${scale.toFixed(4)})`;
       dx += wanted[n] - laid[n];
     });
   });
-  requestAnimationFrame(frame);
+  if (still) running = false;
+  else requestAnimationFrame(frame);
 };
 
 const restStyle = { fontVariationSettings: variation(REST) };
+
+const wake = () => {
+  if (!running) {
+    running = true;
+    requestAnimationFrame(frame);
+  }
+};
 
 const start = () => {
   if (!listening) {
     listening = true;
     const track = ({ clientX, clientY }: PointerEvent) => {
       pointer = { x: clientX, y: clientY };
+      wake();
     };
     addEventListener('pointermove', track);
     addEventListener('pointerdown', track);
-    document.documentElement.addEventListener(
-      'pointerleave',
-      () => (pointer = null),
-    );
+    document.documentElement.addEventListener('pointerleave', () => {
+      pointer = null;
+      wake();
+    });
   }
-  if (!running) {
-    running = true;
-    requestAnimationFrame(frame);
-  }
+  wake();
 };
 
 export const KineticText = ({ text }: { text: string }) => {
@@ -156,12 +171,14 @@ export const KineticText = ({ text }: { text: string }) => {
         (gap, g) => (gap.style.display = tops[g + 1] > tops[g] ? 'block' : ''),
       );
       box.style.whiteSpace = 'nowrap';
+      wake();
     };
     document.fonts.ready.then(lockLines);
     addEventListener('resize', lockLines);
 
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       own.forEach((el) => letters.add(el));
+      born = performance.now();
       start();
     }
     return () => {

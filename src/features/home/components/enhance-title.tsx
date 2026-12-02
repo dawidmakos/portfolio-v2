@@ -54,8 +54,11 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
   const [step, setStep] = useState(() => (introSeen ? BOOT.length : 0));
 
   useEffect(() => {
+    const html = document.documentElement;
+    if (html.dataset.intro === 'off') introSeen = true;
     if (introSeen || matchMedia('(prefers-reduced-motion: reduce)').matches)
       return;
+    html.dataset.intro = 'run';
     let live = true;
     let timer: ReturnType<typeof setTimeout>;
     const advance = (n: number) => {
@@ -64,6 +67,7 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
       if (n < BOOT.length) timer = setTimeout(() => advance(n + 1), BOOT[n].ms);
       else {
         introSeen = true;
+        html.dataset.intro = 'done';
         dispatchEvent(new Event('hero-booted'));
       }
     };
@@ -121,7 +125,7 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
   const booted = step === BOOT.length || undefined;
   const bootClasses = booted
     ? ''
-    : 'motion-safe:[@media(scripting:enabled)]:filter-[url(#hero-boot)]';
+    : 'motion-safe:[@media(scripting:enabled)]:not-in-data-[intro=off]:filter-[url(#hero-boot)]';
 
   return (
     <div

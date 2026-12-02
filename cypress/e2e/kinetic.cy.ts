@@ -60,6 +60,36 @@ describe('Hero headline', () => {
   });
 });
 
+describe('Hero headline breathing', () => {
+  it('settles within 5 seconds, then swells again under the pointer', () => {
+    const axes = ($letters: JQuery<HTMLElement>) => {
+      return $letters
+        .toArray()
+        .map((el) => el.style.fontVariationSettings)
+        .join();
+    };
+    cy.viewport(1440, 900);
+    cy.visit('/');
+    cy.get('main h1').parent().should('have.attr', 'data-booted');
+    cy.wait(5000);
+    cy.get('main h1 [data-i]').then(($letters) => {
+      const rest = axes($letters);
+      cy.wait(300);
+      cy.get('main h1 [data-i]').then(($now) => {
+        expect(axes($now)).to.eq(rest);
+      });
+      const { left, top, height } = $letters[0].getBoundingClientRect();
+      cy.window().trigger('pointermove', {
+        clientX: left,
+        clientY: top + height / 2,
+      });
+      cy.get('main h1 [data-i]').should(($now) => {
+        expect(axes($now)).not.to.eq(rest);
+      });
+    });
+  });
+});
+
 describe('Hero headline on touch', () => {
   it('opens the lens while a finger is held on it and closes it on release', () => {
     cy.viewport(390, 844);

@@ -29,3 +29,48 @@ describe('Home', () => {
     cy.location('pathname').should('eq', '/projects');
   });
 });
+
+describe('Home when its scripts fail to load', () => {
+  it('drops the pixel boot and shows the line and pill', () => {
+    cy.wrap(
+      Cypress.automation('remote:debugger:protocol', {
+        command: 'Network.clearBrowserCache',
+      }),
+    );
+    cy.intercept(/\/_next\/static\/chunks\/.*\.js/, {
+      forceNetworkError: true,
+    });
+    cy.visit('/');
+    cy.get('html').should('have.attr', 'data-intro', 'off');
+    cy.get('main h1').should(($h1) => {
+      expect(getComputedStyle($h1[0]).filter).to.eq('none');
+    });
+    cy.contains('main a', 'Projects')
+      .parent()
+      .should(($pill) => {
+        expect(getComputedStyle($pill[0]).opacity).to.eq('1');
+      });
+  });
+});
+
+describe('Home on short screens', () => {
+  [
+    [844, 390],
+    [640, 360],
+  ].forEach(([w, h]) => {
+    it(`fits without scrolling at ${w}x${h}`, () => {
+      cy.viewport(w, h);
+      cy.visit('/');
+      cy.get('main h1').parent().should('have.attr', 'data-booted');
+      cy.get('main').should(($main) => {
+        expect($main[0].scrollHeight).to.be.at.most($main[0].clientHeight);
+      });
+      cy.contains('main a', 'Projects').should(($pill) => {
+        const main = Cypress.$('main')[0].getBoundingClientRect();
+        expect($pill[0].getBoundingClientRect().bottom).to.be.at.most(
+          main.bottom,
+        );
+      });
+    });
+  });
+});
