@@ -110,6 +110,14 @@
         "challenge": "Weryfikacja odbywa się na telefonie, na miejscu, z dokumentem kandydata w ręku. Trzeba szybko sprawdzić każdą cyfrę kontrolną, dokładnie wiedzieć, czego zgodność dowodzi, a czego nie, i od razu mieć gotowe potwierdzenie, a przy tym żadne dane osobowe nie mogą opuścić urządzenia.",
         "solution": "Przebudowałem ją jako aplikację SPA w Vue 3 z Tailwind CSS 4 i Reka UI. Sprawdza paszporty, dowody osobiste i wizy według reguły 7-3-1 z normy ICAO 9303, obrysowuje każde pole w MRZ i pokazuje znalezioną cyfrę obok oczekiwanej, dzięki czemu literówkę łatwo zauważyć. Czytniki ekranu od razu odczytują wynik, status nigdy nie jest przekazywany samym kolorem, a potwierdzenie można wydrukować lub zapisać jako PDF prosto z przeglądarki. Logikę sprawdzania pokrywają testy uruchamiane we wbudowanym test runnerze Node.",
         "role": "Autor"
+      },
+      "dojo": {
+        "title": "Dojo",
+        "subtitle": "Projekt dyplomowy Open University (TM470)",
+        "description": "Strona klubu sztuk walki uczącego Goshin Jiu Jitsu i Pekiti Tirsia Kali, zbudowana jako projekt dyplomowy na moich studiach z informatyki (Computing and IT). Klub sam edytuje każdą stronę w CMS opartym na blokach: hero, zalety, galeria, opinie i wezwania do działania.",
+        "challenge": "Mały klub potrzebuje strony, którą może aktualizować bez programisty: nowe zajęcia, zdjęcia i opinie, wszystko z panelu administracyjnego, bez psucia wyglądu.",
+        "solution": "W ramach projektu TM470 zbudowałem ją w Next.js z Payload CMS i MongoDB, a obrazy trzymam w Vercel Blob. Strony składają się z bloków wielokrotnego użytku, które redaktorzy układają w Payload, a nawigacją też zarządza się w CMS. Później zacząłem przebudowę na Sanity.",
+        "role": "Author"
       }
     },
     "count": "{current} / {total}",

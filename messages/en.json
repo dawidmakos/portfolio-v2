@@ -110,6 +110,14 @@
         "challenge": "Checkers work on a phone, on site, with the candidate's document in hand. They need to verify every check digit quickly, know exactly what a match does and doesn't prove, and leave with a record, without any personal data leaving the device.",
         "solution": "I rebuilt it as a Vue 3 single-page app with Tailwind CSS 4 and Reka UI. It checks passports, ID cards and visas against the ICAO 9303 7-3-1 rule, rings every field on the MRZ and lists the digit found next to the digit expected, so a typo is easy to spot. Results are announced to screen readers, status is never shown by colour alone, and the record prints or saves as PDF straight from the browser. The checking logic is covered by tests on Node’s built-in test runner.",
         "role": "Author"
+      },
+      "dojo": {
+        "title": "Dojo",
+        "subtitle": "Open University capstone (TM470)",
+        "description": "A website for a martial arts club teaching Goshin Jiu Jitsu and Pekiti Tirsia Kali, built as the final-year project of my Computing and IT degree. The club edits every page itself in a block-based CMS: hero, features, gallery, testimonials and calls to action.",
+        "challenge": "A small club needs a site it can keep up to date without a developer: new classes, photos and testimonials, all from an admin panel, without breaking the design.",
+        "solution": "For the TM470 project I built it in Next.js with Payload CMS and MongoDB, with images stored in Vercel Blob. Pages are assembled from reusable blocks that editors arrange in Payload, and the navigation is managed there too. I later started a rebuild on Sanity.",
+        "role": "Author"
       }
     },
     "count": "{current} / {total}",

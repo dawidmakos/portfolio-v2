@@ -84,6 +84,13 @@ export const projects: Project[] = [
     image: '/projects/mrz-checker/page.png',
     url: 'https://mrz-checker.vercel.app/',
   },
+  {
+    id: 'dojo',
+    year: 2025,
+    tags: ['Next.js', 'Payload CMS', 'MongoDB', 'Vercel Blob', 'Sanity'],
+    image: '/projects/dojo/page.png',
+    url: 'https://tm470-project.vercel.app/',
+  },
 ];
 
 const endYear = ({ year }: Project) => Number(String(year).slice(-4));
