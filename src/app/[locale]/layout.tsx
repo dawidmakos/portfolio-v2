@@ -55,7 +55,7 @@ export default async function RootLayout({
             <main
               id="main"
               tabIndex={-1}
-              className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto focus:outline-hidden"
+              className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto focus:outline-none"
             >
               {children}
             </main>
