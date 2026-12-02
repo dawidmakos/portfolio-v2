@@ -100,7 +100,7 @@
         "subtitle": "Website and e-commerce",
         "description": "The UK website and online shop for igus, a maker of motion plastics with a large catalogue of engineering parts. I kept products, prices and stock up to date, built custom pages, and created the blog and press sites.",
         "challenge": "A large product catalogue had to stay accurate on the company's custom-built CMS, and the pages had to load fast and rank well in search.",
-        "solution": "I built custom pages in HTML, CSS and JavaScript, and designed and developed responsive blog and press sites in WordPress with SASS. I optimised images, added structured data, fixed broken links and 404s with Search Console, and reported on traffic in Google Analytics and Data Studio.",
+        "solution": "I built custom pages in HTML, CSS and JavaScript, and designed and developed responsive blog and press sites in WordPress with SASS. I optimised images, added structured data, fixed broken links and 404s with Search Console, and reported on traffic in Google Analytics and Data Studio. I also wrote a small Python scraper that exported product data to CSV.",
         "role": "E-commerce & web specialist"
       }
     },
