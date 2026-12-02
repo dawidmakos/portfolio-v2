@@ -102,6 +102,14 @@
         "challenge": "Duży katalog produktów musiał pozostać aktualny w autorskim CMS firmy, a strony musiały szybko się ładować i dobrze pozycjonować w wyszukiwarce.",
         "solution": "Budowałem własne podstrony w HTML, CSS i JavaScript oraz zaprojektowałem i zbudowałem responsywny blog i serwis prasowy w WordPressie z SASS. Optymalizowałem obrazy, dodawałem dane strukturalne, naprawiałem niedziałające linki i błędy 404 za pomocą Search Console oraz raportowałem ruch w Google Analytics i Data Studio. Napisałem też prosty scraper w Pythonie, który eksportował dane produktów do CSV.",
         "role": "E-commerce & web specialist"
+      },
+      "mrz-checker": {
+        "title": "MRZ Checker",
+        "subtitle": "Weryfikacja dokumentów tożsamości",
+        "description": "Aplikacja webowa projektowana z myślą o telefonie, do brytyjskiej weryfikacji prawa do pracy (Right to Work). Pracownicy HR i rekrutacji wpisują lub wklejają strefę odczytu maszynowego (MRZ) z paszportu, dowodu osobistego lub wizy, a aplikacja sprawdza każdą cyfrę kontrolną, łącznie ze złożoną, i drukuje datowany zapis do akt pracownika. Wszystko działa w przeglądarce: nic, co zostanie wpisane, nie jest zapisywane ani wysyłane. Pierwszą wersję zbudowałem w 2019 roku, pracując w HR, a w 2026 przebudowałem ją z nowym designem.",
+        "challenge": "Osoby sprawdzające pracują na telefonie, na miejscu, z dokumentem kandydata w ręku. Muszą szybko zweryfikować każdą cyfrę kontrolną, dokładnie wiedzieć, co zgodność potwierdza, a czego nie, i wyjść z gotowym zapisem, bez wysyłania danych osobowych poza urządzenie.",
+        "solution": "Przebudowałem ją jako aplikację SPA w Vue 3 z Tailwind CSS 4 i Reka UI. Sprawdza paszporty, dowody osobiste i wizy według reguły 7-3-1 z ICAO 9303, obrysowuje każde pole w MRZ i pokazuje znalezioną cyfrę obok oczekiwanej, dzięki czemu literówkę łatwo zauważyć. Wyniki są ogłaszane czytnikom ekranu, status nigdy nie jest przekazywany samym kolorem, a zapis można wydrukować lub zapisać jako PDF prosto z przeglądarki. Logikę sprawdzania pokrywają testy uruchamiane we wbudowanym test runnerze Node.",
+        "role": "Author"
       }
     },
     "count": "{current} / {total}",

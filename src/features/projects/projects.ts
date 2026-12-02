@@ -77,6 +77,12 @@ export const projects: Project[] = [
     image: '/projects/igus/page.png',
     url: 'https://www.igus.co.uk/',
   },
+  {
+    id: 'mrz-checker',
+    year: 2026,
+    tags: ['Vue 3', 'Tailwind CSS', 'Reka UI', 'Vite', 'Accessibility'],
+    image: '/projects/mrz-checker/page.png',
+  },
 ];
 
 const endYear = ({ year }: Project) => Number(String(year).slice(-4));

@@ -102,6 +102,14 @@
         "challenge": "A large product catalogue had to stay accurate on the company's custom-built CMS, and the pages had to load fast and rank well in search.",
         "solution": "I built custom pages in HTML, CSS and JavaScript, and designed and developed responsive blog and press sites in WordPress with SASS. I optimised images, added structured data, fixed broken links and 404s with Search Console, and reported on traffic in Google Analytics and Data Studio. I also wrote a small Python scraper that exported product data to CSV.",
         "role": "E-commerce & web specialist"
+      },
+      "mrz-checker": {
+        "title": "MRZ Checker",
+        "subtitle": "Right to Work document checker",
+        "description": "A phone-first web app for UK Right to Work checks. HR and recruitment staff type or paste the machine readable zone from a passport, ID card or visa, and it verifies every check digit, including the composite one, then prints a dated record for the HR file. It runs entirely in the browser: nothing typed is stored or sent. I first built it in 2019 while working in HR, and rebuilt it in 2026 with a new design.",
+        "challenge": "Checkers work on a phone, on site, with the candidate's document in hand. They need to verify every check digit quickly, know exactly what a match does and doesn't prove, and leave with a record, without any personal data leaving the device.",
+        "solution": "I rebuilt it as a Vue 3 single-page app with Tailwind CSS 4 and Reka UI. It checks passports, ID cards and visas against the ICAO 9303 7-3-1 rule, rings every field on the MRZ and lists the digit found next to the digit expected, so a typo is easy to spot. Results are announced to screen readers, status is never shown by colour alone, and the record prints or saves as PDF straight from the browser. The checking logic is covered by tests on Node’s built-in test runner.",
+        "role": "Author"
       }
     },
     "count": "{current} / {total}",
