@@ -16,7 +16,13 @@ import { BrowserWindow } from '@/components/ui/browser-window';
 import { ExternalLink } from '@/components/ui/external-link';
 import { LinkButton } from '@/components/ui/link-button';
 import { Link } from '@/i18n/navigation';
-import { displayUrl, type Project, projects, screenshots } from '../projects';
+import {
+  displayUrl,
+  type Project,
+  projects,
+  screenshots,
+  screenshotSizes,
+} from '../projects';
 
 type Pose = { x: number; y: number; r: number; s: number; d: number };
 const KEYS = ['x', 'y', 'r', 's', 'd'] as const;
@@ -305,7 +311,7 @@ export const ProjectDeck = ({
   };
 
   const shotBoxClasses = (app?: true) => {
-    return app ? 'box-content pb-11' : 'bg-[#e8e8e8]';
+    return app ? 'box-content pb-11' : 'bg-fg/6';
   };
 
   const shotClasses = (app?: true) => {
@@ -362,7 +368,7 @@ export const ProjectDeck = ({
             src={src}
             alt=""
             fill
-            sizes="(min-width: 1024px) 640px, 90vw"
+            sizes={screenshotSizes}
             loading={loading}
             fetchPriority={imagePriority(i)}
             draggable={false}
