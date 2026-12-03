@@ -48,6 +48,14 @@
         "solution": "Whitehall-UI odtwarza jego komponenty w React 19 i Tailwind CSS 4 na bazie tokenów projektowych, a każdy z nich obsługuje klawiaturę i czytniki ekranu. Bibliotekę można zainstalować z npm albo kopiować pojedyncze komponenty przez rejestr shadcn, a Storybook zawiera kompletny, działający przykład usługi, od którego można zacząć.",
         "role": "Autor"
       },
+      "arit": {
+        "title": "Asset Recovery IT",
+        "subtitle": "Platforma do obsługi spraw",
+        "description": "Aplikacja webowa do prowadzenia spraw dla zespołów odzyskujących mienie, zbudowana w Next.js 16 na backendzie WorkZone. Pracownicy zakładają sprawy, dodają powiązane osoby i firmy oraz rejestrują majątek, nakazy i płatności, a każda strona pokazuje tylko to, na co pozwala rola użytkownika. Klient anulował projekt w listopadzie 2026 roku.",
+        "challenge": "Do jednej sprawy może należeć wiele rodzajów nakazów sądowych, od konfiskaty i cywilnego odzyskiwania mienia po nakazy wykonania i obciążenia majątku, a każdy ma własne pola, reguły i walidację. Dostęp zależy od zespołu i organizacji użytkownika, a wszystkie dane są przechowywane w WorkZone, backendzie wskazanym przez klienta.",
+        "solution": "Zbudowałem widoki i formularze edycji tych nakazów, a także płatności, apelacji, notatek i stron zainteresowanych oraz ekrany łączące ze sobą majątek i nakazy. Przygotowałem proof of concept logowania i kontroli dostępu opartej na rolach, a potem wdrożyłem te zabezpieczenia na stronach i w endpointach API. Przeniosłem też aplikację na Next.js 16 i przebudowałem konfigurację testów end-to-end w Playwright.",
+        "role": "Front-end engineer"
+      },
       "volcanic-docs": {
         "title": "Przewodnik po Volcanic CMS",
         "subtitle": "Aplikacja z dokumentacją",

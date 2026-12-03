@@ -48,6 +48,14 @@
         "solution": "Whitehall-UI rebuilds its components for React 19 and Tailwind CSS 4 on top of design tokens, with keyboard and screen reader support in every component. Teams can install it from npm or copy components in through a shadcn registry, and the Storybook includes a complete, working service journey to start from.",
         "role": "Author"
       },
+      "arit": {
+        "title": "Asset Recovery IT",
+        "subtitle": "Casework platform",
+        "description": "A case management web app for asset recovery teams, built in Next.js 16 on top of a WorkZone backend. Caseworkers open cases, add the people and companies involved, and record assets, orders and payments, with each page showing only what the user's role allows. The client cancelled the project in November 2026.",
+        "challenge": "A single case can carry many kinds of court order, from confiscation and civil recovery to compliance and charging orders, and each kind has its own fields, rules and validation. Access depends on the user's team and organisation, and every record lives in WorkZone, the backend the client required.",
+        "solution": "I built the view and edit journeys for those orders, plus payments, appeals, notes and interested parties, and the screens that link assets and orders to each other. I built the proof of concept for sign-in and role-based access, then rolled its guards out across pages and API routes. I also moved the app to Next.js 16 and rebuilt its Playwright end-to-end setup.",
+        "role": "Front-end engineer"
+      },
       "volcanic-docs": {
         "title": "Volcanic CMS user guide",
         "subtitle": "Documentation web app",

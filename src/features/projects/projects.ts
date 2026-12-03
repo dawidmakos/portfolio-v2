@@ -35,6 +35,12 @@ export const projects: Project[] = [
     url: 'https://dawidmakos.github.io/whitehall-ui/',
   },
   {
+    id: 'arit',
+    year: '2025 – 2026',
+    tags: ['Next.js', 'React 19', 'TypeScript', 'TanStack Query', 'Playwright'],
+    image: '/projects/arit/page.png',
+  },
+  {
     id: 'signinapp-website',
     year: '2023 – 2024',
     tags: ['Next.js', 'React', 'Prismic'],
