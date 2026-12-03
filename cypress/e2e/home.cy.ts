@@ -23,6 +23,20 @@ describe('Home', () => {
     cy.get('main h1').parent().should('have.attr', 'data-lens');
   });
 
+  it('keeps the pixel lens shut while the headline boots', () => {
+    cy.get('html').should('have.attr', 'data-intro', 'run');
+    cy.get('main h1').then(($h1) => {
+      const { left, top, width, height } = $h1[0].getBoundingClientRect();
+      cy.window().trigger('pointermove', {
+        clientX: left + width / 3,
+        clientY: top + height / 2,
+      });
+    });
+    cy.wait(100);
+    cy.get('html').should('have.attr', 'data-intro', 'run');
+    cy.get('main h1').parent().should('not.have.attr', 'data-lens');
+  });
+
   it('is the hero only, and its pill opens the projects', () => {
     cy.get('main section').should('have.length', 1);
     cy.contains('main a', 'Projects').click();
