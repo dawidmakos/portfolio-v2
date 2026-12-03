@@ -66,7 +66,7 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
     const canvas = document.createElement('canvas');
     let timer: ReturnType<typeof setTimeout>;
     let frame = 0;
-    el.style.color = 'transparent';
+    el.toggleAttribute('data-reveal', true);
 
     const glow = document.createElement('span');
     const enhance = (lit: string, text: string) => {
@@ -80,7 +80,7 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
         userSelect: 'none',
       });
       canvas.replaceWith(glow);
-      el.style.color = '';
+      el.toggleAttribute('data-reveal', false);
       glow
         .animate([{ opacity: 1 }, { opacity: 0 }], {
           duration: COOL,
@@ -180,14 +180,14 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
       cancelAnimationFrame(frame);
       canvas.remove();
       glow.remove();
-      el.style.color = '';
+      el.toggleAttribute('data-reveal', false);
     };
   }, []);
 
   return (
     <span
       ref={ref}
-      className="relative inline-block whitespace-nowrap [opacity:var(--hero-o,1)]"
+      className="relative inline-block whitespace-nowrap [opacity:var(--hero-o,1)] data-reveal:text-transparent data-reveal:select-none"
     >
       {children}
     </span>
