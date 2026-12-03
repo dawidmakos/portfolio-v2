@@ -18,9 +18,9 @@ const monthIndex = (yearMonth: string) => {
 
 const kindClasses: Record<Job['kind'], string> = {
   engineering:
-    'text-fg ring-heading focus-visible:outline-cta aria-selected:bg-accent aria-selected:text-slate-950 dark:text-accent dark:ring-heading/50',
+    'bg-accent/15 text-fg ring-heading focus-visible:outline-cta aria-selected:bg-accent aria-selected:text-slate-950 dark:bg-accent/10 dark:text-accent dark:ring-heading/50',
   product:
-    'text-muted ring-fg/14 focus-visible:outline-fg/60 aria-selected:bg-fg/15 aria-selected:text-fg aria-selected:ring-fg/60',
+    'bg-fg/5 text-muted ring-fg/30 focus-visible:outline-fg/60 aria-selected:bg-fg/15 aria-selected:text-fg aria-selected:ring-fg/60',
 };
 
 const kindLabels = {
@@ -193,7 +193,7 @@ export const CareerTimeline = ({ now }: { now: string }) => {
               role="tabpanel"
               id={panelId(i)}
               aria-labelledby={panelLabel(i)}
-              className={`col-start-1 row-start-1 grid gap-5 py-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[5vw] ${panelClasses(i)}`}
+              className={`col-start-1 row-start-1 grid content-start gap-5 py-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[5vw] ${panelClasses(i)}`}
             >
               <div>
                 <p className="text-lg text-muted tabular-nums">

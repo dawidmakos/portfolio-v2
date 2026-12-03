@@ -34,6 +34,12 @@ describe('Project deck', () => {
     front().should('have.attr', 'href', '/projects/whitehall-ui');
   });
 
+  it('brings back the previous project when the window is dragged right', () => {
+    drag(260);
+    title().should('have.text', 'MRZ Checker');
+    front().should('have.attr', 'href', '/projects/mrz-checker');
+  });
+
   it('springs back after a short drag and stays on the page', () => {
     drag(-50);
     cy.location('pathname').should('eq', '/projects');
