@@ -117,7 +117,7 @@
         "description": "Strona klubu sztuk walki uczącego Goshin Jiu Jitsu i Pekiti Tirsia Kali, zbudowana jako projekt dyplomowy na moich studiach z informatyki (Computing and IT). Klub sam edytuje każdą stronę w CMS opartym na blokach: hero, zalety, galeria, opinie i wezwania do działania.",
         "challenge": "Mały klub potrzebuje strony, którą może aktualizować bez programisty: nowe zajęcia, zdjęcia i opinie, wszystko z panelu administracyjnego, bez psucia wyglądu.",
         "solution": "W ramach projektu TM470 zbudowałem ją w Next.js z Payload CMS i MongoDB, a obrazy trzymam w Vercel Blob. Strony składają się z bloków wielokrotnego użytku, które redaktorzy układają w Payload, a nawigacją też zarządza się w CMS. Później zacząłem przebudowę na Sanity.",
-        "role": "Author"
+        "role": "Autor"
       },
       "cardamom": {
         "title": "Cardamom",
@@ -125,7 +125,7 @@
         "description": "Pudełko z przepisami dla domowych kucharzy. Każdy może przeglądać katalog, przeliczyć przepis na liczbę osób przy stole i gotować krok po kroku, z minutnikami odczytanymi z opisu przygotowania. Po zalogowaniu przez Google można zapisywać przepisy we własnym pudełku albo w grupie dzielonej z domownikami.",
         "challenge": "Przepisy są pisane na stałą liczbę porcji, a gotowanie z telefonu z zajętymi rękami bywa uciążliwe. Ilości musiały się przeliczać tak, jak zapisałby je kucharz, opis przygotowania musiał być czytelny z odległości ręki, a całość miała być prawdziwym produktem full-stack z kontami i uprawnieniami.",
         "solution": "Frontend zbudowałem w React 19 z TanStack Query i Tailwind CSS, a API w AdonisJS z PostgreSQL. Ilości przeliczają się na kuchenne ułamki dla łyżek i szklanek oraz na zaokrąglone wagi metryczne, a tryb gotowania pokazuje jeden krok naraz, z minutnikami, które dają sygnał dźwiękowy i są ogłaszane czytnikom ekranu. API udostępnia publiczny katalog, obsługuje logowanie przez Google i sprawdza uprawnienia w grupach za pomocą polityk Bouncer, a całość pokrywają testy funkcjonalne. Aplikacja działa po angielsku, polsku i słowacku.",
-        "role": "Author"
+        "role": "Autor"
       }
     },
     "count": "{current} / {total}",
