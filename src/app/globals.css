@@ -179,9 +179,14 @@
 ::view-transition-group(.morph) {
   animation-duration: 550ms;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
 }
 ::view-transition-old(.morph) {
   display: none;
+}
+::view-transition-old(.morph):only-child {
+  display: block;
+  animation: 150ms ease-in both fade-out;
 }
 ::view-transition-new(.morph) {
   animation: none;

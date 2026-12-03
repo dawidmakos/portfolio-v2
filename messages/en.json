@@ -48,6 +48,14 @@
         "solution": "Whitehall-UI rebuilds its components for React 19 and Tailwind CSS 4 on top of design tokens, with keyboard and screen reader support in every component. Teams can install it from npm or copy components in through a shadcn registry, and the Storybook includes a complete, working service journey to start from.",
         "role": "Author"
       },
+      "arit": {
+        "title": "Asset Recovery IT",
+        "subtitle": "Casework platform",
+        "description": "A case management web app for asset recovery teams, built in Next.js 16 on top of a WorkZone backend. Caseworkers open cases, add the people and companies involved, and record assets, orders and payments, with each page showing only what the user's role allows. The client cancelled the project in November 2026.",
+        "challenge": "A single case can carry many kinds of court order, from confiscation and civil recovery to compliance and charging orders, and each kind has its own fields, rules and validation. Access depends on the user's team and organisation, and every record lives in WorkZone, the backend the client required.",
+        "solution": "I built the view and edit journeys for those orders, plus payments, appeals, notes and interested parties, and the screens that link assets and orders to each other. I built the proof of concept for sign-in and role-based access, then rolled its guards out across pages and API routes. I also moved the app to Next.js 16 and rebuilt its Playwright end-to-end setup.",
+        "role": "Front-end engineer"
+      },
       "volcanic-docs": {
         "title": "Volcanic CMS user guide",
         "subtitle": "Documentation web app",
@@ -107,7 +115,7 @@
       "mrz-checker": {
         "title": "MRZ Checker",
         "subtitle": "Right to Work document checker",
-        "description": "A phone-first web app for UK Right to Work checks. HR and recruitment staff type or paste the machine readable zone from a passport, ID card or visa, and it verifies every check digit, including the composite one, then prints a dated record for the HR file. It runs entirely in the browser: nothing typed is stored or sent. I first built it in 2019 while working in HR, and rebuilt it in 2026 with a new design.",
+        "description": "A phone-first web app for UK Right to Work checks. HR and recruitment staff type or paste the machine readable zone from a passport, ID card or visa, and it verifies every check digit, including the composite one, then prints a dated record for the HR file. It runs entirely in the browser: nothing typed is stored or sent. I first built it with Vue 2 in 2019 while working in HR, later migrated it to Vue 3, and rebuilt it in 2026 with a new design.",
         "challenge": "Checkers work on a phone, on site, with the candidate's document in hand. They need to verify every check digit quickly, know exactly what a match does and doesn't prove, and leave with a record, without any personal data leaving the device.",
         "solution": "I rebuilt it as a Vue 3 single-page app with Tailwind CSS 4 and Reka UI. It checks passports, ID cards and visas against the ICAO 9303 7-3-1 rule, rings every field on the MRZ and lists the digit found next to the digit expected, so a typo is easy to spot. Results are announced to screen readers, status is never shown by colour alone, and the record prints or saves as PDF straight from the browser. The checking logic is covered by tests on Node’s built-in test runner.",
         "role": "Author"
@@ -118,6 +126,22 @@
         "description": "A character armoury, planner and realm census for the World of Warcraft: Legion realms on TauriWoW. Players look up any character's gear, talents and artifact, plan builds with artifact and talent calculators, route Mythic+ dungeons around each week's affixes, and browse leaderboards and a census of more than a million characters.",
         "challenge": "TauriWoW's API is undocumented behind a login, its only public wrapper is archived and written for an older expansion, and the API itself returns talents as row positions with no names. The data had to be made trustworthy before any of it could be shown.",
         "solution": "I verified the API contract directly against the live server and validate its responses with Zod schemas, since the same field changes type between endpoints. Talent names, icons and tooltips come from the game's own client data, joined in by build scripts. Every API call runs server-side so the API credentials never reach the browser, and GitHub Actions crawl the realm on a schedule to rebuild the census and leaderboards. It is built with Next.js 16, Tailwind CSS 4 and Base UI.",
+        "role": "Author"
+      },
+      "dojo": {
+        "title": "Dojo",
+        "subtitle": "Open University capstone (TM470)",
+        "description": "A website for a martial arts club teaching Goshin Jiu Jitsu and Pekiti Tirsia Kali, built as the final-year project of my Computing and IT degree. The club edits every page itself in a block-based CMS: hero, features, gallery, testimonials and calls to action.",
+        "challenge": "A small club needs a site it can keep up to date without a developer: new classes, photos and testimonials, all from an admin panel, without breaking the design.",
+        "solution": "For the TM470 project I built it in Next.js with Payload CMS and MongoDB, with images stored in Vercel Blob. Pages are assembled from reusable blocks that editors arrange in Payload, and the navigation is managed there too. I later started a rebuild on Sanity.",
+        "role": "Author"
+      },
+      "cardamom": {
+        "title": "Cardamom",
+        "subtitle": "Full-stack recipe app",
+        "description": "A recipe box for home cooks. Anyone can browse the catalogue, scale a recipe to the number of people at the table and cook from it step by step, with timers taken from the method. Signing in with Google lets you save recipes to your own box or to a group you share with your household.",
+        "challenge": "Recipes are written for a fixed number of servings, and cooking from a phone with busy hands is fiddly. Quantities had to scale the way a cook would write them, the method had to stay readable at arm’s length, and it still had to be a real full-stack product with accounts and permissions.",
+        "solution": "I built the frontend in React 19 with TanStack Query and Tailwind CSS, and the API in AdonisJS with PostgreSQL. Quantities scale to kitchen fractions for spoons and cups and to rounded metric weights, and cooking mode shows one step at a time with timers that beep and are announced to screen readers. The API serves a public catalogue, handles Google sign-in and checks group permissions with Bouncer policies, all covered by functional tests. It runs in English, Polish and Slovak.",
         "role": "Author"
       }
     },
@@ -136,6 +160,7 @@
     "name": "Name",
     "email": "Email",
     "message": "Message",
+    "counter": "{count, number} / {max, number}",
     "send": "Send message",
     "sending": "Sending…",
     "errors": {

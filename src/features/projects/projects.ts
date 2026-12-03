@@ -5,6 +5,7 @@ export type Project = {
   year: number | string;
   tags: string[];
   image: string;
+  light?: string;
   url?: string;
   app?: true;
 };
@@ -13,12 +14,26 @@ export const displayUrl = (url?: string) => {
   return url?.replace(/^https?:\/\//, '').replace(/\/$/, '');
 };
 
+export const screenshotSizes = '(min-width: 1024px) 800px, 90vw';
+
+type Screenshot = { src: string; theme: string; loading: 'eager' | 'lazy' };
+
+export const screenshots = ({ image, light }: Project): Screenshot[] => {
+  return light
+    ? [
+        { src: image, theme: 'hidden dark:block', loading: 'eager' },
+        { src: light, theme: 'dark:hidden', loading: 'lazy' },
+      ]
+    : [{ src: image, theme: '', loading: 'eager' }];
+};
+
 export const projects: Project[] = [
   {
     id: 'damyco',
     year: 2026,
     tags: ['Next.js', 'React 19', 'Tailwind CSS', 'next-intl'],
     image: '/projects/damyco/page.png',
+    light: '/projects/damyco/page-light.png',
   },
   {
     id: 'ecommerce',
@@ -33,6 +48,12 @@ export const projects: Project[] = [
     tags: ['React 19', 'Tailwind CSS', 'Accessibility', 'Storybook'],
     image: '/projects/whitehall-ui/page.png',
     url: 'https://dawidmakos.github.io/whitehall-ui/',
+  },
+  {
+    id: 'arit',
+    year: '2025 – 2026',
+    tags: ['Next.js', 'React 19', 'TypeScript', 'TanStack Query', 'Playwright'],
+    image: '/projects/arit/page.png',
   },
   {
     id: 'signinapp-website',
@@ -90,6 +111,26 @@ export const projects: Project[] = [
     tags: ['Next.js', 'Tailwind CSS', 'Base UI', 'Zod', 'GitHub Actions'],
     image: '/projects/order-hall/page.png',
     url: 'https://tauri-legion.vercel.app/',
+  },
+  {
+    id: 'dojo',
+    year: 2025,
+    tags: ['Next.js', 'Payload CMS', 'MongoDB', 'Vercel Blob', 'Sanity'],
+    image: '/projects/dojo/page.png',
+    url: 'https://tm470-project.vercel.app/',
+  },
+  {
+    id: 'cardamom',
+    year: 2026,
+    tags: [
+      'React 19',
+      'AdonisJS',
+      'PostgreSQL',
+      'TanStack Query',
+      'Tailwind CSS',
+    ],
+    image: '/projects/cardamom/page.png',
+    url: 'https://cardamom-beryl.vercel.app/',
   },
 ];
 

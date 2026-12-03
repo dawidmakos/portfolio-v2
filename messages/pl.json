@@ -48,6 +48,14 @@
         "solution": "Whitehall-UI odtwarza jego komponenty w React 19 i Tailwind CSS 4 na bazie tokenów projektowych, a każdy z nich obsługuje klawiaturę i czytniki ekranu. Bibliotekę można zainstalować z npm albo kopiować pojedyncze komponenty przez rejestr shadcn, a Storybook zawiera kompletny, działający przykład usługi, od którego można zacząć.",
         "role": "Autor"
       },
+      "arit": {
+        "title": "Asset Recovery IT",
+        "subtitle": "Platforma do obsługi spraw",
+        "description": "Aplikacja webowa do prowadzenia spraw dla zespołów odzyskujących mienie, zbudowana w Next.js 16 na backendzie WorkZone. Pracownicy zakładają sprawy, dodają powiązane osoby i firmy oraz rejestrują majątek, nakazy i płatności, a każda strona pokazuje tylko to, na co pozwala rola użytkownika. Klient anulował projekt w listopadzie 2026 roku.",
+        "challenge": "Do jednej sprawy może należeć wiele rodzajów nakazów sądowych, od konfiskaty i cywilnego odzyskiwania mienia po nakazy wykonania i obciążenia majątku, a każdy ma własne pola, reguły i walidację. Dostęp zależy od zespołu i organizacji użytkownika, a wszystkie dane są przechowywane w WorkZone, backendzie wskazanym przez klienta.",
+        "solution": "Zbudowałem widoki i formularze edycji tych nakazów, a także płatności, apelacji, notatek i stron zainteresowanych oraz ekrany łączące ze sobą majątek i nakazy. Przygotowałem proof of concept logowania i kontroli dostępu opartej na rolach, a potem wdrożyłem te zabezpieczenia na stronach i w endpointach API. Przeniosłem też aplikację na Next.js 16 i przebudowałem konfigurację testów end-to-end w Playwright.",
+        "role": "Front-end engineer"
+      },
       "volcanic-docs": {
         "title": "Przewodnik po Volcanic CMS",
         "subtitle": "Aplikacja z dokumentacją",
@@ -119,6 +127,22 @@
         "challenge": "API TauriWoW jest nieudokumentowane i ukryte za logowaniem, jedyna publiczna biblioteka jest zarchiwizowana i napisana dla starszego dodatku, a samo API zwraca talenty jako pozycje w rzędach, bez nazw. Zanim cokolwiek dało się pokazać, dane musiały stać się wiarygodne.",
         "solution": "Zweryfikowałem kontrakt API bezpośrednio na działającym serwerze i sprawdzam odpowiedzi schematami Zod, bo to samo pole zmienia typ między endpointami. Nazwy, ikony i opisy talentów pochodzą z danych samej gry, łączonych skryptami przy budowaniu. Każde wywołanie API działa po stronie serwera, więc dane dostępowe do API nigdy nie trafiają do przeglądarki, a GitHub Actions regularnie pobierają dane z serwera, odbudowując spis i rankingi. Całość zbudowałem w Next.js 16, Tailwind CSS 4 i Base UI.",
         "role": "Autor"
+      },
+      "dojo": {
+        "title": "Dojo",
+        "subtitle": "Projekt dyplomowy Open University (TM470)",
+        "description": "Strona klubu sztuk walki uczącego Goshin Jiu Jitsu i Pekiti Tirsia Kali, zbudowana jako projekt dyplomowy na moich studiach z informatyki (Computing and IT). Klub sam edytuje każdą stronę w CMS opartym na blokach: hero, zalety, galeria, opinie i wezwania do działania.",
+        "challenge": "Mały klub potrzebuje strony, którą może aktualizować bez programisty: nowe zajęcia, zdjęcia i opinie, wszystko z panelu administracyjnego, bez psucia wyglądu.",
+        "solution": "W ramach projektu TM470 zbudowałem ją w Next.js z Payload CMS i MongoDB, a obrazy trzymam w Vercel Blob. Strony składają się z bloków wielokrotnego użytku, które redaktorzy układają w Payload, a nawigacją też zarządza się w CMS. Później zacząłem przebudowę na Sanity.",
+        "role": "Autor"
+      },
+      "cardamom": {
+        "title": "Cardamom",
+        "subtitle": "Aplikacja z przepisami full-stack",
+        "description": "Pudełko z przepisami dla domowych kucharzy. Każdy może przeglądać katalog, przeliczyć przepis na liczbę osób przy stole i gotować krok po kroku, z minutnikami odczytanymi z opisu przygotowania. Po zalogowaniu przez Google można zapisywać przepisy we własnym pudełku albo w grupie dzielonej z domownikami.",
+        "challenge": "Przepisy są pisane na stałą liczbę porcji, a gotowanie z telefonu z zajętymi rękami bywa uciążliwe. Ilości musiały się przeliczać tak, jak zapisałby je kucharz, opis przygotowania musiał być czytelny z odległości ręki, a całość miała być prawdziwym produktem full-stack z kontami i uprawnieniami.",
+        "solution": "Frontend zbudowałem w React 19 z TanStack Query i Tailwind CSS, a API w AdonisJS z PostgreSQL. Ilości przeliczają się na kuchenne ułamki dla łyżek i szklanek oraz na zaokrąglone wagi metryczne, a tryb gotowania pokazuje jeden krok naraz, z minutnikami, które dają sygnał dźwiękowy i są ogłaszane czytnikom ekranu. API udostępnia publiczny katalog, obsługuje logowanie przez Google i sprawdza uprawnienia w grupach za pomocą polityk Bouncer, a całość pokrywają testy funkcjonalne. Aplikacja działa po angielsku, polsku i słowacku.",
+        "role": "Autor"
       }
     },
     "count": "{current} / {total}",
@@ -136,6 +160,7 @@
     "name": "Imię",
     "email": "E-mail",
     "message": "Wiadomość",
+    "counter": "{count, number} / {max, number}",
     "send": "Wyślij wiadomość",
     "sending": "Wysyłanie…",
     "errors": {

@@ -37,15 +37,32 @@ describe('Contact form', () => {
   });
 
   it('confirms the send and hands focus back for another', () => {
-    cy.get('input[name=company]').invoke('val', 'bot');
-    cy.get('input[name=name]').type('Ada Lovelace');
-    cy.get('input[name=email]').type('ada@example.com');
-    cy.get('textarea[name=message]').type('Hello from Cypress');
-    cy.contains('button', 'Send message').click();
+    for (let round = 0; round < 2; round++) {
+      cy.get('input[name=company]').invoke('val', 'bot');
+      cy.get('input[name=name]').type('Ada Lovelace');
+      cy.get('input[name=email]').type('ada@example.com');
+      cy.get('textarea[name=message]').type('Hello from Cypress');
+      cy.contains('button', 'Send message').click();
 
-    cy.contains('Message sent').should('be.visible');
-    cy.contains('button', 'Send another').click();
-    cy.focused().should('have.attr', 'name', 'name');
+      cy.contains('Message sent').should('be.visible');
+      cy.contains('button', 'Send another').click();
+      cy.focused().should('have.attr', 'name', 'name');
+      cy.get('textarea[name=message]').should('have.value', '');
+    }
+  });
+
+  it('counts characters once the message nears the limit', () => {
+    cy.get('textarea[name=message]').invoke('val', 'x'.repeat(4499)).type('x');
+    cy.contains('4,500 / 5,000')
+      .should('be.visible')
+      .invoke('attr', 'id')
+      .then((id) => {
+        cy.get('textarea[name=message]')
+          .should('have.attr', 'aria-describedby')
+          .and('contain', id);
+      });
+    cy.get('textarea[name=message]').type('{backspace}');
+    cy.contains('/ 5,000').should('not.exist');
   });
 
   it('keeps the message when the connection drops', () => {

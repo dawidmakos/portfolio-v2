@@ -14,6 +14,7 @@ const drawn = new WeakMap<
   { rect: DOMRect; scale: number; dx: number; x: number; y: number }
 >();
 const stepWidths = new WeakMap<HTMLElement, number[]>();
+const slots = new WeakMap<HTMLElement, number>();
 
 // 0 = narrowest and lightest, 1 = widest and heaviest. Text is laid out (and server-rendered) at REST.
 const REST = 0.5;
@@ -29,7 +30,9 @@ const frame = (t: number) => {
     running = false;
     return;
   }
-  const els = [...letters].filter((el) => el.checkVisibility());
+  const els = [...letters].filter((el) => {
+    return slots.has(el) && el.checkVisibility();
+  });
   const reach = innerWidth * 0.28;
   const breath = amplitude(t);
   meters.forEach((el) => el.style.setProperty('--breath', breath.toFixed(3)));
@@ -81,8 +84,9 @@ const frame = (t: number) => {
     if (!live[n] || low === undefined || high === undefined) return laid[n];
     return low + (high - low) * (exact - Math.floor(exact));
   });
+  const slot = els.map((el) => slots.get(el)!);
   words.forEach((ns) => {
-    const total = ns.reduce((sum, n) => sum + laid[n] - wanted[n], 0);
+    const total = ns.reduce((sum, n) => sum + slot[n] - wanted[n], 0);
     let dx = total / 2;
     ns.forEach((n) => {
       const scale = wanted[n] / laid[n];
@@ -91,7 +95,7 @@ const frame = (t: number) => {
       drawn.set(els[n], { rect: rects[n], scale, dx, x, y: top + height / 2 });
       els[n].style.transform =
         `translateX(${dx.toFixed(2)}px) scaleX(${scale.toFixed(4)})`;
-      dx += wanted[n] - laid[n];
+      dx += wanted[n] - slot[n];
     });
   });
   if (still) running = false;
@@ -131,6 +135,7 @@ const storedPause = () => {
     return false;
   }
 };
+
 let paused = storedPause();
 let resting = paused;
 let tween = { from: 0, to: 0, at: 0, dur: 1 };
@@ -203,7 +208,7 @@ export const KineticText = ({ text }: { text: string }) => {
       root.style.fontSize = '';
       box.style.whiteSpace = '';
       gaps.forEach((gap) => (gap.style.display = ''));
-      words.forEach((word) => (word.style.width = ''));
+      words.forEach((word) => (word.style.gridTemplateColumns = ''));
       own.forEach((el) => (el.style.fontVariationSettings = ''));
       const widest = Math.max(
         ...words.map((word) => word.getBoundingClientRect().width),
@@ -228,10 +233,18 @@ export const KineticText = ({ text }: { text: string }) => {
         }),
       );
       probe.remove();
-      own.forEach((el) => stepWidths.set(el, table.get(el.textContent!)!));
+      own.forEach((el) => {
+        const { width } = el.getBoundingClientRect();
+        stepWidths.set(el, table.get(el.textContent!)!);
+        slots.set(el, width / (drawn.get(el)?.scale ?? 1));
+      });
       const tops = words.map((word) => word.offsetTop);
-      const widths = words.map((word) => word.getBoundingClientRect().width);
-      words.forEach((word, w) => (word.style.width = `${widths[w]}px`));
+      words.forEach((word) => {
+        const columns = [...word.children].map((el) => {
+          return `${slots.get(el as HTMLElement)}px`;
+        });
+        word.style.gridTemplateColumns = columns.join(' ');
+      });
       gaps.forEach(
         (gap, g) => (gap.style.display = tops[g + 1] > tops[g] ? 'block' : ''),
       );
@@ -266,7 +279,10 @@ export const KineticText = ({ text }: { text: string }) => {
           return (
             <Fragment key={w}>
               {gap(w)}
-              <span data-word className="inline-flex justify-center">
+              <span
+                data-word
+                className="inline-grid grid-flow-col justify-items-start"
+              >
                 {chars.map(({ char, i }) => {
                   return (
                     <span

@@ -16,11 +16,17 @@ import { BrowserWindow } from '@/components/ui/browser-window';
 import { ExternalLink } from '@/components/ui/external-link';
 import { LinkButton } from '@/components/ui/link-button';
 import { Link } from '@/i18n/navigation';
-import { displayUrl, type Project, projects } from '../projects';
+import {
+  displayUrl,
+  type Project,
+  projects,
+  screenshots,
+  screenshotSizes,
+} from '../projects';
 
 type Pose = { x: number; y: number; r: number; s: number; d: number };
 const KEYS = ['x', 'y', 'r', 's', 'd'] as const;
-const MORPH = { 'nav-forward': 'morph', default: 'none' };
+const MORPH = { 'nav-forward': 'morph', 'nav-back': 'morph', default: 'none' };
 const BACK = 2;
 
 const slot = (n: number): Pose => {
@@ -113,10 +119,10 @@ const createDeck = (
     kick();
   };
 
-  const next = (dir = -1, k = 1) => {
+  const next = (k = 1) => {
     if (pending) return;
     const c = order[0];
-    c.t = { ...c.t, x: dir * 760, y: 40, r: dir * 16 };
+    c.t = { ...c.t, x: -760, y: 40, r: -16 };
     kick();
     pending = true;
     setTimeout(
@@ -132,7 +138,7 @@ const createDeck = (
   const prev = () => {
     if (pending) return;
     const c = order[order.length - 1];
-    if (!still) c.s = { ...c.s, x: 760, r: 16 };
+    if (!still) c.s = { ...c.s, x: -760, r: -16 };
     order = [c, ...order.slice(0, -1)];
     restack();
   };
@@ -140,7 +146,7 @@ const createDeck = (
   const goTo = (i: number) => {
     const k = order.findIndex((c) => c.i === i);
     if (k === order.length - 1) prev();
-    else if (k > 0) next(-1, k);
+    else if (k > 0) next(k);
   };
 
   const down = ({
@@ -188,9 +194,12 @@ const createDeck = (
     const vx = (x1 - x0) / Math.max(1, t1 - t0);
     const { x } = c.s;
     c.v = { ...c.v, x: vx * 1000, r: vx * 30 };
-    if (Math.abs(x) > 140 || (Math.abs(vx) > 0.6 && Math.abs(x) > 30))
-      next(Math.sign(x));
-    else restack();
+    const far = Math.abs(x) > 140;
+    const flicked = Math.abs(vx) > 0.6 && Math.abs(x) > 30;
+    const dir = far ? x : vx;
+    if (!far && !flicked) restack();
+    else if (dir < 0) next();
+    else prev();
   };
 
   deck.addEventListener('pointerdown', down);
@@ -283,9 +292,11 @@ export const ProjectDeck = ({
   const { id: currentId } = projects[current];
 
   const depth = (i: number) => order.indexOf(i);
+
   const count = (i: number) => {
     return t('count', { current: i + 1, total: projects.length });
   };
+
   const facts = (i: number) => {
     const { id, year, tags } = projects[i];
     return [
@@ -294,15 +305,19 @@ export const ProjectDeck = ({
       [t('builtWith'), tags.join(', ')],
     ];
   };
+
   const panelClasses = (i: number) => {
     return i === current ? 'motion-safe:animate-swap' : 'invisible';
   };
+
   const shotBoxClasses = (app?: true) => {
-    return app ? 'box-content pb-11' : 'bg-[#e8e8e8]';
+    return app ? 'box-content pb-11' : 'bg-fg/6';
   };
+
   const shotClasses = (app?: true) => {
     return app ? 'object-contain p-8' : 'object-cover object-top';
   };
+
   const showPrev = () => engine.current?.prev();
   const showNext = () => engine.current?.next();
   const pick = (value: unknown) => {
@@ -314,12 +329,15 @@ export const ProjectDeck = ({
       if (el) cardRefs.current[i] = el;
     };
   };
+
   const demoLink = (url?: string) => {
     return url && <ExternalLink href={url}>{t('demo')}</ExternalLink>;
   };
+
   const cardLabel = (id: Project['id']) => {
     return `${t(`items.${id}.title`)}, ${t('cta')}`;
   };
+
   const cardStyle = (i: number): CSSProperties => {
     const hidden = depth(i) > BACK + 1;
     return {
@@ -329,26 +347,37 @@ export const ProjectDeck = ({
       willChange: hidden ? 'auto' : undefined,
     };
   };
+
   const cardShare = (i: number) => (i === current ? MORPH : 'none');
-  const imagePriority = (i: number) => (i === 0 ? 'high' : 'low');
+  const imagePriority = (i: number) => {
+    return depth(i) <= BACK + 1 ? 'high' : 'low';
+  };
   const shadeStyle = (i: number) => ({ opacity: slot(i).d });
   const onCardClick = (e: MouseEvent) => {
     if (engine.current?.wasDragged()) e.preventDefault();
   };
-  const shot = (i: number, image: string, app?: true) => {
+
+  const shot = (i: number) => {
+    const project = projects[i];
+    const fit = shotClasses(project.app);
+    const d = depth(i);
     return (
-      depth(i) <= BACK + 1 && (
-        <Image
-          src={image}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 640px, 90vw"
-          loading="eager"
-          fetchPriority={imagePriority(i)}
-          draggable={false}
-          className={shotClasses(app)}
-        />
-      )
+      (d <= BACK + 1 || d === order.length - 1) &&
+      screenshots(project).map(({ src, theme, loading }) => {
+        return (
+          <Image
+            key={src}
+            src={src}
+            alt=""
+            fill
+            sizes={screenshotSizes}
+            loading={loading}
+            fetchPriority={imagePriority(i)}
+            draggable={false}
+            className={`${fit} ${theme}`}
+          />
+        );
+      })
     );
   };
 
@@ -382,7 +411,7 @@ export const ProjectDeck = ({
             ref={deckRef}
             className="grid touch-pan-y items-center pt-12 select-none lg:pt-7.5"
           >
-            {projects.map(({ id, url, image, app }, i) => {
+            {projects.map(({ id, url, app }, i) => {
               return (
                 <Link
                   key={id}
@@ -411,7 +440,7 @@ export const ProjectDeck = ({
                       <div
                         className={`relative aspect-16/11 ${shotBoxClasses(app)}`}
                       >
-                        {shot(i, image, app)}
+                        {shot(i)}
                       </div>
                     </BrowserWindow>
                   </ViewTransition>
