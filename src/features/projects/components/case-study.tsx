@@ -6,7 +6,12 @@ import { ExternalLink } from '@/components/ui/external-link';
 import { linkClasses, linkLabelClasses } from '@/components/ui/link-button';
 import { Tags } from '@/components/ui/tags';
 import { Link } from '@/i18n/navigation';
-import { displayUrl, type Project, screenshots } from '../projects';
+import {
+  displayUrl,
+  type Project,
+  screenshots,
+  screenshotSizes,
+} from '../projects';
 
 const SECTIONS = [
   ['overviewTitle', 'description'],
@@ -37,7 +42,7 @@ export const CaseStudy = ({ project }: { project: Project }) => {
           src={src}
           alt={alt}
           fill
-          sizes="(min-width: 1024px) 800px, 100vw"
+          sizes={screenshotSizes}
           loading={loading}
           fetchPriority="high"
           className={`${fit} ${theme}`}
@@ -55,7 +60,7 @@ export const CaseStudy = ({ project }: { project: Project }) => {
       title={t(`items.${id}.title`)}
       className={frameClasses}
     >
-      <div className="relative aspect-16/11 bg-[#e8e8e8]">
+      <div className="relative aspect-16/11 bg-fg/6">
         {shot('object-cover object-top')}
       </div>
     </BrowserWindow>
