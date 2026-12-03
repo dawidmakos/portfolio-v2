@@ -17,7 +17,7 @@
   },
   "Home": {
     "title": "Front-end Engineer",
-    "tagline": "<lead>Ulepszam sieć,</lead> <px>piksel po pikselu</px>",
+    "tagline": "<lead>Ulepszam internet,</lead> <px>piksel po pikselu</px>",
     "cta": "Projekty",
     "pause": "Wstrzymaj animację tytułu"
   },
@@ -32,84 +32,84 @@
     "solutionTitle": "Co zbudowałem",
     "items": {
       "ecommerce": {
-        "title": "Platforma e-\u2060commerce",
-        "subtitle": "Aplikacja logowania",
-        "description": "W pełni dostępny proces logowania i zakupu dla platformy e-commerce. Obsługuje złożoną walidację formularzy z czytelnymi komunikatami, pokazuje podsumowanie zamówienia na żywo i prowadzi użytkownika przez wieloetapowy proces zakupu. Zintegrowany z operatorem płatności i naszym backendem w celu bezpiecznych płatności, tworzenia zamówień i aktualizacji statusów. Mikrointerakcje, takie jak liczniki ilości przewijające się w górę i w dół czy pole wyboru, które rozbłyskuje po zaznaczeniu, sprawiają, że każdy krok żywo reaguje na działania użytkownika.",
-        "challenge": "Zakup subskrypcji wymagał wybrania planu, skonfigurowania go i zapłaty w kilku krokach. Każdy krok musiał jasno mówić, co poszło nie tak i co dalej, oraz działać równie dobrze z klawiaturą i czytnikiem ekranu.",
-        "solution": "Zbudowałem proces logowania i zakupu w Next.js i Tailwind CSS, z walidacją, która wyjaśnia każdy błąd tam, gdzie wystąpił, oraz podsumowaniem zamówienia aktualizowanym na bieżąco. Proces komunikuje się z operatorem płatności i naszym backendem, aby przyjmować płatności, tworzyć zamówienia i informować o ich statusie, we wszystkich obsługiwanych językach. W całym procesie dodałem mikrointerakcje: licznik ilości przewija cyfrę w górę lub w dół, zgodnie z kierunkiem zmiany, zaznaczone pole wyboru pojawia się z małym rozbłyskiem iskier, a sekcje, które przestają być potrzebne, jak adres dostawy, płynnie znikają. Animacje leżą nad prawdziwymi kontrolkami formularza, więc obsługa klawiaturą i czytnikiem ekranu działa dokładnie tak samo. Proces pokryłem też testami end-to-end w Cypress.",
+        "title": "Platforma e-⁠commerce",
+        "subtitle": "Sign In App",
+        "description": "W pełni dostępny proces logowania i zakupu dla platformy e-commerce. Obsługuje złożoną walidację formularzy z czytelnymi komunikatami, na bieżąco aktualizuje podsumowanie zamówienia i prowadzi użytkownika przez wieloetapowy zakup. Integracja z operatorem płatności i naszym back-endem zapewnia bezpieczne płatności, tworzenie zamówień i aktualizację ich statusów. Mikrointerakcje, takie jak cyfry przewijające się w licznikach czy rozbłysk przy zaznaczeniu pola wyboru, sprawiają, że każdy krok żywo reaguje na działania użytkownika.",
+        "challenge": "Zakup subskrypcji składał się z kilku kroków: wyboru planu, jego konfiguracji i płatności. Na każdym z nich użytkownik musiał jasno widzieć, co poszło nie tak i co zrobić dalej, a całość miała działać równie dobrze z klawiaturą, jak i z czytnikiem ekranu.",
+        "solution": "Zbudowałem proces logowania i zakupu w Next.js i Tailwind CSS. Walidacja wyjaśnia każdy błąd w miejscu, w którym wystąpił, a podsumowanie zamówienia aktualizuje się na bieżąco. Proces działa we wszystkich obsługiwanych językach i komunikuje się z operatorem płatności oraz naszym back-endem, żeby przyjmować płatności, tworzyć zamówienia i informować o ich statusie. W całym procesie dodałem mikrointerakcje: w licznikach ilości cyfra przewija się w górę lub w dół, zgodnie z kierunkiem zmiany, zaznaczenie pola wyboru wywołuje mały rozbłysk iskier, a sekcje, które przestają być potrzebne, takie jak adres dostawy, płynnie znikają. Animacje to tylko warstwa nad prawdziwymi kontrolkami formularza, więc obsługa klawiaturą i czytnikiem ekranu pozostaje dokładnie taka sama. Proces pokryłem też testami end-to-end w Cypressie.",
         "role": "Front-end engineer"
       },
       "whitehall-ui": {
         "title": "Whitehall-UI",
         "subtitle": "Biblioteka komponentów",
-        "description": "Otwartoźródłowa biblioteka komponentów dla React 19 i Tailwind CSS 4, oparta na GOV.UK Design System. Każdy komponent jest zbudowany z tokenów projektowych i obsługuje klawiaturę oraz czytniki ekranu. Dostępna jako pakiet npm i rejestr shadcn, z dokumentacją w Storybooku zawierającą kompletny, działający przykład usługi.",
-        "challenge": "GOV.UK Design System to standard dostępnych usług publicznych, ale jego oficjalna implementacja nie jest przygotowana dla projektów w React i Tailwind CSS.",
-        "solution": "Whitehall-UI odtwarza jego komponenty dla React 19 i Tailwind CSS 4 w oparciu o tokeny projektowe, z obsługą klawiatury i czytników ekranu w każdym komponencie. Można go zainstalować z npm albo kopiować komponenty przez rejestr shadcn, a Storybook zawiera kompletny, działający przykład usługi na start.",
+        "description": "Biblioteka komponentów open source dla React 19 i Tailwind CSS 4, oparta na GOV.UK Design System. Każdy komponent jest zbudowany z tokenów projektowych i obsługuje klawiaturę oraz czytniki ekranu. Można ją zainstalować jako pakiet npm albo przez rejestr shadcn, a dokumentacja w Storybooku zawiera kompletny, działający przykład usługi.",
+        "challenge": "GOV.UK Design System to standard dostępnych usług publicznych, ale jego oficjalna implementacja nie powstała z myślą o projektach w React i Tailwind CSS.",
+        "solution": "Whitehall-UI odtwarza jego komponenty w React 19 i Tailwind CSS 4 na bazie tokenów projektowych, a każdy z nich obsługuje klawiaturę i czytniki ekranu. Bibliotekę można zainstalować z npm albo kopiować pojedyncze komponenty przez rejestr shadcn, a Storybook zawiera kompletny, działający przykład usługi, od którego można zacząć.",
         "role": "Autor"
       },
       "volcanic-docs": {
         "title": "Przewodnik po Volcanic CMS",
         "subtitle": "Aplikacja z dokumentacją",
-        "description": "Aplikacja z dokumentacją dla Volcanic, wewnętrznego systemu CMS. Marketerzy piszą i porządkują przewodnik w Contentful, a aplikacja buduje z tych treści podstrony i nawigację boczną pogrupowaną w sekcje. Ma też przełącznik jasnego i ciemnego motywu.",
-        "challenge": "Volcanic potrzebował przewodnika dla użytkowników, który marketerzy mogliby prowadzić sami. Dodawanie stron, grupowanie ich w sekcje i zmiana kolejności musiały działać bez udziału programisty.",
-        "solution": "Zbudowałem przewodnik w Next.js i Tailwind CSS w oparciu o Contentful. Marketerzy tworzą strony i sekcje w Contentful, a aplikacja zamienia je w podstrony i nawigację boczną pogrupowaną według sekcji, dzięki czemu przewodnik może rosnąć i zmieniać się bez programisty.",
+        "description": "Aplikacja z dokumentacją dla Volcanic, wewnętrznego systemu CMS. Marketerzy piszą i porządkują przewodnik w Contentful, a aplikacja buduje z tych treści podstrony i boczne menu podzielone na sekcje. Ma też przełącznik jasnego i ciemnego motywu.",
+        "challenge": "Volcanic potrzebował podręcznika użytkownika, który marketerzy mogliby rozwijać samodzielnie. Dodawanie stron, grupowanie ich w sekcje i zmiana kolejności nie mogły wymagać udziału programisty.",
+        "solution": "Zbudowałem przewodnik w Next.js i Tailwind CSS, z Contentful jako źródłem treści. Marketerzy tworzą strony i sekcje w Contentful, a aplikacja zamienia je w podstrony i boczne menu podzielone na sekcje, dzięki czemu przewodnik może się rozrastać i zmieniać bez pomocy programisty.",
         "role": "Front-end engineer"
       },
       "damyco": {
         "title": "damyco",
         "subtitle": "Osobiste portfolio",
-        "description": "Strona, na której właśnie jesteś. Portfolio po angielsku i po polsku, z jasnym i ciemnym motywem, które pokazuje moją pracę i ułatwia kontakt. Strona główna ma kinetyczną typografię na foncie zmiennym, projekty leżą w stosie okien, które można przeciągać i odrzucać, strona O mnie ma graf narzędzi, który można rozciągać, a formularz kontaktowy trafia prosto do mojej skrzynki.",
-        "challenge": "CV mówi, co zrobiłem, ale nie pokazuje, jak buduję. Chciałem strony, którą zespół rekrutacyjny przeczyta w minutę i na której ruch, interakcje i dostępność pokazują warsztat, w dwóch językach.",
-        "solution": "Zbudowałem ją w Next.js 16, React 19 i Tailwind CSS 4, z next-intl dla angielskiego i polskiego oraz Resend dla formularza kontaktowego. Animacje i fizyka są napisane od zera, bez biblioteki do animacji. Testy jednostkowe uruchamiam w Node test runner, a testy end-to-end w Cypress, wszystko w GitHub Actions. Strona działa na Vercel.",
+        "description": "Strona, na której właśnie jesteś. Portfolio po angielsku i po polsku, z jasnym i ciemnym motywem, które pokazuje moją pracę i ułatwia kontakt. Strona główna ma kinetyczną typografię opartą na foncie zmiennym, projekty ułożone są w stos okien, które można przeciągać i odrzucać na bok, strona O mnie ma graf narzędzi, którym można dowolnie poruszać, a wiadomości z formularza kontaktowego trafiają prosto do mojej skrzynki.",
+        "challenge": "CV mówi, co zrobiłem, ale nie pokazuje, jak pracuję. Chciałem dwujęzycznej strony, którą zespół rekrutacyjny przejrzy w minutę i na której animacje, interakcje i dostępność same pokażą mój warsztat.",
+        "solution": "Zbudowałem ją w Next.js 16, React 19 i Tailwind CSS 4. Wersje językowe obsługuje next-intl, a formularz kontaktowy Resend. Animacje i fizykę napisałem od zera, bez żadnej biblioteki do animacji. Testy jednostkowe uruchamiam we wbudowanym test runnerze Node, a testy end-to-end w Cypressie, jedne i drugie w GitHub Actions. Strona jest hostowana na Vercelu.",
         "role": "Autor"
       },
       "signinapp-website": {
         "title": "Strona Sign In App",
         "subtitle": "Migracja z Nuxt do Next.js",
-        "description": "Strona marketingowa Sign In App, platformy do zarządzania gośćmi i miejscem pracy. Przeniosłem ją z Vue i Nuxt.js na React i Next.js z App Routerem oraz połączyłem z Prismic, dzięki czemu zespół marketingu sam publikuje i aktualizuje podstrony.",
-        "challenge": "Strona firmowa działała na Vue i Nuxt.js, a aktualizowanie treści szło powoli. Musiała stać się szybsza, a marketing potrzebował prowadzić ją bez czekania na programistów.",
-        "solution": "Zaplanowałem i przeprowadziłem całą migrację na React i Next.js z App Routerem oraz zintegrowałem Prismic jako headless CMS. Marketing edytuje treści w Prismic, Next.js buduje z nich podstrony, a strona jest szybsza i prostsza w utrzymaniu.",
+        "description": "Strona marketingowa Sign In App, platformy do obsługi gości i zarządzania miejscem pracy. Przeniosłem ją z Vue i Nuxt.js na React i Next.js z App Routerem oraz połączyłem z Prismic, dzięki czemu zespół marketingu sam publikuje i aktualizuje podstrony.",
+        "challenge": "Strona firmowa działała na Vue i Nuxt.js, a aktualizowanie treści szło powoli. Musiała działać szybciej, a marketing chciał zarządzać nią samodzielnie, bez czekania na programistów.",
+        "solution": "Zaplanowałem i przeprowadziłem całą migrację na React i Next.js z App Routerem oraz zintegrowałem Prismic jako headless CMS. Teraz marketing edytuje treści w Prismic, Next.js buduje z nich podstrony, a strona jest szybsza i prostsza w utrzymaniu.",
         "role": "Front-end engineer"
       },
       "signinapp-kiosk": {
         "title": "Sign In App Kiosk",
         "subtitle": "Aplikacja na tablety we Flutterze",
-        "description": "Aplikacja kioskowa działająca na iPadach i tabletach z Androidem w recepcjach. Goście logują wejście i wyjście, skanują kod QR i zgłaszają dostawy w wybranym języku, w barwach marki danego klienta.",
-        "challenge": "Kiosk to pierwsza rzecz, której gość dotyka w recepcji, i to na wielu różnych tabletach. Musiał działać szybko i niezawodnie przez cały dzień, a nowe funkcje wciąż trafiały do użytkowników.",
-        "solution": "Utrzymywałem i rozwijałem aplikację we Flutterze i Darcie: dodawałem nowe funkcje, poprawiałem błędy i wydajność na tabletach z iOS i Androidem.",
+        "description": "Aplikacja kioskowa działająca na iPadach i tabletach z Androidem w recepcjach. Goście rejestrują wejście i wyjście, meldują się kodem QR i zgłaszają dostawy, w wybranym przez siebie języku i w barwach marki danego klienta.",
+        "challenge": "Kiosk to pierwsza rzecz, której gość dotyka w recepcji, a działa na wielu różnych tabletach. Musiał być szybki i niezawodny przez cały dzień, choć nowe funkcje wciąż trafiały do użytkowników.",
+        "solution": "Utrzymywałem i rozwijałem aplikację we Flutterze i Darcie: dodawałem nowe funkcje, naprawiałem błędy i poprawiałem wydajność na iPadach i tabletach z Androidem.",
         "role": "Front-end engineer"
       },
       "signinapp-companion": {
         "title": "Sign In App Companion",
         "subtitle": "Aplikacja mobilna we Flutterze",
-        "description": "Aplikacja mobilna dla pracowników. Pozwala zalogować się w biurze z telefonu po przyjeździe, z mapą lokalizacji biura, przypomnieniami o logowaniu, śledzeniem godzin i rezerwacjami na dany dzień. Wersja 3 wprowadziła tryb ciemny.",
-        "challenge": "Pracownicy potrzebowali logować wejście i wyjście bez kolejki do kiosku w recepcji, z tym samym doświadczeniem na iOS i Androidzie.",
-        "solution": "Budowałem funkcje we Flutterze i Darcie dla iOS i Androida z jednej bazy kodu, w ścisłej współpracy z projektantami i backend developerami.",
+        "description": "Aplikacja mobilna dla pracowników. Pozwala po przyjeździe zarejestrować obecność w biurze prosto z telefonu, pokazuje mapę z lokalizacją biura, przypomina o rejestracji wejścia i wyjścia, liczy przepracowane godziny i wyświetla rezerwacje na dany dzień. W wersji 3 doszedł tryb ciemny.",
+        "challenge": "Pracownicy chcieli rejestrować wejście i wyjście bez stania w kolejce do kiosku w recepcji, i to tak samo wygodnie na iOS, jak i na Androidzie.",
+        "solution": "Tworzyłem nowe funkcje we Flutterze i Darcie, z jednej bazy kodu na iOS i Androida, w ścisłej współpracy z projektantami i programistami back-endu.",
         "role": "Front-end engineer"
       },
       "reed": {
         "title": "reed.com",
         "subtitle": "Strona marketingowa i ekosystem stron",
-        "description": "Strona marketingowa Reed, firmy rekrutacyjnej, zbudowana w Next.js z treściami w Contentful. Jako product owner odpowiadałem za ekosystem stron wokół niej: uruchamiałem kolejne mikrostrony, konsolidowałem starsze serwisy w mniejszą liczbę łatwiejszych w utrzymaniu i pomagałem przy front-endzie reed.com.",
-        "challenge": "Reed miał rozbudowany ekosystem stron: nowe mikrostrony do uruchomienia i starsze serwisy do konsolidacji. Każde wdrożenie wymagało jasnej specyfikacji, uporządkowanego backlogu i rzetelnych testów, często przy stronach budowanych przez zewnętrzne agencje.",
-        "solution": "Jako product owner pisałem specyfikacje i kryteria akceptacji, ustalałem priorytety backlogu i współpracowałem z agencjami oraz zespołami budującymi strony, uruchamiając kolejne mikrostrony i konsolidując ekosystem. Przy reed.com pomagałem też przy front-endzie w Next.js i Contentful, a skuteczność stron śledziłem w analityce i opiniach klientów.",
+        "description": "Strona marketingowa Reed, firmy rekrutacyjnej, zbudowana w Next.js, z treściami w Contentful. Jako product owner odpowiadałem za cały ekosystem stron wokół niej: uruchamiałem kolejne mikrostrony, łączyłem starsze serwisy, żeby było ich mniej i łatwiej było nimi zarządzać, oraz pomagałem przy front-endzie reed.com.",
+        "challenge": "Reed miał rozbudowany ekosystem stron: nowe mikrostrony do uruchomienia i starsze serwisy do konsolidacji. Każde wdrożenie wymagało jasnej specyfikacji, uporządkowanego backlogu i rzetelnych testów, a strony często budowały zewnętrzne agencje.",
+        "solution": "Jako product owner pisałem specyfikacje i kryteria akceptacji, ustalałem priorytety w backlogu i współpracowałem z agencjami oraz zespołami budującymi strony. W ten sposób uruchomiłem kilka mikrostron i uporządkowałem cały ekosystem. Pomagałem też przy front-endzie reed.com w Next.js i Contentful, a skuteczność stron śledziłem na podstawie analityki i opinii klientów.",
         "role": "Product owner"
       },
       "igus": {
         "title": "igus UK",
         "subtitle": "Strona i sklep internetowy",
-        "description": "Brytyjska strona i sklep internetowy igus, producenta tworzyw ruchomych (motion plastics) z dużym katalogiem części technicznych. Dbałem o aktualność produktów, cen i stanów magazynowych, budowałem własne podstrony oraz stworzyłem blog i serwis prasowy.",
-        "challenge": "Duży katalog produktów musiał pozostać aktualny w autorskim CMS firmy, a strony musiały szybko się ładować i dobrze pozycjonować w wyszukiwarce.",
-        "solution": "Budowałem własne podstrony w HTML, CSS i JavaScript oraz zaprojektowałem i zbudowałem responsywny blog i serwis prasowy w WordPressie z SASS. Optymalizowałem obrazy, dodawałem dane strukturalne, naprawiałem niedziałające linki i błędy 404 za pomocą Search Console oraz raportowałem ruch w Google Analytics i Data Studio. Napisałem też prosty scraper w Pythonie, który eksportował dane produktów do CSV.",
+        "description": "Brytyjska strona i sklep internetowy igus, producenta elementów z tworzyw sztucznych do zastosowań ruchomych (motion plastics), z dużym katalogiem części technicznych. Dbałem o aktualność produktów, cen i stanów magazynowych, budowałem niestandardowe podstrony oraz stworzyłem blog i serwis prasowy.",
+        "challenge": "Duży katalog produktów w autorskim CMS-ie firmy trzeba było stale aktualizować, a strony musiały szybko się ładować i zajmować wysokie pozycje w wynikach wyszukiwania.",
+        "solution": "Budowałem niestandardowe podstrony w HTML, CSS i JavaScript, a także zaprojektowałem i zbudowałem responsywny blog i serwis prasowy na WordPressie z SASS. Optymalizowałem obrazy, dodawałem dane strukturalne, naprawiałem niedziałające linki i błędy 404 za pomocą Search Console oraz przygotowywałem raporty ruchu w Google Analytics i Data Studio. Napisałem też prosty scraper w Pythonie, który eksportował dane produktów do pliku CSV.",
         "role": "E-commerce & web specialist"
       },
       "mrz-checker": {
         "title": "MRZ Checker",
         "subtitle": "Weryfikacja dokumentów tożsamości",
-        "description": "Aplikacja webowa projektowana z myślą o telefonie, do brytyjskiej weryfikacji prawa do pracy (Right to Work). Pracownicy HR i rekrutacji wpisują lub wklejają strefę odczytu maszynowego (MRZ) z paszportu, dowodu osobistego lub wizy, a aplikacja sprawdza każdą cyfrę kontrolną, łącznie ze złożoną, i drukuje datowany zapis do akt pracownika. Wszystko działa w przeglądarce: nic, co zostanie wpisane, nie jest zapisywane ani wysyłane. Pierwszą wersję zbudowałem w Vue 2 w 2019 roku, pracując w HR. Później przeniosłem ją na Vue 3, a w 2026 przebudowałem z nowym designem.",
-        "challenge": "Osoby sprawdzające pracują na telefonie, na miejscu, z dokumentem kandydata w ręku. Muszą szybko zweryfikować każdą cyfrę kontrolną, dokładnie wiedzieć, co zgodność potwierdza, a czego nie, i wyjść z gotowym zapisem, bez wysyłania danych osobowych poza urządzenie.",
-        "solution": "Przebudowałem ją jako aplikację SPA w Vue 3 z Tailwind CSS 4 i Reka UI. Sprawdza paszporty, dowody osobiste i wizy według reguły 7-3-1 z ICAO 9303, obrysowuje każde pole w MRZ i pokazuje znalezioną cyfrę obok oczekiwanej, dzięki czemu literówkę łatwo zauważyć. Wyniki są ogłaszane czytnikom ekranu, status nigdy nie jest przekazywany samym kolorem, a zapis można wydrukować lub zapisać jako PDF prosto z przeglądarki. Logikę sprawdzania pokrywają testy uruchamiane we wbudowanym test runnerze Node.",
-        "role": "Author"
+        "description": "Aplikacja webowa do brytyjskiej weryfikacji prawa do pracy (Right to Work), zaprojektowana z myślą o telefonach. Pracownicy HR i rekrutacji wpisują lub wklejają strefę odczytu maszynowego (MRZ) z paszportu, dowodu osobistego lub wizy, a aplikacja sprawdza każdą cyfrę kontrolną, łącznie z cyfrą złożoną, i drukuje datowane potwierdzenie do akt osobowych. Wszystko działa w przeglądarce: nic, co wpiszesz, nie jest zapisywane ani wysyłane. Pierwszą wersję zbudowałem w Vue 2 w 2019 roku, kiedy pracowałem w HR. Później przeniosłem ją na Vue 3, a w 2026 roku przebudowałem ją i nadałem jej nowy wygląd.",
+        "challenge": "Weryfikacja odbywa się na telefonie, na miejscu, z dokumentem kandydata w ręku. Trzeba szybko sprawdzić każdą cyfrę kontrolną, dokładnie wiedzieć, czego zgodność dowodzi, a czego nie, i od razu mieć gotowe potwierdzenie, a przy tym żadne dane osobowe nie mogą opuścić urządzenia.",
+        "solution": "Przebudowałem ją jako aplikację SPA w Vue 3 z Tailwind CSS 4 i Reka UI. Sprawdza paszporty, dowody osobiste i wizy według reguły 7-3-1 z normy ICAO 9303, obrysowuje każde pole w MRZ i pokazuje znalezioną cyfrę obok oczekiwanej, dzięki czemu literówkę łatwo zauważyć. Czytniki ekranu od razu odczytują wynik, status nigdy nie jest przekazywany samym kolorem, a potwierdzenie można wydrukować lub zapisać jako PDF prosto z przeglądarki. Logikę sprawdzania pokrywają testy uruchamiane we wbudowanym test runnerze Node.",
+        "role": "Autor"
       }
     },
     "count": "{current} / {total}",
@@ -135,7 +135,7 @@
       "tooLong": "{max, plural, few {Maksymalnie # znaki.} other {Maksymalnie # znaków.}}"
     },
     "status": {
-      "sent": "Dzięki! Wiadomość została wysłana, odezwę się do Ciebie.",
+      "sent": "Dzięki! Wiadomość jest już w drodze, wkrótce się odezwę.",
       "invalid": "Sprawdź formularz i spróbuj ponownie.",
       "error": "Coś poszło nie tak. Spróbuj ponownie później."
     },
@@ -152,30 +152,30 @@
     "location": "Zdalnie",
     "education": "Wykształcenie",
     "clearance": "Poświadczenie bezpieczeństwa",
-    "intro1": "Jestem inżynierem front-endu. Buduję aplikacje webowe w TypeScript, React i Next.js, od współdzielonych bibliotek komponentów po proces zakupu i płatności, i dbam o to, żeby działały z klawiaturą i czytnikiem ekranu. Ostatnio wchodzę też w back-end i buduję aplikacje full-stack, zaczynając od bazy danych.",
-    "intro2": "Prowadziłem migrację strony z Nuxt na Next.js w pięciu językach, tworzyłem aplikacje we Flutterze na Androida i iOS, a dziś współtworzę standardy inżynierskie, łącznie z regułami lintowania i commitów. Zanim zostałem inżynierem, pracowałem w e-commerce i marketingu cyfrowym: zajmowałem się technicznym SEO, stronami docelowymi i automatyzacjami e-mailowymi w HubSpot oraz raportami z Google Analytics, które przekładałem na zmiany na stronie. Później przeszedłem do produktu i pisałem specyfikacje oraz user stories. Workflow oparte na AI to dziś normalna część mojej pracy i ciągle eksperymentuję z nimi, żeby sprawdzić, co naprawdę oszczędza czas.",
+    "intro1": "Zajmuję się front-endem. Buduję aplikacje webowe w TypeScript, React i Next.js, od współdzielonych bibliotek komponentów po procesy zakupu i płatności, i dbam o to, żeby dało się z nich korzystać za pomocą klawiatury i czytnika ekranu. Ostatnio schodzę też niżej, do back-endu, i buduję aplikacje full-stack, od bazy danych po interfejs.",
+    "intro2": "Prowadziłem migrację pięciojęzycznej strony z Nuxt na Next.js, tworzyłem aplikacje we Flutterze na Androida i iOS, a dziś współtworzę standardy inżynierskie, aż po reguły lintowania i commitów. Zanim zostałem programistą, pracowałem w e-commerce i marketingu cyfrowym: odpowiadałem za techniczne SEO, budowałem strony docelowe i automatyzacje e-mailowe w HubSpocie, a raporty z Google Analytics przekładałem na zmiany na stronie. Później przeszedłem do pracy produktowej i pisałem specyfikacje oraz user stories. Praca z narzędziami AI to dziś stały element mojego warsztatu i ciągle z nimi eksperymentuję, żeby sprawdzić, co naprawdę oszczędza czas.",
     "experienceTitle": "Doświadczenie",
     "present": "obecnie",
     "experience": {
       "nec": {
         "role": "Software Developer",
-        "summary": "Tworzę i rozwijam aplikacje frontendowe w TypeScript, React i Next.js, w tym komponenty wielokrotnego użytku zgodne ze standardami Government Digital Service (GDS), dokumentowane w Storybooku i testowane za pomocą Jest i Playwright. Dostarczam funkcje i poprawki w kilku repozytoriach, od komponentów do wprowadzania kwot i procesów płatności po współdzieloną bibliotekę komponentów. Pomagam definiować firmowe standardy inżynierskie i wspierające je narzędzia, takie jak linting, formatowanie, konwencje commitów i hooki Gita, a także wspierałem młodszego programistę w zespole. Razem z QA i analitykami biznesowymi doprecyzowuję zadania przed rozpoczęciem prac i dbam o to, by zawierały wymagania dostępności zgodne z WCAG i wytycznymi GDS."
+        "summary": "Tworzę i rozwijam aplikacje front-endowe w TypeScript, React i Next.js, w tym komponenty wielokrotnego użytku zgodne ze standardami Government Digital Service (GDS), dokumentowane w Storybooku i testowane za pomocą Jest i Playwright. Wdrażam nowe funkcje i poprawki w kilku repozytoriach, od komponentów do wprowadzania kwot i procesów płatności po współdzieloną bibliotekę komponentów. Pomagam wyznaczać firmowe standardy inżynierskie i narzędzia, które za nimi stoją, takie jak linting, formatowanie, konwencje commitów i hooki Gita, a także byłem mentorem młodszego programisty w zespole. Razem z QA i analitykami biznesowymi doprecyzowuję zadania przed rozpoczęciem prac i dbam o to, by zawierały wymagania dostępności zgodne z WCAG i wytycznymi GDS."
       },
       "signInApp": {
         "role": "Frontend Software Engineer",
-        "summary": "Zaprojektowałem i przeprowadziłem migrację firmowej strony z Vue/Nuxt do React i Next.js (App Router), z obsługą pięciu języków (i18n) i Prismic jako headless CMS, aby ułatwić zarządzanie treścią i przyspieszyć stronę. Rozwijałem funkcje w Vue i React dla strony i portalu SPA, z których korzystają tysiące osób, oraz tworzyłem wieloplatformowe aplikacje we Flutterze na Androida, iOS i web. Utrzymywałem też dwie aplikacje kioskowe na iPady i tablety z Androidem, wdrażając poprawki, nowe funkcje i usprawnienia wydajności. Ściśle współpracowałem z projektantami i programistami backendu, a także zaproponowałem i przeprowadziłem przejście zespołu ze Scruma na Scrumban, aby ograniczyć wąskie gardła w pracy."
+        "summary": "Zaprojektowałem architekturę i poprowadziłem migrację firmowej strony z Vue/Nuxt na React i Next.js (App Router), z obsługą pięciu języków (i18n) i Prismic jako headless CMS, żeby ułatwić zarządzanie treścią i przyspieszyć stronę. Rozwijałem funkcje w Vue i React dla strony i portalu SPA, z których korzystają tysiące osób, oraz tworzyłem wieloplatformowe aplikacje we Flutterze na Androida, iOS i przeglądarki. Utrzymywałem też dwie aplikacje kioskowe na iPady i tablety z Androidem, wdrażając poprawki, nowe funkcje i usprawnienia wydajności. Ściśle współpracowałem z projektantami i programistami back-endu, a także zaproponowałem i przeprowadziłem przejście zespołu ze Scruma na Scrumban, żeby ograniczyć wąskie gardła w pracy."
       },
       "reed": {
         "role": "Product Executive",
-        "summary": "Prowadziłem budowę nowych stron od briefu po wdrożenie: pisałem specyfikacje, priorytetyzowałem backlog i przekładałem wymagania biznesowe na funkcje, historyjki użytkownika i kryteria akceptacji, a następnie testowałem wdrożenia pod ich kątem. Współpracowałem z agencjami, które budowały nasze strony, i z zespołami w całym Reed, na podstawie analityki i opinii klientów wskazywałem możliwe usprawnienia oraz śledziłem i raportowałem wyniki naszych produktów cyfrowych. Byłem wewnętrznym ekspertem od produktu i na co dzień korzystałem z Contentful."
+        "summary": "Prowadziłem budowę nowych stron od briefu po wdrożenie: pisałem specyfikacje, ustalałem priorytety w backlogu i przekładałem wymagania biznesowe na funkcje, user stories i kryteria akceptacji, a potem testowałem wdrożenia pod ich kątem. Współpracowałem z agencjami, które budowały nasze strony, i z zespołami w całej firmie. Na podstawie analityki i opinii klientów wskazywałem możliwe usprawnienia, a wyniki naszych produktów cyfrowych śledziłem i raportowałem. Byłem w firmie ekspertem od produktu i na co dzień pracowałem w Contentful."
       },
       "doterra": {
         "role": "Web Content Specialist",
-        "summary": "Tworzyłem funkcje w HTML, CSS i JavaScript na platformach Crownpeak i Hybris dla wielojęzycznych, ogólnoeuropejskich sklepów internetowych oraz koordynowałem testy i wdrożenia z zespołami IT i deweloperskimi."
+        "summary": "Tworzyłem funkcje w HTML, CSS i JavaScript na platformach Crownpeak i Hybris dla wielojęzycznych sklepów internetowych działających w całej Europie oraz koordynowałem testy i wdrożenia z zespołami IT i programistów."
       },
       "igus": {
         "role": "E-commerce & Web Specialist",
-        "summary": "Zarządzałem produktami, stanami magazynowymi i cenami w sklepie internetowym za pomocą autorskiego firmowego CMS-a i pracowałem nad poprawą jego UX. Tworzyłem niestandardowe podstrony w HTML, CSS i JavaScript, zaprojektowałem i zbudowałem responsywny blog oraz serwis prasowy na WordPressie, a w Photoshopie i Adobe XD projektowałem grafiki, reklamy i komponenty UI. Dbałem też o techniczne SEO, dane strukturalne, optymalizację obrazów i niedziałające linki, budowałem w HubSpocie strony docelowe, formularze i automatyzacje e-mailowe, a raporty z Google Analytics i Data Studio przekładałem na rekomendacje dla strony."
+        "summary": "Zarządzałem produktami, stanami magazynowymi i cenami w sklepie internetowym za pomocą autorskiego CMS-a firmy i pracowałem nad poprawą jego UX. Tworzyłem niestandardowe podstrony w HTML, CSS i JavaScript, zaprojektowałem i zbudowałem responsywny blog oraz serwis prasowy na WordPressie, a w Photoshopie i Adobe XD projektowałem grafiki, reklamy i komponenty UI. Zajmowałem się też technicznym SEO, danymi strukturalnymi, optymalizacją obrazów i naprawą niedziałających linków, budowałem w HubSpocie strony docelowe, formularze i automatyzacje e-mailowe, a raporty z Google Analytics i Data Studio przekładałem na rekomendacje dla strony."
       }
     },
     "toolkitTitle": "Narzędzia",
@@ -183,7 +183,7 @@
     "toolkit": {
       "core": "Główny stack",
       "ui": "UI i systemy projektowe",
-      "data": "Dane i backend",
+      "data": "Dane i back-end",
       "content": "Zarządzanie treścią",
       "testing": "Testy i dostępność",
       "marketing": "Marketing cyfrowy"
@@ -193,7 +193,7 @@
     "hobbies": {
       "lift": {
         "title": "Trening siłowy",
-        "text": "Trening siłowy to mój sposób na odpoczynek po dniu przed ekranem."
+        "text": "Trening siłowy pozwala mi się wyłączyć po całym dniu przed ekranem."
       },
       "cook": {
         "title": "Gotowanie",
@@ -205,7 +205,7 @@
       },
       "cats": {
         "title": "Koty",
-        "text": "Jestem wielkim fanem kotów. Pytasz o nie na własne ryzyko."
+        "text": "Jestem wielkim kociarzem. Pytaj o nie na własne ryzyko."
       },
       "games": {
         "title": "Gry",
@@ -218,14 +218,14 @@
     },
     "cta": "Napisz do mnie",
     "productAndWeb": "Produkt i web",
-    "engineering": "Inżynieria"
+    "engineering": "Programowanie"
   },
   "Common": {
     "newTab": "otwiera się w nowej karcie"
   },
   "NotFound": {
     "title": "Nie znaleziono strony",
-    "text": "Nie mogę znaleźć tej strony. Wróćmy na właściwą drogę.",
+    "text": "Nie mogę znaleźć tej strony. Wróćmy na właściwe tory.",
     "cta": "Wróć na stronę główną",
     "metaTitle": "Nie znaleziono strony | Dawid Makos"
   },
