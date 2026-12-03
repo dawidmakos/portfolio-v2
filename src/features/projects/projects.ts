@@ -85,6 +85,13 @@ export const projects: Project[] = [
     url: 'https://mrz-checker.vercel.app/',
   },
   {
+    id: 'order-hall',
+    year: 2026,
+    tags: ['Next.js', 'Tailwind CSS', 'Base UI', 'Zod', 'GitHub Actions'],
+    image: '/projects/order-hall/page.png',
+    url: 'https://tauri-legion.vercel.app/',
+  },
+  {
     id: 'dojo',
     year: 2025,
     tags: ['Next.js', 'Payload CMS', 'MongoDB', 'Vercel Blob', 'Sanity'],
