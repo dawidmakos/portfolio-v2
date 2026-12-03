@@ -28,13 +28,14 @@ export const CaseStudy = ({ project }: { project: Project }) => {
   const address = url && (
     <ExternalLink href={url}>{displayUrl(url)}</ExternalLink>
   );
+  const alt = t('screenshotAlt', { title: t(`items.${id}.title`) });
   const shot = (fit: string) => {
     return screenshots(project).map(({ src, theme, loading }) => {
       return (
         <Image
           key={src}
           src={src}
-          alt=""
+          alt={alt}
           fill
           sizes="(min-width: 1024px) 800px, 100vw"
           loading={loading}

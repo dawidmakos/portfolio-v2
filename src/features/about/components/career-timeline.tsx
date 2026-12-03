@@ -23,6 +23,11 @@ const kindClasses: Record<Job['kind'], string> = {
     'bg-fg/5 text-muted ring-fg/30 focus-visible:outline-fg/60 aria-selected:bg-fg/15 aria-selected:text-fg aria-selected:ring-fg/60',
 };
 
+const kindLabels = {
+  engineering: 'engineering',
+  product: 'productAndWeb',
+} as const;
+
 export const CareerTimeline = ({ now }: { now: string }) => {
   const t = useTranslations('About');
   const format = useFormatter();
@@ -48,6 +53,9 @@ export const CareerTimeline = ({ now }: { now: string }) => {
   const pct = (m: number) => ((m - from) / (to - from)) * 100;
   const tabId = (i: number) => `${uid}-tab-${i}`;
   const panelId = (i: number) => `${uid}-panel-${i}`;
+  const companyId = (i: number) => `${uid}-company-${i}`;
+  const roleId = (i: number) => `${uid}-role-${i}`;
+  const panelLabel = (i: number) => `${companyId(i)} ${roleId(i)}`;
   const tabIndex = (i: number) => (i === selected ? 0 : -1);
   const panelClasses = (i: number) => {
     return i === selected ? 'motion-safe:animate-swap' : 'invisible';
@@ -150,14 +158,21 @@ export const CareerTimeline = ({ now }: { now: string }) => {
                 onPointerMove={hover(i)}
                 onClick={() => setSelected(i)}
                 style={barStyle(i)}
-                className={`absolute top-8.5 grid h-19 content-center gap-0.5 overflow-hidden rounded-xl px-2.5 text-left ring-1 outline-2 outline-offset-1 outline-transparent transition-[outline-color,background-color,color,box-shadow] duration-300 ring-inset ${kindClasses[kind]}`}
+                className={`absolute top-8.5 grid h-19 content-center gap-0.5 overflow-hidden rounded-xl px-2.5 text-left ring-1 outline-2 outline-offset-1 outline-transparent transition-[outline-color,background-color,color,box-shadow] duration-300 ring-inset forced-colors:aria-selected:underline ${kindClasses[kind]}`}
               >
-                <span className="line-clamp-2 text-[15px] leading-tight font-semibold">
+                <span
+                  id={companyId(i)}
+                  className="line-clamp-2 text-[15px] leading-tight font-semibold"
+                >
                   {company}
                 </span>
-                <span className="line-clamp-2 text-[13px] leading-tight text-ellipsis opacity-75">
+                <span
+                  id={roleId(i)}
+                  className="line-clamp-2 text-[13px] leading-tight text-ellipsis opacity-75"
+                >
                   {t(`experience.${id}.role`)}
                 </span>
+                <span className="sr-only">, {t(kindLabels[kind])}</span>
               </button>
             );
           })}
@@ -177,7 +192,7 @@ export const CareerTimeline = ({ now }: { now: string }) => {
               key={id}
               role="tabpanel"
               id={panelId(i)}
-              aria-labelledby={tabId(i)}
+              aria-labelledby={panelLabel(i)}
               className={`col-start-1 row-start-1 grid content-start gap-5 py-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[5vw] ${panelClasses(i)}`}
             >
               <div>

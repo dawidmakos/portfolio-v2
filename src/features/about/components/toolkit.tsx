@@ -86,7 +86,7 @@ export const Toolkit = ({ heading }: { heading: ReactNode }) => {
       {heading}
       <div
         ref={stage}
-        className="group peer relative mt-7 @min-[56.25rem]:min-h-[max(620px,min(820px,62vw,calc(100svh-200px)))] @min-[56.25rem]:[@media(scripting:enabled)]:[&:not([data-graph])]:invisible"
+        className="group peer relative mt-7 @min-[56.25rem]:min-h-[max(620px,min(820px,62vw,calc(100svh-200px)))] @min-[56.25rem]:[@media(scripting:enabled)]:[&:not([data-graph])]:opacity-0"
       >
         <svg
           ref={edges}
