@@ -20,7 +20,7 @@ const anybody = Anybody({
   axes: ['wdth'],
 });
 
-const htmlClasses = `${jost.variable} ${anybody.variable} dark antialiased scrollbar-gutter-stable`;
+const htmlClasses = `${jost.variable} ${anybody.variable} dark scroll-pt-16 antialiased scrollbar-gutter-stable max-sm:scroll-pb-17`;
 
 export const generateStaticParams = () => {
   return routing.locales.map((locale) => ({ locale }));
