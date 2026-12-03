@@ -5,6 +5,7 @@ import { Anybody, Jost } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { locale as rootLocale } from 'next/root-params';
 import { Header } from '@/components/layouts/header';
+import { SkipLink } from '@/components/layouts/skip-link';
 import { TabBar } from '@/components/layouts/tab-bar';
 import { routing } from '@/i18n/routing';
 import { siteUrl } from '@/site';
@@ -49,8 +50,13 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <NextIntlClientProvider>
           <div className="isolate flex min-h-dvh flex-col">
+            <SkipLink />
             <Header />
-            <main className="relative isolate flex flex-1 flex-col overflow-x-clip">
+            <main
+              id="main"
+              tabIndex={-1}
+              className="relative isolate flex flex-1 flex-col overflow-x-clip focus:outline-none"
+            >
               {children}
             </main>
             <TabBar />

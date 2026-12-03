@@ -247,7 +247,9 @@ export const TabBar = () => {
     return href === pathname ? 'page' : undefined;
   };
   const tabClasses = (i: number) => {
-    return i === shown ? 'text-fg' : 'text-muted hover:text-fg';
+    return i === shown
+      ? 'text-fg forced-colors:underline'
+      : 'text-muted hover:text-fg';
   };
   const squishClasses = (i: number) => {
     return i === pressed

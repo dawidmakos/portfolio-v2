@@ -8,7 +8,8 @@
     "home": "Start",
     "projects": "Projekty",
     "about": "O mnie",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "skip": "Przejdź do treści"
   },
   "Header": {
     "homeLink": "damyco, strona główna",
@@ -110,6 +111,14 @@
         "challenge": "Weryfikacja odbywa się na telefonie, na miejscu, z dokumentem kandydata w ręku. Trzeba szybko sprawdzić każdą cyfrę kontrolną, dokładnie wiedzieć, czego zgodność dowodzi, a czego nie, i od razu mieć gotowe potwierdzenie, a przy tym żadne dane osobowe nie mogą opuścić urządzenia.",
         "solution": "Przebudowałem ją jako aplikację SPA w Vue 3 z Tailwind CSS 4 i Reka UI. Sprawdza paszporty, dowody osobiste i wizy według reguły 7-3-1 z normy ICAO 9303, obrysowuje każde pole w MRZ i pokazuje znalezioną cyfrę obok oczekiwanej, dzięki czemu literówkę łatwo zauważyć. Czytniki ekranu od razu odczytują wynik, status nigdy nie jest przekazywany samym kolorem, a potwierdzenie można wydrukować lub zapisać jako PDF prosto z przeglądarki. Logikę sprawdzania pokrywają testy uruchamiane we wbudowanym test runnerze Node.",
         "role": "Autor"
+      },
+      "order-hall": {
+        "title": "Order Hall",
+        "subtitle": "Planer postaci i spis serwera",
+        "description": "Zbrojownia postaci, planer i spis serwera dla światów World of Warcraft: Legion na TauriWoW. Gracze sprawdzają ekwipunek, talenty i artefakt dowolnej postaci, planują buildy w kalkulatorach artefaktów i talentów, układają trasy Mythic+ pod afiksy danego tygodnia oraz przeglądają rankingi i spis ponad miliona postaci.",
+        "challenge": "API TauriWoW jest nieudokumentowane i ukryte za logowaniem, jedyna publiczna biblioteka jest zarchiwizowana i napisana dla starszego dodatku, a samo API zwraca talenty jako pozycje w rzędach, bez nazw. Zanim cokolwiek dało się pokazać, dane musiały stać się wiarygodne.",
+        "solution": "Zweryfikowałem kontrakt API bezpośrednio na działającym serwerze i sprawdzam odpowiedzi schematami Zod, bo to samo pole zmienia typ między endpointami. Nazwy, ikony i opisy talentów pochodzą z danych samej gry, łączonych skryptami przy budowaniu. Każde wywołanie API działa po stronie serwera, więc dane dostępowe do API nigdy nie trafiają do przeglądarki, a GitHub Actions regularnie pobierają dane z serwera, odbudowując spis i rankingi. Całość zbudowałem w Next.js 16, Tailwind CSS 4 i Base UI.",
+        "role": "Autor"
       }
     },
     "count": "{current} / {total}",
@@ -118,7 +127,8 @@
     "builtWith": "Technologie",
     "previous": "Poprzedni projekt",
     "next": "Następny projekt",
-    "dragHint": "Przeciągnij okno lub użyj strzałek, aby przeglądać"
+    "dragHint": "Przeciągnij okno lub użyj strzałek, aby przeglądać",
+    "screenshotAlt": "Zrzut ekranu: {title}"
   },
   "Contact": {
     "title": "Kontakt",
@@ -152,7 +162,9 @@
     "education": "Wykształcenie",
     "clearance": "Poświadczenie bezpieczeństwa",
     "intro1": "Zajmuję się front-endem. Buduję aplikacje webowe w TypeScript, React i Next.js, od współdzielonych bibliotek komponentów po procesy zakupu i płatności, i dbam o to, żeby dało się z nich korzystać za pomocą klawiatury i czytnika ekranu. Ostatnio schodzę też niżej, do back-endu, i buduję aplikacje full-stack, od bazy danych po interfejs.",
-    "intro2": "Prowadziłem migrację pięciojęzycznej strony z Nuxt na Next.js, tworzyłem aplikacje we Flutterze na Androida i iOS, a dziś współtworzę standardy inżynierskie, aż po reguły lintowania i commitów. Zanim zostałem programistą, pracowałem w e-commerce i marketingu cyfrowym: odpowiadałem za techniczne SEO, budowałem strony docelowe i automatyzacje e-mailowe w HubSpocie, a raporty z Google Analytics przekładałem na zmiany na stronie. Później przeszedłem do pracy produktowej i pisałem specyfikacje oraz user stories. Praca z narzędziami AI to dziś stały element mojego warsztatu i ciągle z nimi eksperymentuję, żeby sprawdzić, co naprawdę oszczędza czas.",
+    "intro2": "Prowadziłem migrację pięciojęzycznej strony z Nuxt na Next.js, tworzyłem aplikacje we Flutterze na Androida i iOS, a dziś współtworzę standardy inżynierskie, aż po reguły lintowania i commitów.",
+    "intro3": "Zanim zostałem programistą, pracowałem w e-commerce i marketingu cyfrowym: odpowiadałem za techniczne SEO, budowałem strony docelowe i automatyzacje e-mailowe w HubSpocie, a raporty z Google Analytics przekładałem na zmiany na stronie. Później przeszedłem do pracy produktowej i pisałem specyfikacje oraz user stories.",
+    "intro4": "Praca z narzędziami AI to dziś stały element mojego warsztatu i ciągle z nimi eksperymentuję, żeby sprawdzić, co naprawdę oszczędza czas.",
     "experienceTitle": "Doświadczenie",
     "present": "obecnie",
     "experience": {
