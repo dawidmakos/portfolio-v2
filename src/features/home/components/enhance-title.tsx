@@ -166,6 +166,7 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
       pointer = { x: clientX, y: clientY };
       const { left, right, top, bottom } = text.getBoundingClientRect();
       const near =
+        document.documentElement.dataset.intro !== 'run' &&
         clientX > left - 40 &&
         clientX < right + 40 &&
         clientY > top - 40 &&
