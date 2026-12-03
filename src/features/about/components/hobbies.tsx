@@ -78,14 +78,16 @@ export const Hobbies = () => {
   const card = useRef<HTMLDivElement>(null);
   const anchor = useRef<HTMLElement | null>(null);
   const pointer = useRef<string | null>(null);
+  const byKeyboard = useRef(false);
   const timer = useRef(0);
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState<Hobby>('lift');
 
-  const show = (hobby: Hobby, el: HTMLElement, delay = 0) => {
+  const show = (hobby: Hobby, el: HTMLElement, delay = 0, keyboard = false) => {
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
       anchor.current = el;
+      byKeyboard.current = keyboard;
       setShown(hobby);
       setOpen(true);
     }, delay);
@@ -126,6 +128,7 @@ export const Hobbies = () => {
   }, []);
 
   const isOpen = (hobby: Hobby) => open && shown === hobby;
+  const keyboardOpen = () => open && byKeyboard.current;
 
   const trigger = (hobby: Hobby) => {
     const HobbyTrigger = (chunks: ReactNode) => {
@@ -163,7 +166,8 @@ export const Hobbies = () => {
   };
   const onPointerOver = ({ target, pointerType }: PointerEvent) => {
     const el = triggerOf(target);
-    if (el && pointerType === 'mouse') show(el.dataset.hobby as Hobby, el, 60);
+    if (el && pointerType === 'mouse' && !keyboardOpen())
+      show(el.dataset.hobby as Hobby, el, 60);
   };
   const onPointerOut = ({
     target,
@@ -174,18 +178,19 @@ export const Hobbies = () => {
     if (
       el &&
       pointerType === 'mouse' &&
+      !keyboardOpen() &&
       !el.contains(relatedTarget as Node | null)
     )
       hide();
   };
   const onFocus = ({ target }: FocusEvent) => {
     const el = triggerOf(target);
-    if (el && !pointer.current) show(el.dataset.hobby as Hobby, el);
+    if (!el?.matches(':focus-visible')) return;
+    pointer.current = null;
+    show(el.dataset.hobby as Hobby, el, 0, true);
   };
   const onBlur = ({ target }: FocusEvent) => {
-    if (!triggerOf(target)) return;
-    pointer.current = null;
-    hide();
+    if (triggerOf(target)) hide();
   };
   const onClick = ({ target }: MouseEvent) => {
     const el = triggerOf(target);
@@ -194,12 +199,11 @@ export const Hobbies = () => {
     const type = pointer.current;
     pointer.current = null;
     if (type !== 'mouse' && isOpen(hobby)) hide(0);
-    else show(hobby, el);
+    else show(hobby, el, 0, !type);
   };
   const keepOpen = () => clearTimeout(timer.current);
   const onCardLeave = ({ pointerType }: PointerEvent) => {
-    const keyboard = wrap.current?.querySelector(':focus-visible');
-    if (pointerType === 'mouse' && !keyboard) hide();
+    if (pointerType === 'mouse' && !keyboardOpen()) hide();
   };
   const cardClasses = open
     ? 'visible pointer-coarse:pointer-events-none'
