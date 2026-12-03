@@ -8,7 +8,8 @@
     "home": "Home",
     "projects": "Projects",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "skip": "Skip to content"
   },
   "Header": {
     "homeLink": "damyco, home",
@@ -118,6 +119,14 @@
         "challenge": "Checkers work on a phone, on site, with the candidate's document in hand. They need to verify every check digit quickly, know exactly what a match does and doesn't prove, and leave with a record, without any personal data leaving the device.",
         "solution": "I rebuilt it as a Vue 3 single-page app with Tailwind CSS 4 and Reka UI. It checks passports, ID cards and visas against the ICAO 9303 7-3-1 rule, rings every field on the MRZ and lists the digit found next to the digit expected, so a typo is easy to spot. Results are announced to screen readers, status is never shown by colour alone, and the record prints or saves as PDF straight from the browser. The checking logic is covered by tests on Node’s built-in test runner.",
         "role": "Author"
+      },
+      "order-hall": {
+        "title": "Order Hall",
+        "subtitle": "Character planner and realm census",
+        "description": "A character armoury, planner and realm census for the World of Warcraft: Legion realms on TauriWoW. Players look up any character's gear, talents and artifact, plan builds with artifact and talent calculators, route Mythic+ dungeons around each week's affixes, and browse leaderboards and a census of more than a million characters.",
+        "challenge": "TauriWoW's API is undocumented behind a login, its only public wrapper is archived and written for an older expansion, and the API itself returns talents as row positions with no names. The data had to be made trustworthy before any of it could be shown.",
+        "solution": "I verified the API contract directly against the live server and validate its responses with Zod schemas, since the same field changes type between endpoints. Talent names, icons and tooltips come from the game's own client data, joined in by build scripts. Every API call runs server-side so the API credentials never reach the browser, and GitHub Actions crawl the realm on a schedule to rebuild the census and leaderboards. It is built with Next.js 16, Tailwind CSS 4 and Base UI.",
+        "role": "Author"
       }
     },
     "count": "{current} / {total}",
@@ -126,7 +135,8 @@
     "builtWith": "Built with",
     "previous": "Previous project",
     "next": "Next project",
-    "dragHint": "Drag the window or use the arrow keys to flip through"
+    "dragHint": "Drag the window or use the arrow keys to flip through",
+    "screenshotAlt": "{title} screenshot"
   },
   "Contact": {
     "title": "Contact",
@@ -160,7 +170,9 @@
     "education": "Education",
     "clearance": "Security clearance",
     "intro1": "I'm a front-end engineer. I build web apps in TypeScript, React and Next.js, from shared component libraries to checkout and payment flows, and I make sure they work with a keyboard and a screen reader. Lately I've been going further down the stack too, building full-stack apps from the database up.",
-    "intro2": "I've led a website migration from Nuxt to Next.js in five languages, shipped Flutter apps for Android and iOS, and I help set engineering standards, down to the linting and commit rules. Before engineering I worked in e-commerce and digital marketing, handling technical SEO, building HubSpot landing pages and email workflows, and turning Google Analytics reports into changes to the site. Later I moved into product, writing specs and user stories. AI-assisted workflows are a normal part of how I build now, and I keep experimenting with them to find what actually saves time.",
+    "intro2": "I've led a website migration from Nuxt to Next.js in five languages, shipped Flutter apps for Android and iOS, and I help set engineering standards, down to the linting and commit rules.",
+    "intro3": "Before engineering I worked in e-commerce and digital marketing, handling technical SEO, building HubSpot landing pages and email workflows, and turning Google Analytics reports into changes to the site. Later I moved into product, writing specs and user stories.",
+    "intro4": "AI-assisted workflows are a normal part of how I build now, and I keep experimenting with them to find what actually saves time.",
     "experienceTitle": "Experience",
     "present": "Present",
     "experience": {

@@ -78,14 +78,16 @@ export const Hobbies = () => {
   const card = useRef<HTMLDivElement>(null);
   const anchor = useRef<HTMLElement | null>(null);
   const pointer = useRef<string | null>(null);
+  const byKeyboard = useRef(false);
   const timer = useRef(0);
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState<Hobby>('lift');
 
-  const show = (hobby: Hobby, el: HTMLElement, delay = 0) => {
+  const show = (hobby: Hobby, el: HTMLElement, delay = 0, keyboard = false) => {
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
       anchor.current = el;
+      byKeyboard.current = keyboard;
       setShown(hobby);
       setOpen(true);
     }, delay);
@@ -110,6 +112,7 @@ export const Hobbies = () => {
     el.style.left = `${Math.max(0, Math.min(left - boxLeft + width / 2 - offsetWidth / 2, boxWidth - offsetWidth))}px`;
     el.style.top = `${below ? bottom - boxTop + 14 : top - boxTop - offsetHeight - 14}px`;
     el.style.transformOrigin = below ? '50% 0' : '50% 100%';
+    el.toggleAttribute('data-below', below);
   }, [open, shown]);
 
   useEffect(() => {
@@ -125,6 +128,7 @@ export const Hobbies = () => {
   }, []);
 
   const isOpen = (hobby: Hobby) => open && shown === hobby;
+  const keyboardOpen = () => open && byKeyboard.current;
 
   const trigger = (hobby: Hobby) => {
     const HobbyTrigger = (chunks: ReactNode) => {
@@ -162,7 +166,8 @@ export const Hobbies = () => {
   };
   const onPointerOver = ({ target, pointerType }: PointerEvent) => {
     const el = triggerOf(target);
-    if (el && pointerType === 'mouse') show(el.dataset.hobby as Hobby, el, 60);
+    if (el && pointerType === 'mouse' && !keyboardOpen())
+      show(el.dataset.hobby as Hobby, el, 60);
   };
   const onPointerOut = ({
     target,
@@ -173,18 +178,19 @@ export const Hobbies = () => {
     if (
       el &&
       pointerType === 'mouse' &&
+      !keyboardOpen() &&
       !el.contains(relatedTarget as Node | null)
     )
       hide();
   };
   const onFocus = ({ target }: FocusEvent) => {
     const el = triggerOf(target);
-    if (el && !pointer.current) show(el.dataset.hobby as Hobby, el);
+    if (!el?.matches(':focus-visible')) return;
+    pointer.current = null;
+    show(el.dataset.hobby as Hobby, el, 0, true);
   };
   const onBlur = ({ target }: FocusEvent) => {
-    if (!triggerOf(target)) return;
-    pointer.current = null;
-    hide();
+    if (triggerOf(target)) hide();
   };
   const onClick = ({ target }: MouseEvent) => {
     const el = triggerOf(target);
@@ -193,11 +199,15 @@ export const Hobbies = () => {
     const type = pointer.current;
     pointer.current = null;
     if (type !== 'mouse' && isOpen(hobby)) hide(0);
-    else show(hobby, el);
+    else show(hobby, el, 0, !type);
+  };
+  const keepOpen = () => clearTimeout(timer.current);
+  const onCardLeave = ({ pointerType }: PointerEvent) => {
+    if (pointerType === 'mouse' && !keyboardOpen()) hide();
   };
   const cardClasses = open
-    ? 'visible'
-    : 'invisible translate-y-1.5 scale-95 opacity-0';
+    ? 'visible pointer-coarse:pointer-events-none'
+    : 'pointer-events-none invisible translate-y-1.5 scale-95 opacity-0';
 
   return (
     <div ref={wrap} className="relative">
@@ -215,7 +225,9 @@ export const Hobbies = () => {
       <div
         ref={card}
         id={id}
-        className={`pointer-events-none absolute top-0 left-0 z-10 grid w-75 max-w-full grid-cols-[auto_1fr] gap-3.5 rounded-xl border border-fg/10 bg-window p-4.5 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)] transition-[opacity,scale,translate,visibility] duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none ${cardClasses}`}
+        onPointerEnter={keepOpen}
+        onPointerLeave={onCardLeave}
+        className={`absolute top-0 left-0 z-10 grid w-75 max-w-full grid-cols-[auto_1fr] gap-3.5 rounded-xl border border-fg/10 bg-window p-4.5 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)] transition-[opacity,scale,translate,visibility] duration-300 ease-[cubic-bezier(.16,1,.3,1)] before:absolute before:inset-x-0 before:top-full before:h-3.5 data-below:before:top-auto data-below:before:bottom-full motion-reduce:transition-none ${cardClasses}`}
       >
         <span className="grid size-11 place-items-center rounded-full border border-fg/13">
           <Icon hobby={shown} className="size-5.5 stroke-accent stroke-[1.5]" />
