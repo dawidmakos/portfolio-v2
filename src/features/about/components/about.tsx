@@ -82,9 +82,11 @@ export const About = () => {
           <p className="max-w-[48ch] text-[clamp(19px,1.6vw,23px)] leading-normal">
             {t('intro1')}
           </p>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-fg/80">
-            {t('intro2')}
-          </p>
+          <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-fg/80">
+            <p>{t('intro2')}</p>
+            <p>{t('intro3')}</p>
+            <p>{t('intro4')}</p>
+          </div>
         </div>
       </div>
 
