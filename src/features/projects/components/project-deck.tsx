@@ -349,7 +349,9 @@ export const ProjectDeck = ({
   };
 
   const cardShare = (i: number) => (i === current ? MORPH : 'none');
-  const imagePriority = (i: number) => (i === 0 ? 'high' : 'low');
+  const imagePriority = (i: number) => {
+    return depth(i) <= BACK + 1 ? 'high' : 'low';
+  };
   const shadeStyle = (i: number) => ({ opacity: slot(i).d });
   const onCardClick = (e: MouseEvent) => {
     if (engine.current?.wasDragged()) e.preventDefault();
