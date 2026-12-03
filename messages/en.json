@@ -8,7 +8,8 @@
     "home": "Home",
     "projects": "Projects",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "skip": "Skip to content"
   },
   "Header": {
     "homeLink": "damyco, home",
@@ -126,7 +127,8 @@
     "builtWith": "Built with",
     "previous": "Previous project",
     "next": "Next project",
-    "dragHint": "Drag the window or use the arrow keys to flip through"
+    "dragHint": "Drag the window or use the arrow keys to flip through",
+    "screenshotAlt": "{title} screenshot"
   },
   "Contact": {
     "title": "Contact",

@@ -26,7 +26,9 @@ export const Hero = () => {
         <p className="max-w-[22ch] text-[clamp(22px,2vw,32px)] leading-tight font-medium text-balance sm:max-w-none">
           {tagline}
         </p>
-        <div className={`${enter} delay-2050`}>
+        <div
+          className={`${enter} delay-2050 has-focus-visible:transition-none has-focus-visible:[--hero-o:1] has-focus-visible:[--hero-y:0px]`}
+        >
           <LinkButton href="/projects">{t('cta')}</LinkButton>
         </div>
       </div>

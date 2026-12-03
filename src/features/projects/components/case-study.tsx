@@ -25,11 +25,12 @@ export const CaseStudy = ({ project }: { project: Project }) => {
   const address = url && (
     <ExternalLink href={url}>{displayUrl(url)}</ExternalLink>
   );
+  const alt = t('screenshotAlt', { title: t(`items.${id}.title`) });
   const shot = (fit: string) => {
     return (
       <Image
         src={image}
-        alt=""
+        alt={alt}
         fill
         sizes="(min-width: 1024px) 800px, 100vw"
         loading="eager"

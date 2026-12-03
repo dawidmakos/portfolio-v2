@@ -58,14 +58,15 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
     const el = ref.current;
     if (
       !el ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)')
+        .matches ||
       document.documentElement.dataset.intro !== 'run'
     )
       return;
     const canvas = document.createElement('canvas');
     let timer: ReturnType<typeof setTimeout>;
     let frame = 0;
-    el.style.visibility = 'hidden';
+    el.toggleAttribute('data-reveal', true);
 
     const glow = document.createElement('span');
     const enhance = (lit: string, text: string) => {
@@ -77,10 +78,9 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
         color: lit,
         pointerEvents: 'none',
         userSelect: 'none',
-        visibility: 'visible',
       });
       canvas.replaceWith(glow);
-      el.style.visibility = '';
+      el.toggleAttribute('data-reveal', false);
       glow
         .animate([{ opacity: 1 }, { opacity: 0 }], {
           duration: COOL,
@@ -145,7 +145,6 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
         width: `${w / dpr}px`,
         height: `${h / dpr}px`,
         pointerEvents: 'none',
-        visibility: 'visible',
       });
       const ctx = canvas.getContext('2d')!;
       ctx.fillStyle = lit;
@@ -181,14 +180,14 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
       cancelAnimationFrame(frame);
       canvas.remove();
       glow.remove();
-      el.style.visibility = '';
+      el.toggleAttribute('data-reveal', false);
     };
   }, []);
 
   return (
     <span
       ref={ref}
-      className="relative inline-block whitespace-nowrap [opacity:var(--hero-o,1)]"
+      className="relative inline-block whitespace-nowrap [opacity:var(--hero-o,1)] data-reveal:text-transparent data-reveal:select-none"
     >
       {children}
     </span>
