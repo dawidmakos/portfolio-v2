@@ -127,6 +127,22 @@
         "challenge": "TauriWoW's API is undocumented behind a login, its only public wrapper is archived and written for an older expansion, and the API itself returns talents as row positions with no names. The data had to be made trustworthy before any of it could be shown.",
         "solution": "I verified the API contract directly against the live server and validate its responses with Zod schemas, since the same field changes type between endpoints. Talent names, icons and tooltips come from the game's own client data, joined in by build scripts. Every API call runs server-side so the API credentials never reach the browser, and GitHub Actions crawl the realm on a schedule to rebuild the census and leaderboards. It is built with Next.js 16, Tailwind CSS 4 and Base UI.",
         "role": "Author"
+      },
+      "dojo": {
+        "title": "Dojo",
+        "subtitle": "Open University capstone (TM470)",
+        "description": "A website for a martial arts club teaching Goshin Jiu Jitsu and Pekiti Tirsia Kali, built as the final-year project of my Computing and IT degree. The club edits every page itself in a block-based CMS: hero, features, gallery, testimonials and calls to action.",
+        "challenge": "A small club needs a site it can keep up to date without a developer: new classes, photos and testimonials, all from an admin panel, without breaking the design.",
+        "solution": "For the TM470 project I built it in Next.js with Payload CMS and MongoDB, with images stored in Vercel Blob. Pages are assembled from reusable blocks that editors arrange in Payload, and the navigation is managed there too. I later started a rebuild on Sanity.",
+        "role": "Author"
+      },
+      "cardamom": {
+        "title": "Cardamom",
+        "subtitle": "Full-stack recipe app",
+        "description": "A recipe box for home cooks. Anyone can browse the catalogue, scale a recipe to the number of people at the table and cook from it step by step, with timers taken from the method. Signing in with Google lets you save recipes to your own box or to a group you share with your household.",
+        "challenge": "Recipes are written for a fixed number of servings, and cooking from a phone with busy hands is fiddly. Quantities had to scale the way a cook would write them, the method had to stay readable at arm’s length, and it still had to be a real full-stack product with accounts and permissions.",
+        "solution": "I built the frontend in React 19 with TanStack Query and Tailwind CSS, and the API in AdonisJS with PostgreSQL. Quantities scale to kitchen fractions for spoons and cups and to rounded metric weights, and cooking mode shows one step at a time with timers that beep and are announced to screen readers. The API serves a public catalogue, handles Google sign-in and checks group permissions with Bouncer policies, all covered by functional tests. It runs in English, Polish and Slovak.",
+        "role": "Author"
       }
     },
     "count": "{current} / {total}",
