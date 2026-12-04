@@ -1,6 +1,15 @@
 describe('Project deck', () => {
   const front = () => cy.get('main a[draggable=false]:not([inert])');
   const title = () => cy.get('main h2').filter(':visible');
+  const button = (label: string) => {
+    return cy.get(`button[aria-label='${label}']`).filter(':visible');
+  };
+  const box = ($el: JQuery<HTMLElement>) => $el[0].getBoundingClientRect();
+  const offset = ($el: JQuery<HTMLElement>) => {
+    const { left, top } = box($el);
+    const section = box($el.closest('section'));
+    return [Math.round(left - section.left), Math.round(top - section.top)];
+  };
 
   const drag = (dx: number) => {
     return front().then(($card) => {
@@ -47,12 +56,33 @@ describe('Project deck', () => {
   });
 
   it('flips with the buttons and the arrow keys', () => {
-    cy.get("button[aria-label='Next project']").click();
+    button('Next project').click();
     title().should('have.text', 'Whitehall-UI');
-    cy.get("button[aria-label='Previous project']").click();
+    button('Previous project').click();
     title().should('have.text', 'damyco');
     front().focus().trigger('keydown', { key: 'ArrowRight' });
     title().should('have.text', 'Whitehall-UI');
+  });
+
+  it('keeps the arrows above the project text, in one place for every project', () => {
+    title().then(($title) => {
+      const { left, top } = box($title);
+      button('Previous project').should(($prev) => {
+        const { left: prevLeft, bottom } = box($prev);
+        expect(prevLeft).to.equal(left);
+        expect(bottom).to.be.lessThan(top);
+      });
+    });
+    button('Next project').then(($next) => {
+      const start = offset($next);
+      button('Next project').click();
+      title().should('have.text', 'Whitehall-UI');
+      button('Next project').click();
+      title().should('have.text', 'Asset Recovery IT');
+      button('Next project').should(($moved) => {
+        expect(offset($moved)).to.deep.equal(start);
+      });
+    });
   });
 
   it('brings the chosen project to the front from the index', () => {

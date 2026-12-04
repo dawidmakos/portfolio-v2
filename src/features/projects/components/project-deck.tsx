@@ -398,6 +398,30 @@ export const ProjectDeck = ({
     );
   };
 
+  const stepButtons = (hide: string) => {
+    const classes = `grid size-12 shrink-0 place-items-center rounded-full border border-fg/20 transition-colors hover:border-fg hover:bg-fg/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta ${hide}`;
+    return (
+      <>
+        <button
+          type="button"
+          aria-label={t('previous')}
+          onClick={showPrev}
+          className={classes}
+        >
+          {arrow('M13.5 8h-11M7 3.5 2.5 8 7 12.5')}
+        </button>
+        <button
+          type="button"
+          aria-label={t('next')}
+          onClick={showNext}
+          className={classes}
+        >
+          {arrow('M2.5 8h11M9 3.5 13.5 8 9 12.5')}
+        </button>
+      </>
+    );
+  };
+
   return (
     <section
       ref={sectionRef}
@@ -455,25 +479,10 @@ export const ProjectDeck = ({
           </div>
           <div className="mx-auto mt-7 max-w-160 short:max-w-120">
             <div className="flex items-center gap-2.5">
-              <button
-                type="button"
-                aria-label={t('previous')}
-                onClick={showPrev}
-                className="grid size-12 shrink-0 place-items-center rounded-full border border-fg/20 transition-colors hover:border-fg hover:bg-fg/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta"
-              >
-                {arrow('M13.5 8h-11M7 3.5 2.5 8 7 12.5')}
-              </button>
-              <button
-                type="button"
-                aria-label={t('next')}
-                onClick={showNext}
-                className="grid size-12 shrink-0 place-items-center rounded-full border border-fg/20 transition-colors hover:border-fg hover:bg-fg/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta"
-              >
-                {arrow('M2.5 8h11M9 3.5 13.5 8 9 12.5')}
-              </button>
+              {stepButtons('lg:hidden')}
               <div
                 ref={stripRef}
-                className="ml-3 min-w-0 flex-1 scrollbar-none overflow-x-auto mask-[linear-gradient(to_right,#000_calc(100%-4rem),transparent)] pr-16"
+                className="ml-3 min-w-0 flex-1 scrollbar-none overflow-x-auto mask-[linear-gradient(to_right,#000_calc(100%-4rem),transparent)] pr-16 lg:ml-0"
               >
                 <Tabs.List
                   aria-label={t('title')}
@@ -505,6 +514,15 @@ export const ProjectDeck = ({
           <p aria-live="polite" className="sr-only">
             {count(current)}, {t(`items.${currentId}.title`)}
           </p>
+          <div className="mb-3 flex items-center gap-2.5">
+            {stepButtons('max-lg:hidden')}
+            <p
+              key={current}
+              className="text-[15px] text-muted tabular-nums motion-safe:animate-swap lg:ml-3"
+            >
+              {count(current)}
+            </p>
+          </div>
           <div ref={panelsRef} className="grid items-start lg:items-end">
             {projects.map(({ id, url }, i) => {
               return (
@@ -515,19 +533,16 @@ export const ProjectDeck = ({
                   tabIndex={-1}
                   className={`col-start-1 row-start-1 block ${panelClasses(i)}`}
                 >
-                  <p className="text-[15px] text-muted tabular-nums">
-                    {count(i)}
-                  </p>
-                  <Title className="mt-3 font-display text-[clamp(40px,4vw,56px)] leading-[0.95] font-extrabold tracking-tight text-balance">
+                  <Title className="font-display text-[clamp(40px,4vw,56px)] leading-[0.95] font-extrabold tracking-tight text-balance">
                     {t(`items.${id}.title`)}
                   </Title>
                   <p className="mt-2.5 text-xl text-muted">
                     {t(`items.${id}.subtitle`)}
                   </p>
-                  <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-fg/80">
+                  <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-fg/80 short:mt-4">
                     {t(`items.${id}.challenge`)}
                   </p>
-                  <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4">
+                  <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4 short:mt-5">
                     {facts(i).map(([key, value]) => {
                       return (
                         <div key={key}>
@@ -537,7 +552,7 @@ export const ProjectDeck = ({
                       );
                     })}
                   </dl>
-                  <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+                  <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4 short:mt-7">
                     <LinkButton
                       href={`/projects/${id}`}
                       prefetch={i === current}
