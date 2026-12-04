@@ -13,6 +13,24 @@ describe('Page scroll', () => {
     cy.window().its('scrollY').should('be.closeTo', 1500, 2);
   });
 
+  it('stays in place when the skip link takes focus', () => {
+    cy.viewport(390, 844);
+    cy.visit('/about');
+    cy.scrollTo(0, 1500);
+    cy.get('a[href="#main"]').focus();
+    cy.window().its('scrollY').should('be.closeTo', 1500, 2);
+  });
+
+  it('stays in place when focus moves to the header or tab bar', () => {
+    cy.viewport(390, 844);
+    cy.visit('/about');
+    cy.scrollTo(0, 1500);
+    cy.get('header button[aria-haspopup]').focus();
+    cy.window().its('scrollY').should('be.closeTo', 1500, 2);
+    cy.get('nav a[href="/contact"]').filter(':visible').focus();
+    cy.window().its('scrollY').should('be.closeTo', 1500, 2);
+  });
+
   it('keeps the focused link clear of the header', () => {
     cy.viewport(390, 844);
     cy.visit('/contact');

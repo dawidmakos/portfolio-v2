@@ -262,7 +262,7 @@ export const TabBar = () => {
     <nav
       aria-label={t('label')}
       style={{ viewTransitionName: 'site-nav' }}
-      className="sticky bottom-0 z-10 border-t border-fg/10 bg-bg sm:hidden"
+      className="fixed inset-x-0 bottom-0 z-10 border-t border-fg/10 bg-bg sm:hidden"
     >
       <div
         ref={bar}
