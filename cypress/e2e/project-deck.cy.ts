@@ -85,6 +85,26 @@ describe('Project deck', () => {
     });
   });
 
+  it('counts along with the deck', () => {
+    const counter = () => cy.contains('main p', /^\d+ \/ \d+$/);
+    cy.get('[role=tab]').then(($tabs) => {
+      const total = $tabs.length;
+      const volcanic =
+        [...$tabs].findIndex(({ textContent }) => {
+          return textContent?.includes('Volcanic');
+        }) + 1;
+      counter().should('have.text', `1 / ${total}`);
+      button('Next project').click();
+      counter().should('have.text', `2 / ${total}`);
+      drag(260);
+      counter().should('have.text', `1 / ${total}`);
+      button('Previous project').click();
+      counter().should('have.text', `${total} / ${total}`);
+      cy.wrap($tabs).contains('Volcanic CMS user guide').click();
+      counter().should('have.text', `${volcanic} / ${total}`);
+    });
+  });
+
   it('brings the chosen project to the front from the index', () => {
     cy.get('[role=tab]').contains('Volcanic CMS user guide').click();
     title().should('have.text', 'Volcanic CMS user guide');

@@ -23,11 +23,13 @@ import {
   screenshots,
   screenshotSizes,
 } from '../projects';
+import { createCounter } from './deck-counter';
 
 type Pose = { x: number; y: number; r: number; s: number; d: number };
 const KEYS = ['x', 'y', 'r', 's', 'd'] as const;
 const MORPH = { 'nav-forward': 'morph', 'nav-back': 'morph', default: 'none' };
 const BACK = 2;
+const THROW = 140;
 
 const slot = (n: number): Pose => {
   const k = Math.min(n, BACK);
@@ -44,6 +46,7 @@ const createDeck = (
   els: HTMLElement[],
   start: number[],
   onOrder: (order: number[]) => void,
+  counter: ReturnType<typeof createCounter>,
 ) => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cards = els.map((el, i) => {
@@ -62,6 +65,7 @@ const createDeck = (
   let last = 0;
   let pending = false;
   let dragged = false;
+  let pulled: Card | null = null;
   let drag: {
     c: Card;
     x0: number;
@@ -96,7 +100,9 @@ const createDeck = (
       }
       paint(c);
     }
+    if (pulled) counter.pull(Math.max(-1, Math.min(1, -pulled.s.x / THROW)));
     raf = moving || drag ? requestAnimationFrame(frame) : 0;
+    if (!raf) pulled = null;
   };
 
   const kick = () => {
@@ -121,6 +127,8 @@ const createDeck = (
 
   const next = (k = 1) => {
     if (pending) return;
+    pulled = null;
+    counter.go(order[k].i + 1);
     const c = order[0];
     c.t = { ...c.t, x: -760, y: 40, r: -16 };
     kick();
@@ -138,6 +146,8 @@ const createDeck = (
   const prev = () => {
     if (pending) return;
     const c = order[order.length - 1];
+    pulled = null;
+    counter.go(c.i + 1);
     if (!still) c.s = { ...c.s, x: -760, r: -16 };
     order = [c, ...order.slice(0, -1)];
     restack();
@@ -160,6 +170,7 @@ const createDeck = (
     dragged = false;
     if (button !== 0 || pending || !c.el.contains(target as Node)) return;
     c.held = true;
+    pulled = c;
     drag = {
       c,
       x0: clientX - c.s.x,
@@ -194,7 +205,7 @@ const createDeck = (
     const vx = (x1 - x0) / Math.max(1, t1 - t0);
     const { x } = c.s;
     c.v = { ...c.v, x: vx * 1000, r: vx * 30 };
-    const far = Math.abs(x) > 140;
+    const far = Math.abs(x) > THROW;
     const flicked = Math.abs(vx) > 0.6 && Math.abs(x) > 30;
     const dir = far ? x : vx;
     if (!far && !flicked) restack();
@@ -234,17 +245,20 @@ export const ProjectDeck = ({
   const deckRef = useRef<HTMLDivElement>(null);
   const panelsRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
+  const counterRef = useRef<HTMLParagraphElement>(null);
   const cardRefs = useRef<HTMLAnchorElement[]>([]);
   const engine = useRef<ReturnType<typeof createDeck>>(null);
   const refocus = useRef<'deck' | 'panel' | null>(null);
   const currentOrder = useEffectEvent(() => order);
 
   useEffect(() => {
+    const counter = createCounter(counterRef.current!, projects.length);
     engine.current = createDeck(
       deckRef.current!,
       cardRefs.current,
       currentOrder(),
       setOrder,
+      counter,
     );
     const onKey = ({
       key,
@@ -268,6 +282,7 @@ export const ProjectDeck = ({
     return () => {
       removeEventListener('keydown', onKey);
       engine.current?.destroy();
+      counter.destroy();
     };
   }, []);
 
@@ -296,6 +311,8 @@ export const ProjectDeck = ({
   const count = (i: number) => {
     return t('count', { current: i + 1, total: projects.length });
   };
+  const position = current + 1;
+  const outOf = t('count', { current: '', total: projects.length });
 
   const facts = (i: number) => {
     const { id, year, tags } = projects[i];
@@ -517,10 +534,14 @@ export const ProjectDeck = ({
           <div className="mb-3 flex items-center gap-2.5">
             {stepButtons('max-lg:hidden')}
             <p
-              key={current}
-              className="text-[15px] text-muted tabular-nums motion-safe:animate-swap lg:ml-3"
+              ref={counterRef}
+              className="text-[15px] text-muted tabular-nums lg:ml-3"
             >
-              {count(current)}
+              <span className="relative inline-block">
+                <span>{position}</span>
+                <span aria-hidden className="absolute inset-0" />
+              </span>
+              <span className="inline-block whitespace-pre">{outOf}</span>
             </p>
           </div>
           <div ref={panelsRef} className="grid items-start lg:items-end">
