@@ -236,7 +236,7 @@ export const TabBar = () => {
       play(i);
       if (href !== pathname) return;
       e.preventDefault();
-      document.querySelector('main')?.scrollTo({
+      scrollTo({
         top: 0,
         behavior: reducedMotion() ? 'auto' : 'smooth',
       });
@@ -262,7 +262,7 @@ export const TabBar = () => {
     <nav
       aria-label={t('label')}
       style={{ viewTransitionName: 'site-nav' }}
-      className="shrink-0 border-t border-fg/10 bg-bg sm:hidden"
+      className="fixed inset-x-0 bottom-0 z-10 border-t border-fg/10 bg-bg sm:hidden"
     >
       <div
         ref={bar}

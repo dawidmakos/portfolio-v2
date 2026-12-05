@@ -19,7 +19,7 @@ export default function ErrorPage({
   const t = useTranslations();
 
   return (
-    <section className="grid min-h-full place-items-center px-5 py-10 sm:px-8">
+    <section className="grid flex-1 place-items-center px-5 py-10 sm:px-8">
       <BrowserWindow url={<RequestedPath />} className="w-full max-w-160">
         <div className="px-7 py-10 sm:px-12 sm:py-14">
           <h1 className="font-display text-[clamp(44px,4.4vw,64px)] leading-[0.95] font-extrabold tracking-tight text-balance">

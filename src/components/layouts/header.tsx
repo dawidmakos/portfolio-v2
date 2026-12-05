@@ -10,7 +10,7 @@ export const Header = () => {
   return (
     <header
       style={{ viewTransitionName: 'site-header' }}
-      className="relative grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center px-4 py-2 sm:grid-cols-[1fr_auto_1fr] sm:px-6 sm:pt-3 sm:pb-2 lg:px-8 lg:pt-4"
+      className="fixed inset-x-0 top-0 z-10 grid grid-cols-[minmax(0,1fr)_auto] items-center bg-bg px-4 py-2 sm:grid-cols-[1fr_auto_1fr] sm:px-6 sm:pt-3 sm:pb-2 lg:px-8 lg:pt-4"
     >
       <div className="justify-self-start">
         <Logo />

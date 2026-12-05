@@ -14,7 +14,7 @@ export default function NotFound() {
 
   return (
     <PageTransition>
-      <section className="grid min-h-full place-items-center px-5 py-10 sm:px-8">
+      <section className="grid flex-1 place-items-center px-5 py-10 sm:px-8">
         <BrowserWindow
           url={<RequestedPath />}
           className="w-full max-w-160 motion-safe:animate-rise"
