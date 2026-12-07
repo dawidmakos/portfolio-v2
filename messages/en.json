@@ -156,7 +156,7 @@
   },
   "Contact": {
     "title": "Contact",
-    "intro": "Happy to talk about front-end roles. I'm based in the UK and work remotely or hybrid.",
+    "intro": "Write about a role, a project or just to say hi. I'm in the UK, open to remote or hybrid work.",
     "name": "Name",
     "email": "Email",
     "message": "Message",
@@ -169,7 +169,7 @@
       "tooLong": "Keep it to {max, number} characters."
     },
     "status": {
-      "sent": "Thanks! Your message is on its way, and I'll get back to you.",
+      "sent": "Thanks for writing, I'll get back to you soon.",
       "invalid": "Please check the form and try again.",
       "error": "Something went wrong. Please try again later."
     },
