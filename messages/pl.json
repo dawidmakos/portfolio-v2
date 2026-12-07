@@ -156,7 +156,7 @@
   },
   "Contact": {
     "title": "Kontakt",
-    "intro": "Chętnie porozmawiam o stanowiskach front-endowych. Mieszkam w Wielkiej Brytanii i pracuję zdalnie lub hybrydowo.",
+    "intro": "Napisz w sprawie pracy lub projektu albo po prostu się przywitaj. Mieszkam w Wielkiej Brytanii i jestem otwarty na pracę zdalną lub hybrydową.",
     "name": "Imię",
     "email": "E-mail",
     "message": "Wiadomość",
@@ -169,7 +169,7 @@
       "tooLong": "{max, plural, few {Maksymalnie # znaki.} other {Maksymalnie # znaków.}}"
     },
     "status": {
-      "sent": "Dzięki! Wiadomość jest już w drodze, wkrótce się odezwę.",
+      "sent": "Dzięki za wiadomość, wkrótce się odezwę.",
       "invalid": "Sprawdź formularz i spróbuj ponownie.",
       "error": "Coś poszło nie tak. Spróbuj ponownie później."
     },
