@@ -16,6 +16,17 @@ const monthIndex = (yearMonth: string) => {
   return year * 12 + month - 1;
 };
 
+const reveal = (el: HTMLElement | null, tab: HTMLElement | null) => {
+  if (!el || !tab) return;
+  const { offsetLeft, offsetWidth } = tab;
+  const { scrollLeft, clientWidth } = el;
+  const view = clientWidth - parseFloat(getComputedStyle(el).paddingRight);
+  el.scrollLeft = Math.min(
+    offsetLeft,
+    Math.max(scrollLeft, offsetLeft + offsetWidth - view),
+  );
+};
+
 const kindClasses: Record<Job['kind'], string> = {
   engineering:
     'bg-accent/15 text-fg ring-heading focus-visible:outline-cta aria-selected:bg-accent aria-selected:text-slate-950 dark:bg-accent/10 dark:text-accent dark:ring-heading/50',
@@ -37,7 +48,9 @@ export const CareerTimeline = ({ now }: { now: string }) => {
 
   useEffect(() => {
     const el = scroller.current;
-    if (el) el.scrollLeft = el.scrollWidth;
+    if (!el) return;
+    el.scrollLeft = el.scrollWidth;
+    reveal(el, el.querySelector<HTMLElement>('[aria-selected="true"]'));
   }, []);
 
   const nowIndex = monthIndex(now);
@@ -93,7 +106,9 @@ export const CareerTimeline = ({ now }: { now: string }) => {
 
   const select = (i: number) => {
     setSelected(i);
-    document.getElementById(tabId(i))?.focus();
+    const tab = document.getElementById(tabId(i));
+    tab?.focus();
+    reveal(scroller.current, tab);
   };
 
   const hover = (i: number) => {
@@ -102,18 +117,22 @@ export const CareerTimeline = ({ now }: { now: string }) => {
     };
   };
 
-  const onKeyDown = (e: KeyboardEvent) => {
-    const last = experience.length - 1;
-    const keys: Record<string, number> = {
-      ArrowRight: Math.min(selected + 1, last),
-      ArrowLeft: Math.max(selected - 1, 0),
-      Home: 0,
-      End: last,
+  const onKeyDown = (i: number) => {
+    return (e: KeyboardEvent) => {
+      const { key, altKey, ctrlKey, metaKey, shiftKey } = e;
+      if (altKey || ctrlKey || metaKey || shiftKey) return;
+      const last = experience.length - 1;
+      const keys: Record<string, number> = {
+        ArrowRight: Math.min(i + 1, last),
+        ArrowLeft: Math.max(i - 1, 0),
+        Home: 0,
+        End: last,
+      };
+      const next = keys[key];
+      if (next === undefined) return;
+      e.preventDefault();
+      select(next);
     };
-    const next = keys[e.key];
-    if (next === undefined) return;
-    e.preventDefault();
-    select(next);
   };
 
   return (
@@ -125,7 +144,6 @@ export const CareerTimeline = ({ now }: { now: string }) => {
         <div
           role="tablist"
           aria-label={t('experienceTitle')}
-          onKeyDown={onKeyDown}
           className="relative h-37.5 min-w-216 lg:min-w-0"
         >
           {years.map((year) => {
@@ -156,6 +174,7 @@ export const CareerTimeline = ({ now }: { now: string }) => {
                 aria-controls={panelId(i)}
                 tabIndex={tabIndex(i)}
                 onPointerMove={hover(i)}
+                onKeyDown={onKeyDown(i)}
                 onClick={() => setSelected(i)}
                 style={barStyle(i)}
                 className={`absolute top-8.5 grid h-19 content-center gap-0.5 overflow-hidden rounded-xl px-2.5 text-left ring-1 outline-2 outline-offset-1 outline-transparent transition-[outline-color,background-color,color,box-shadow] duration-300 ring-inset forced-colors:aria-selected:underline ${kindClasses[kind]}`}
