@@ -11,7 +11,7 @@ describe('Project deck', () => {
     return [Math.round(left - section.left), Math.round(top - section.top)];
   };
 
-  const drag = (dx: number) => {
+  const drag = (dx: number, hold = 0) => {
     return front().then(($card) => {
       const { left, top, width, height } = $card[0].getBoundingClientRect();
       const x = left + width / 2;
@@ -26,6 +26,7 @@ describe('Project deck', () => {
           clientX: x + (dx * i) / 5,
           clientY: y,
         });
+      if (hold) cy.wait(hold);
       cy.window().trigger('pointerup', { clientX: x + dx, clientY: y });
     });
   };
@@ -52,6 +53,12 @@ describe('Project deck', () => {
   it('springs back after a short drag and stays on the page', () => {
     drag(-50);
     cy.location('pathname').should('eq', '/projects');
+    title().should('have.text', 'damyco');
+  });
+
+  it('springs back when the window is held still before letting go', () => {
+    drag(-120, 300);
+    cy.wait(500);
     title().should('have.text', 'damyco');
   });
 
