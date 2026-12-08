@@ -31,7 +31,7 @@ const frame = (t: number) => {
     return;
   }
   const els = [...letters].filter((el) => {
-    return slots.has(el) && el.checkVisibility();
+    return slots.has(el) && el.getClientRects().length > 0;
   });
   const reach = innerWidth * 0.28;
   const breath = amplitude(t);
@@ -62,15 +62,16 @@ const frame = (t: number) => {
     const shift = REST - ns.reduce((sum, n) => sum + ks[n], 0) / ns.length;
     ns.forEach((n) => (ks[n] = Math.min(1, Math.max(0, ks[n] + shift))));
   });
-  const shape = ks.map(variation).join();
-  const still = !breath && shape === lastShape;
+  const poses = ks.map(variation);
+  const shape = poses.join();
+  const still = !breath && shape === lastShape && t >= tween.at + tween.dur;
   lastShape = shape;
   const live = els.map((el) => {
     const r = drawn.get(el)?.rect;
     return !r || (r.bottom >= 0 && r.top <= innerHeight);
   });
   els.forEach((el, n) => {
-    if (live[n]) el.style.fontVariationSettings = variation(ks[n]);
+    if (live[n]) el.style.fontVariationSettings = poses[n];
   });
   const rects = els.map((el) => el.getBoundingClientRect());
   const laid = els.map((el, n) => {
@@ -136,7 +137,7 @@ const storedPause = () => {
   }
 };
 
-let paused = storedPause();
+let paused = typeof window !== 'undefined' && storedPause();
 let resting = paused;
 let tween = { from: 0, to: 0, at: 0, dur: 1 };
 const restingListeners = new Set<() => void>();

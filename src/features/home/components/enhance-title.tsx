@@ -123,9 +123,11 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
       return;
     html.dataset.intro = 'run';
     let live = true;
+    let started = false;
     let timer: ReturnType<typeof setTimeout>;
     const advance = (n: number) => {
       if (!live) return;
+      started = true;
       setStep(n);
       if (n < BOOT.length) timer = setTimeout(() => advance(n + 1), BOOT[n].ms);
       else {
@@ -141,6 +143,11 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
     return () => {
       live = false;
       clearTimeout(timer);
+      if (started && !introSeen) {
+        introSeen = true;
+        html.dataset.intro = 'done';
+        setStep(BOOT.length);
+      }
     };
   }, []);
 
@@ -155,12 +162,16 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
     let frame = 0;
     const tick = () => {
       r += (target - r) * 0.14;
+      if (Math.abs(target - r) < 0.5) r = target;
       const { left, top } = box.getBoundingClientRect();
       box.style.setProperty('--lens-x', `calc(${pointer.x - left}px + 0.5em)`);
       box.style.setProperty('--lens-y', `calc(${pointer.y - top}px + 0.25em)`);
       box.style.setProperty('--lens-r', `${r.toFixed(1)}px`);
       box.toggleAttribute('data-lens', r > 0.5);
-      frame = !target && r < 0.5 ? 0 : requestAnimationFrame(tick);
+      frame = r === target ? 0 : requestAnimationFrame(tick);
+    };
+    const wake = () => {
+      if ((target || r) && !frame) frame = requestAnimationFrame(tick);
     };
     const move = ({ clientX, clientY }: PointerEvent) => {
       pointer = { x: clientX, y: clientY };
@@ -172,9 +183,12 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
         clientY > top - 40 &&
         clientY < bottom + 40;
       target = near ? Math.min(170, innerWidth * 0.14) : 0;
-      if (!frame) frame = requestAnimationFrame(tick);
+      wake();
     };
-    const leave = () => (target = 0);
+    const leave = () => {
+      target = 0;
+      wake();
+    };
     addEventListener('pointermove', move);
     addEventListener('pointerdown', move);
     document.documentElement.addEventListener('pointerleave', leave);
