@@ -163,7 +163,7 @@ export const ContactForm = () => {
   const sent = status === 'sent' && dismissed !== state;
 
   const formClasses = sent
-    ? 'motion-safe:animate-send motion-reduce:opacity-0'
+    ? 'invisible transition-[visibility] delay-750 motion-safe:animate-send motion-reduce:opacity-0'
     : dismissed
       ? 'motion-safe:animate-swap'
       : '';
