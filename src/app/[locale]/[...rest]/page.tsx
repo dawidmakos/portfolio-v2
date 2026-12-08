@@ -1,15 +1,11 @@
-import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
+
+export { generateMetadata } from '../not-found';
 
 type Props = PageProps<'/[locale]/[...rest]'>;
 
 export const generateStaticParams = () => [{ rest: ['404'] }];
-
-export const generateMetadata = async () => {
-  const t = await getTranslations('NotFound');
-  return { title: t('metaTitle') };
-};
 
 const Missing = async ({ params }: Props) => {
   await params;

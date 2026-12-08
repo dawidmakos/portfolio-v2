@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 import { PageTransition } from '@/components/layouts/page-transition';
 import { BrowserWindow } from '@/components/ui/browser-window';
 import {
@@ -8,6 +9,11 @@ import {
 } from '@/components/ui/link-button';
 import { RequestedPath } from '@/components/ui/requested-path';
 import { Link } from '@/i18n/navigation';
+
+export const generateMetadata = async () => {
+  const t = await getTranslations('NotFound');
+  return { title: t('metaTitle') };
+};
 
 export default function NotFound() {
   const t = useTranslations();
