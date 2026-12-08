@@ -6,13 +6,15 @@ import {
   LinkButton,
   linkClasses,
   linkLabelClasses,
+  titleClasses,
 } from '@/components/ui/link-button';
 import { RequestedPath } from '@/components/ui/requested-path';
 import { Link } from '@/i18n/navigation';
+import { siteName } from '@/site';
 
 export const generateMetadata = async () => {
   const t = await getTranslations('NotFound');
-  return { title: t('metaTitle') };
+  return { title: `${t('title')} | ${siteName}` };
 };
 
 export default function NotFound() {
@@ -26,7 +28,7 @@ export default function NotFound() {
           className="w-full max-w-160 motion-safe:animate-rise"
         >
           <div className="px-7 py-10 sm:px-12 sm:py-14">
-            <h1 className="font-display text-[clamp(44px,4.4vw,64px)] leading-[0.95] font-extrabold tracking-tight text-balance">
+            <h1 className={`${titleClasses} text-balance`}>
               {t('NotFound.title')}
             </h1>
             <p className="mt-4 text-lg text-pretty text-muted">
@@ -36,7 +38,7 @@ export default function NotFound() {
               <LinkButton href="/">{t('NotFound.cta')}</LinkButton>
               <Link
                 href="/projects"
-                transitionTypes={['nav-forward']}
+                transitionTypes={['nav']}
                 className={`${linkClasses} text-lg`}
               >
                 <span className={linkLabelClasses}>{t('Nav.projects')}</span>

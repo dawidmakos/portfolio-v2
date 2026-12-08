@@ -3,11 +3,16 @@ import Image from 'next/image';
 import { ViewTransition } from 'react';
 import { BrowserWindow } from '@/components/ui/browser-window';
 import { ExternalLink } from '@/components/ui/external-link';
-import { linkClasses, linkLabelClasses } from '@/components/ui/link-button';
+import {
+  linkClasses,
+  linkLabelClasses,
+  nudgeClasses,
+} from '@/components/ui/link-button';
 import { Tags } from '@/components/ui/tags';
 import { Link } from '@/i18n/navigation';
 import {
   displayUrl,
+  morph,
   type Project,
   screenshots,
   screenshotSizes,
@@ -25,6 +30,7 @@ const frameClasses =
 export const CaseStudy = ({ project }: { project: Project }) => {
   const t = useTranslations('Projects');
   const { id, year, tags, url, app } = project;
+  const title = t(`items.${id}.title`);
   const demoLink = url && (
     <ExternalLink href={url} button className="mt-9">
       {t('demo')}
@@ -33,7 +39,7 @@ export const CaseStudy = ({ project }: { project: Project }) => {
   const address = url && (
     <ExternalLink href={url}>{displayUrl(url)}</ExternalLink>
   );
-  const alt = t('screenshotAlt', { title: t(`items.${id}.title`) });
+  const alt = t('screenshotAlt', { title });
   const shot = (fit: string) => {
     return screenshots(project).map(({ src, theme, loading }) => {
       return (
@@ -55,11 +61,7 @@ export const CaseStudy = ({ project }: { project: Project }) => {
       {shot('object-contain')}
     </div>
   ) : (
-    <BrowserWindow
-      url={address}
-      title={t(`items.${id}.title`)}
-      className={frameClasses}
-    >
+    <BrowserWindow url={address} title={title} className={frameClasses}>
       <div className="relative aspect-16/11 bg-fg/6">
         {shot('object-cover object-top')}
       </div>
@@ -70,13 +72,13 @@ export const CaseStudy = ({ project }: { project: Project }) => {
     <article className="mx-auto w-full max-w-384 px-5 py-6 sm:px-8 sm:py-10 lg:px-[3vw]">
       <Link
         href="/projects"
-        transitionTypes={['nav-back']}
+        transitionTypes={['nav']}
         className={`${linkClasses} text-sm text-muted transition-colors hover:text-fg`}
       >
         <svg
           aria-hidden
           viewBox="0 0 16 16"
-          className="relative right-0 size-3.5 shrink-0 transition-[right] duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover/link:right-1 group-focus-visible/link:right-1 motion-reduce:transition-none"
+          className={`size-3.5 shrink-0 ${nudgeClasses} group-hover/link:-translate-x-1 group-focus-visible/link:-translate-x-1`}
           fill="none"
           stroke="currentColor"
           strokeWidth="1.75"
@@ -90,7 +92,7 @@ export const CaseStudy = ({ project }: { project: Project }) => {
       <header className="mt-8 grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[4vw]">
         <div className="motion-safe:animate-rise">
           <h1 className="font-display text-[clamp(44px,4.6vw,72px)] leading-[0.95] font-extrabold tracking-tight">
-            {t(`items.${id}.title`)}
+            {title}
           </h1>
           <p className="mt-3 text-xl text-muted">{t(`items.${id}.subtitle`)}</p>
           <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-5">
@@ -111,15 +113,7 @@ export const CaseStudy = ({ project }: { project: Project }) => {
           </dl>
           {demoLink}
         </div>
-        <ViewTransition
-          name={`project-${id}`}
-          share={{
-            'nav-forward': 'morph',
-            'nav-back': 'morph',
-            default: 'none',
-          }}
-          default="none"
-        >
+        <ViewTransition name={`project-${id}`} share={morph} default="none">
           {frame}
         </ViewTransition>
       </header>

@@ -262,8 +262,7 @@
   "NotFound": {
     "title": "Nie znaleziono strony",
     "text": "Nie mogę znaleźć tej strony. Wróćmy na właściwe tory.",
-    "cta": "Wróć na stronę główną",
-    "metaTitle": "Nie znaleziono strony | Dawid Makos"
+    "cta": "Wróć na stronę główną"
   },
   "Error": {
     "title": "Coś poszło nie tak",

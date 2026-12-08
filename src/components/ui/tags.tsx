@@ -1,12 +1,6 @@
-export const Tags = ({
-  tags,
-  className = '',
-}: {
-  tags: readonly string[];
-  className?: string;
-}) => {
+export const Tags = ({ tags }: { tags: readonly string[] }) => {
   return (
-    <ul className={`flex flex-wrap gap-2 ${className}`}>
+    <ul className="flex flex-wrap gap-2">
       {tags.map((tag) => {
         return (
           <li

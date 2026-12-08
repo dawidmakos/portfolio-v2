@@ -19,10 +19,9 @@ const setTheme = (dark: boolean) => {
   } catch {}
 };
 
-const switchTheme = (dark: boolean, from: HTMLElement | null) => {
+const switchTheme = (dark: boolean, from: HTMLElement) => {
   if (
     !document.startViewTransition ||
-    !from ||
     matchMedia('(prefers-reduced-motion: reduce)').matches
   )
     return setTheme(dark);
@@ -34,8 +33,10 @@ const switchTheme = (dark: boolean, from: HTMLElement | null) => {
     Math.max(y, innerHeight - y),
   );
   root().classList.add('theme-vt');
-  const transition = document.startViewTransition(() => setTheme(dark));
-  transition.ready.then(() => {
+  const { ready, finished } = document.startViewTransition(() => {
+    setTheme(dark);
+  });
+  ready.then(() => {
     root().animate(
       {
         clipPath: [
@@ -50,14 +51,14 @@ const switchTheme = (dark: boolean, from: HTMLElement | null) => {
       },
     );
   });
-  transition.finished.finally(() => root().classList.remove('theme-vt'));
+  finished.finally(() => root().classList.remove('theme-vt'));
 };
 
 export const ThemeToggle = () => {
   const t = useTranslations('Header');
-  const toggle = useRef<HTMLButtonElement>(null);
+  const toggle = useRef<HTMLElement>(null);
   const dark = useSyncExternalStore(subscribe, isDark, () => true);
-  const onCheckedChange = (next: boolean) => switchTheme(next, toggle.current);
+  const onCheckedChange = (next: boolean) => switchTheme(next, toggle.current!);
 
   return (
     <Switch.Root

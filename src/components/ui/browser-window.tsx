@@ -10,7 +10,7 @@ export const BrowserWindow = ({
   url,
   title,
   className = '',
-  bare = false,
+  bare,
   children,
 }: BrowserWindowProps) => {
   const label = url ? (

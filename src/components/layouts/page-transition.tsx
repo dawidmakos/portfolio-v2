@@ -1,14 +1,10 @@
 import { ViewTransition } from 'react';
 
-const direction = {
-  'nav-forward': 'nav-forward',
-  'nav-back': 'nav-back',
-  default: 'none',
-};
+const crossfade = { nav: 'nav', default: 'none' };
 
 export const PageTransition = ({ children }: { children: React.ReactNode }) => {
   return (
-    <ViewTransition enter={direction} exit={direction} default="none">
+    <ViewTransition enter={crossfade} exit={crossfade} default="none">
       {children}
     </ViewTransition>
   );

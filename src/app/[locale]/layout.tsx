@@ -1,4 +1,5 @@
 import { Analytics } from '@vercel/analytics/next';
+import type { Metadata } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { Anybody, Jost } from 'next/font/google';
@@ -27,10 +28,10 @@ export const generateStaticParams = () => {
   return routing.locales.map((locale) => ({ locale }));
 };
 
-export const generateMetadata = async () => {
+export const generateMetadata = async (): Promise<Metadata> => {
   const t = await getTranslations('Metadata');
   return {
-    metadataBase: new URL(siteUrl),
+    metadataBase: siteUrl,
     title: t('title'),
     description: t('description'),
     twitter: { card: 'summary_large_image' },
@@ -45,7 +46,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} className={htmlClasses} suppressHydrationWarning>
-      <body className="bg-bg font-sans text-fg">
+      <body className="bg-bg text-fg">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <NextIntlClientProvider>

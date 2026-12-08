@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { ExternalLink } from '@/components/ui/external-link';
-import { LinkButton } from '@/components/ui/link-button';
+import { LinkButton, titleClasses } from '@/components/ui/link-button';
 import { StrokeIcon } from '@/components/ui/stroke-icon';
 import { clearance, currently, education, photo, socials } from '../about';
 import { currentMonth } from '../current-month';
@@ -38,9 +38,7 @@ export const About = () => {
     <div className="mx-auto w-full max-w-384 px-5 pt-10 pb-20 sm:px-8 sm:pt-14 lg:px-[3vw]">
       <div className="grid gap-10 motion-safe:animate-rise lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[5vw]">
         <div>
-          <h1 className="font-display text-[clamp(44px,4.4vw,64px)] leading-[0.95] font-extrabold tracking-tight">
-            {t('title')}
-          </h1>
+          <h1 className={titleClasses}>{t('title')}</h1>
           <div className="mt-9 flex items-center gap-5">
             <Image
               src={photo}
@@ -114,7 +112,8 @@ export const About = () => {
       </section>
 
       <section className="mt-24 sm:mt-28">
-        <Toolkit heading={<h2 className={h2Classes}>{t('toolkitTitle')}</h2>} />
+        <h2 className={h2Classes}>{t('toolkitTitle')}</h2>
+        <Toolkit />
       </section>
 
       <section className="mt-24 grid gap-5 sm:mt-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[5vw]">
