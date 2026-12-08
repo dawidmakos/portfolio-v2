@@ -32,6 +32,7 @@ export const parseMessage = (formData: FormData) => {
 
   const valid =
     !fieldError('name', name) &&
+    !/[\r\n]/.test(name) &&
     !fieldError('email', email) &&
     !fieldError('message', message);
 
