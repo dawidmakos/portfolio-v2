@@ -60,16 +60,16 @@ let introSeen = false;
 const pauseClasses =
   'invisible absolute right-4 bottom-4 grid size-10 place-items-center rounded-full text-muted opacity-0 transition-[opacity,visibility,background-color,color] duration-300 peer-data-booted:visible peer-data-booted:opacity-100 in-data-[intro=off]:visible in-data-[intro=off]:opacity-100 hover:bg-accent/15 hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta motion-reduce:hidden sm:right-6 sm:bottom-6 lg:right-8 lg:bottom-8';
 
-const drawIn =
-  '[stroke-dasharray:1] transition-[stroke-dashoffset] delay-130 duration-280 ease-[cubic-bezier(.16,1,.3,1)]';
-const drawOut =
+const drawInClasses =
+  '[stroke-dasharray:1] transition-[stroke-dashoffset] delay-130 duration-280 ease-out-expo';
+const drawOutClasses =
   '[stroke-dasharray:1] [stroke-dashoffset:1] transition-[stroke-dashoffset] duration-150 ease-in';
 
 export const PauseTitle = ({ label }: { label: string }) => {
   const ref = useRef<HTMLButtonElement>(null);
   const resting = useKineticResting();
-  const pauseStroke = resting ? drawOut : drawIn;
-  const playStroke = resting ? drawIn : drawOut;
+  const pauseStrokeClasses = resting ? drawOutClasses : drawInClasses;
+  const playStrokeClasses = resting ? drawInClasses : drawOutClasses;
 
   useEffect(() => meterBreath(ref.current!), []);
 
@@ -100,11 +100,23 @@ export const PauseTitle = ({ label }: { label: string }) => {
         >
           {pauseIcon.map((d) => {
             return (
-              <path key={d} d={d} pathLength={1} className={pauseStroke} />
+              <path
+                key={d}
+                d={d}
+                pathLength={1}
+                className={pauseStrokeClasses}
+              />
             );
           })}
           {playIcon.map((d) => {
-            return <path key={d} d={d} pathLength={1} className={playStroke} />;
+            return (
+              <path
+                key={d}
+                d={d}
+                pathLength={1}
+                className={playStrokeClasses}
+              />
+            );
           })}
         </g>
       </svg>
@@ -152,6 +164,7 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
   }, []);
 
   useEffect(() => {
+    const html = document.documentElement;
     const box = ref.current;
     const text = box?.querySelector('h1 [aria-hidden]');
     if (!box || !text || matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -177,7 +190,7 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
       pointer = { x: clientX, y: clientY };
       const { left, right, top, bottom } = text.getBoundingClientRect();
       const near =
-        document.documentElement.dataset.intro !== 'run' &&
+        html.dataset.intro !== 'run' &&
         clientX > left - 40 &&
         clientX < right + 40 &&
         clientY > top - 40 &&
@@ -191,12 +204,12 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
     };
     addEventListener('pointermove', move);
     addEventListener('pointerdown', move);
-    document.documentElement.addEventListener('pointerleave', leave);
+    html.addEventListener('pointerleave', leave);
     return () => {
       cancelAnimationFrame(frame);
       removeEventListener('pointermove', move);
       removeEventListener('pointerdown', move);
-      document.documentElement.removeEventListener('pointerleave', leave);
+      html.removeEventListener('pointerleave', leave);
     };
   }, []);
 
