@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { flushSync } from 'react-dom';
 import { mailIcon } from '@/components/ui/stroke-icon';
 import { Link, useRouter } from '@/i18n/navigation';
 import { NAV_ITEMS, useNav } from './nav-links';
@@ -138,7 +139,7 @@ const glideClasses =
 export const TabBar = () => {
   const t = useTranslations('Nav');
   const router = useRouter();
-  const { pathname, current, transitionTypes } = useNav();
+  const { pathname, current, transitionTypes, ariaCurrent } = useNav();
   const bar = useRef<HTMLDivElement>(null);
   const pill = useRef<HTMLSpanElement>(null);
   const strip = useRef<HTMLDivElement>(null);
@@ -194,11 +195,12 @@ export const TabBar = () => {
         setPressed(undefined);
       }
       const { centre, over: next } = dragTarget(clientX - left, width);
+      if (next !== over) {
+        navigator.vibrate?.(TICK_MS);
+        over = next;
+        flushSync(() => setPicked(next));
+      }
       glideTo(`${centre - PILL_HALF}px`, `${PILL_HALF - centre}px`);
-      if (next === over) return;
-      navigator.vibrate?.(TICK_MS);
-      over = next;
-      setPicked(next);
     };
 
     const end = ({ pointerId: id, type }: PointerEvent) => {
@@ -243,9 +245,6 @@ export const TabBar = () => {
     };
   };
 
-  const ariaCurrent = (href: string) => {
-    return href === pathname ? 'page' : undefined;
-  };
   const tabClasses = (i: number) => {
     return i === shown
       ? 'text-fg forced-colors:underline'
@@ -277,7 +276,7 @@ export const TabBar = () => {
                 <Link
                   href={href}
                   draggable={false}
-                  aria-current={ariaCurrent(href)}
+                  aria-current={ariaCurrent(href, i)}
                   transitionTypes={transitionTypes(href, i)}
                   onClick={onTabClick(i, href)}
                   className={`flex h-16 flex-col items-center pt-2 text-xs font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cta ${tabClasses(i)}`}
