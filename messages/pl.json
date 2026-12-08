@@ -33,7 +33,7 @@
     "solutionTitle": "Co zbudowałem",
     "items": {
       "ecommerce": {
-        "title": "Platforma e-commerce",
+        "title": "Platforma e-\u2060commerce",
         "subtitle": "Sign In App",
         "description": "W pełni dostępny proces logowania i zakupu dla platformy e-commerce. Obsługuje złożoną walidację formularzy z czytelnymi komunikatami, na bieżąco aktualizuje podsumowanie zamówienia i prowadzi użytkownika przez wieloetapowy zakup. Integracja z operatorem płatności i naszym back-endem zapewnia bezpieczne płatności, tworzenie zamówień i aktualizację ich statusów. Mikrointerakcje, takie jak cyfry przewijające się w licznikach czy rozbłysk przy zaznaczeniu pola wyboru, sprawiają, że każdy krok żywo reaguje na działania użytkownika.",
         "challenge": "Zakup subskrypcji składał się z kilku kroków: wyboru planu, jego konfiguracji i płatności. Na każdym z nich użytkownik musiał jasno widzieć, co poszło nie tak i co zrobić dalej, a całość miała działać równie dobrze z klawiaturą, jak i z czytnikiem ekranu.",
