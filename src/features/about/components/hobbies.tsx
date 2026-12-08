@@ -118,13 +118,23 @@ export const Hobbies = () => {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onTap = ({ target, pointerType }: globalThis.PointerEvent) => {
+      if (pointerType !== 'mouse' && !triggerOf(target!)) setOpen(false);
+    };
     addEventListener('keydown', onKey);
-    return () => removeEventListener('keydown', onKey);
+    addEventListener('pointerup', onTap);
+    return () => {
+      removeEventListener('keydown', onKey);
+      removeEventListener('pointerup', onTap);
+    };
   }, [open]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const pending = timer;
-    return () => clearTimeout(pending.current);
+    return () => {
+      clearTimeout(pending.current);
+      setOpen(false);
+    };
   }, []);
 
   const isOpen = (hobby: Hobby) => open && shown === hobby;
@@ -190,7 +200,8 @@ export const Hobbies = () => {
     show(el.dataset.hobby as Hobby, el, 0, true);
   };
   const onBlur = ({ target }: FocusEvent) => {
-    if (triggerOf(target)) hide();
+    const hovered = card.current?.matches(':hover');
+    if (triggerOf(target) && (keyboardOpen() || !hovered)) hide();
   };
   const onClick = ({ target }: MouseEvent) => {
     const el = triggerOf(target);
