@@ -1,9 +1,8 @@
 const SVG = 'http://www.w3.org/2000/svg';
-const WIDE = 900;
+const WIDE = 56.25;
 const PAD = 18;
 const EDGE =
   'fill-none stroke-fg [stroke-opacity:.15] transition-[stroke-opacity,stroke] duration-350 data-dim:[stroke-opacity:.05] data-on:stroke-fg dark:data-on:stroke-accent data-on:[stroke-opacity:.9] data-on:stroke-[1.5]';
-const HUB_EDGE = `${EDGE} [stroke-opacity:.2]`;
 
 type Kind = 'root' | 'hub' | 'tool';
 type GraphNode = {
@@ -77,10 +76,9 @@ export const createToolkitGraph = (stage: HTMLElement, svg: SVGSVGElement) => {
   const nodes = [root, ...hubs, ...tools];
   const edges: Edge[] = [...hubs, ...tools].map((b) => {
     const path = document.createElementNS(SVG, 'path');
-    const hub = b.kind === 'hub';
-    path.setAttribute('class', hub ? HUB_EDGE : EDGE);
+    path.setAttribute('class', EDGE);
     svg.append(path);
-    return { a: b.parent!, b, hub, path, rest: 0 };
+    return { a: b.parent!, b, hub: b.kind === 'hub', path, rest: 0 };
   });
   const edgeTo = new Map(edges.map((e) => [e.b, e]));
 
@@ -346,7 +344,8 @@ export const createToolkitGraph = (stage: HTMLElement, svg: SVGSVGElement) => {
     }
     width = stage.clientWidth;
     lastWidth = width;
-    wide = width >= WIDE;
+    const { fontSize } = getComputedStyle(document.documentElement);
+    wide = width >= WIDE * parseFloat(fontSize);
     const flowHeight = stage.clientHeight;
     for (const n of nodes) {
       const { offsetWidth, offsetHeight, offsetLeft, offsetTop } = n.el;
@@ -481,6 +480,7 @@ export const createToolkitGraph = (stage: HTMLElement, svg: SVGSVGElement) => {
   };
   for (const n of nodes) {
     const { el } = n;
+    const group = n.kind === 'hub' ? [n, ...n.children] : [n];
     listen(el, 'pointerenter', () => {
       if (ready && !drag) setHot(n);
     });
@@ -514,7 +514,7 @@ export const createToolkitGraph = (stage: HTMLElement, svg: SVGSVGElement) => {
       pvy = pvy * 0.4 + ((y - lastY) / dt) * 16 * 0.6;
       const dx = x + grabX - n.x;
       const dy = y + grabY - n.y;
-      for (const m of n.kind === 'hub' ? [n, ...n.children] : [n]) {
+      for (const m of group) {
         m.x += dx;
         m.y += dy;
       }
@@ -529,10 +529,12 @@ export const createToolkitGraph = (stage: HTMLElement, svg: SVGSVGElement) => {
       n.fixed = false;
       el.removeAttribute('data-drag');
       if (reduced) {
-        n.x = n.hx;
-        n.y = n.hy;
+        for (const m of group) {
+          m.x = m.hx;
+          m.y = m.hy;
+        }
       } else if (performance.now() - lastT < 80) {
-        for (const m of n.kind === 'hub' ? [n, ...n.children] : [n]) {
+        for (const m of group) {
           m.vx = pvx;
           m.vy = pvy;
         }
