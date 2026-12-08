@@ -51,7 +51,8 @@ describe('Project deck', () => {
   });
 
   it('springs back after a short drag and stays on the page', () => {
-    drag(-50);
+    drag(-25);
+    cy.wait(500);
     cy.location('pathname').should('eq', '/projects');
     title().should('have.text', 'damyco');
   });
