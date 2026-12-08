@@ -70,6 +70,8 @@ const createDeck = (
     c: Card;
     x0: number;
     y0: number;
+    startX: number;
+    startY: number;
     samples: [number, number][];
   } | null = null;
 
@@ -175,6 +177,8 @@ const createDeck = (
       c,
       x0: clientX - c.s.x,
       y0: clientY - c.s.y,
+      startX: clientX,
+      startY: clientY,
       samples: [[timeStamp, clientX]],
     };
     kick();
@@ -182,34 +186,36 @@ const createDeck = (
 
   const move = ({ clientX, clientY, timeStamp }: PointerEvent) => {
     if (!drag) return;
-    const { c, samples, x0, y0 } = drag;
+    const { c, samples, x0, y0, startX, startY } = drag;
     c.s = {
       ...c.s,
       x: clientX - x0,
       y: (clientY - y0) * 0.35,
       r: (clientX - x0) * 0.035,
     };
-    if (Math.abs(c.s.x) > 4) dragged = true;
+    if (Math.hypot(clientX - startX, clientY - startY) > 4) dragged = true;
     samples.push([timeStamp, clientX]);
     if (samples.length > 5) samples.shift();
     if (still) paint(c);
   };
 
-  const up = () => {
+  const up = ({ timeStamp }: PointerEvent) => {
     if (!drag) return;
     const { c, samples } = drag;
     drag = null;
     c.held = false;
     const [t0, x0] = samples[0];
     const [t1, x1] = samples[samples.length - 1];
-    const vx = (x1 - x0) / Math.max(1, t1 - t0);
+    const vx = timeStamp - t1 > 100 ? 0 : (x1 - x0) / Math.max(1, t1 - t0);
     const { x } = c.s;
     c.v = { ...c.v, x: vx * 1000, r: vx * 30 };
     const far = Math.abs(x) > THROW;
     const flicked = Math.abs(vx) > 0.6 && Math.abs(x) > 30;
     const dir = far ? x : vx;
-    if (!far && !flicked) restack();
-    else if (dir < 0) next();
+    if (!far && !flicked) {
+      c.t = slot(order.indexOf(c));
+      kick();
+    } else if (dir < 0) next();
     else prev();
   };
 
@@ -371,7 +377,7 @@ export const ProjectDeck = ({
   };
   const shadeStyle = (i: number) => ({ opacity: slot(i).d });
   const onCardClick = (e: MouseEvent) => {
-    if (engine.current?.wasDragged()) e.preventDefault();
+    if (e.detail && engine.current?.wasDragged()) e.preventDefault();
   };
 
   const shot = (i: number) => {
@@ -497,31 +503,27 @@ export const ProjectDeck = ({
           <div className="mx-auto mt-7 max-w-160 short:max-w-120">
             <div className="flex items-center gap-2.5">
               {stepButtons('lg:hidden')}
-              <div
+              <Tabs.List
                 ref={stripRef}
-                className="ml-3 min-w-0 flex-1 scrollbar-none overflow-x-auto mask-[linear-gradient(to_right,#000_calc(100%-4rem),transparent)] pr-16 lg:ml-0"
+                aria-label={t('title')}
+                className="relative ml-3 flex flex-1 scroll-pr-16 scrollbar-none gap-6 overflow-x-auto mask-[linear-gradient(to_right,#000_calc(100%-4rem),transparent)] py-1 pr-16 lg:ml-0"
               >
-                <Tabs.List
-                  aria-label={t('title')}
-                  className="relative flex w-max gap-6 py-1"
-                >
-                  {projects.map(({ id, year }) => {
-                    return (
-                      <Tabs.Tab
-                        key={id}
-                        value={id}
-                        className="rounded-sm pb-1.5 text-left text-[15px] whitespace-nowrap text-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta aria-selected:text-fg forced-colors:aria-selected:underline"
-                      >
-                        <span className="block text-[13px] text-muted tabular-nums">
-                          {year}
-                        </span>
-                        {t(`items.${id}.title`)}
-                      </Tabs.Tab>
-                    );
-                  })}
-                  <Tabs.Indicator className="absolute bottom-1 left-0 h-0.5 w-(--active-tab-width) translate-x-(--active-tab-left) bg-fg transition-[translate,width] duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none" />
-                </Tabs.List>
-              </div>
+                {projects.map(({ id, year }) => {
+                  return (
+                    <Tabs.Tab
+                      key={id}
+                      value={id}
+                      className="rounded-sm pb-1.5 text-left text-[15px] whitespace-nowrap text-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta aria-selected:text-fg forced-colors:aria-selected:underline"
+                    >
+                      <span className="block text-[13px] text-muted tabular-nums">
+                        {year}
+                      </span>
+                      {t(`items.${id}.title`)}
+                    </Tabs.Tab>
+                  );
+                })}
+                <Tabs.Indicator className="absolute bottom-1 left-0 h-0.5 w-(--active-tab-width) translate-x-(--active-tab-left) bg-fg transition-[translate,width] duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none" />
+              </Tabs.List>
             </div>
             <p className="mt-3 text-sm text-muted">{t('dragHint')}</p>
           </div>
@@ -535,11 +537,12 @@ export const ProjectDeck = ({
             {stepButtons('max-lg:hidden')}
             <p
               ref={counterRef}
+              aria-hidden
               className="text-[15px] text-muted tabular-nums lg:ml-3"
             >
               <span className="relative inline-block">
                 <span>{position}</span>
-                <span aria-hidden className="absolute inset-0" />
+                <span className="absolute inset-0" />
               </span>
               <span className="inline-block whitespace-pre">{outOf}</span>
             </p>
