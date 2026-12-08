@@ -5,7 +5,6 @@ import { sendMessage } from './send-message.ts';
 process.env.RESEND_API_KEY = 're_test';
 process.env.CONTACT_TO = 'me@example.com';
 
-const idle = { status: 'idle' as const };
 const fields = { name: 'Ada', email: 'ada@example.com', message: 'Hi!' };
 
 const form = (overrides: Record<string, string> = {}) => {
@@ -25,35 +24,33 @@ afterEach(() => mock.restoreAll());
 
 test('emails the message to me, with replies going to the visitor', async () => {
   const fetch = resend();
-  assert.deepEqual(await sendMessage(idle, form()), { status: 'sent' });
-  const email = JSON.parse(fetch.mock.calls[0].arguments[1]?.body as string);
-  assert.equal(email.to, 'me@example.com');
-  assert.equal(email.reply_to, 'ada@example.com');
-  assert.equal(email.text, 'Hi!');
+  const status = await sendMessage(form());
+  assert.equal(status, 'sent');
+  const { to, reply_to, text } = JSON.parse(
+    fetch.mock.calls[0].arguments[1]?.body as string,
+  );
+  assert.equal(to, 'me@example.com');
+  assert.equal(reply_to, 'ada@example.com');
+  assert.equal(text, 'Hi!');
 });
 
 test('tells a bot it worked without sending anything', async () => {
   const fetch = resend();
-  assert.deepEqual(await sendMessage(idle, form({ company: 'Acme' })), {
-    status: 'sent',
-  });
+  const status = await sendMessage(form({ company: 'Acme' }));
+  assert.equal(status, 'sent');
   assert.equal(fetch.mock.callCount(), 0);
 });
 
-test('hands invalid input back without sending it', async () => {
+test('rejects invalid input without sending it', async () => {
   const fetch = resend();
-  assert.deepEqual(await sendMessage(idle, form({ email: 'ada@' })), {
-    status: 'invalid',
-    fields: { ...fields, email: 'ada@' },
-  });
+  const status = await sendMessage(form({ email: 'ada@' }));
+  assert.equal(status, 'invalid');
   assert.equal(fetch.mock.callCount(), 0);
 });
 
-test('keeps the message for a retry when Resend refuses it', async () => {
+test('reports an error when Resend refuses the message', async () => {
   mock.method(console, 'error', () => {});
   resend(429, { name: 'rate_limit_exceeded', message: 'Too many requests' });
-  assert.deepEqual(await sendMessage(idle, form()), {
-    status: 'error',
-    fields,
-  });
+  const status = await sendMessage(form());
+  assert.equal(status, 'error');
 });
