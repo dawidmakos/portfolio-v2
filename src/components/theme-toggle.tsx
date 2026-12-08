@@ -67,7 +67,7 @@ export const ThemeToggle = () => {
       aria-label={t('darkMode')}
       className="group relative flex h-8 w-14 shrink-0 items-center rounded-full border-2 border-heading p-0.5 transition-colors duration-300 before:absolute before:inset-x-0 before:-inset-y-2 hover:bg-accent/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta lg:h-9 lg:w-16"
     >
-      <Switch.Thumb className="grid size-6 place-items-center rounded-full bg-heading text-bg transition-transform duration-300 ease-out group-hover:translate-x-1 lg:size-7 dark:translate-x-6 dark:group-hover:translate-x-5 lg:dark:translate-x-7 lg:dark:group-hover:translate-x-6">
+      <Switch.Thumb className="grid size-6 place-items-center rounded-full bg-heading text-bg transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none lg:size-7 dark:translate-x-6 dark:group-hover:translate-x-5 lg:dark:translate-x-7 lg:dark:group-hover:translate-x-6">
         <svg
           viewBox="0 0 24 24"
           className="size-4 lg:size-5 dark:hidden"

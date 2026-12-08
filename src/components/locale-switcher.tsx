@@ -26,7 +26,7 @@ export const LocaleSwitcher = () => {
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner sideOffset={8} align="center">
-          <Menu.Popup className="min-w-36 origin-(--transform-origin) rounded-xl border border-fg/10 bg-bg p-1 text-fg shadow-xl transition-[transform,opacity] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
+          <Menu.Popup className="min-w-36 origin-(--transform-origin) rounded-xl border border-fg/10 bg-bg p-1 text-fg shadow-xl transition-[transform,opacity] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none">
             {routing.locales.map((l) => {
               return (
                 <Menu.LinkItem

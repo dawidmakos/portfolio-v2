@@ -14,7 +14,7 @@ export const BrowserWindow = ({
   children,
 }: BrowserWindowProps) => {
   const label = url ? (
-    <span className="max-w-[60vw] truncate rounded-lg bg-fg/6 px-3.5 py-1 text-[13px] text-muted">
+    <span className="max-w-[60vw] min-w-0 overflow-x-clip rounded-lg bg-fg/6 px-3.5 py-1 text-[13px] text-ellipsis whitespace-nowrap text-muted">
       {url}
     </span>
   ) : (
