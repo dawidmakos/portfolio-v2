@@ -77,9 +77,8 @@ describe('Home on short screens', () => {
       cy.visit('/');
       cy.get('main h1').parent().should('have.attr', 'data-booted');
       cy.document().should(({ documentElement }) => {
-        expect(documentElement.scrollHeight).to.be.at.most(
-          documentElement.clientHeight,
-        );
+        const { scrollHeight, clientHeight } = documentElement;
+        expect(scrollHeight).to.be.at.most(clientHeight);
       });
       cy.contains('main a', 'Projects').should(($pill) => {
         const main = Cypress.$('main')[0].getBoundingClientRect();

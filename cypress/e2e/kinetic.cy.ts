@@ -1,5 +1,3 @@
-// Letters widen under the cursor; words must keep their width so big titles never re-wrap mid-hover.
-// Measure only once the display font has loaded; the fallback font wraps differently.
 const fontsReady = () => {
   return cy.document().its('fonts.status').should('eq', 'loaded');
 };
@@ -20,6 +18,12 @@ const sweep = (selector: string, w: number) => {
         });
       }
     });
+};
+
+const leave = () => {
+  return cy.document().then((doc) => {
+    doc.documentElement.dispatchEvent(new PointerEvent('pointerleave'));
+  });
 };
 
 describe('Kinetic titles do not re-wrap while the cursor sweeps over them', () => {
@@ -43,7 +47,7 @@ describe('Hero headline', () => {
     fontsReady();
     cy.wait(1200); // let the entrance animation finish before measuring
     cy.get('main h1').then(($h1) => {
-      const row = Cypress.$($h1[0].parentElement!.nextElementSibling!);
+      const row = $h1.parent().next();
       const { top: rowTop } = row[0].getBoundingClientRect();
       const { top, height } = $h1[0].getBoundingClientRect();
       for (let x = 10; x < 1700; x += 1700 / 8) {
@@ -109,11 +113,6 @@ describe('Hero headline pause', () => {
       expect(poses.size === 1).to.eq(expected);
     });
   };
-  const leave = () => {
-    return cy.document().then((doc) => {
-      doc.documentElement.dispatchEvent(new PointerEvent('pointerleave'));
-    });
-  };
   const pressed = (value: string, timeout = 4000) => {
     return cy
       .get('main button[aria-pressed]', { timeout })
@@ -172,9 +171,7 @@ describe('Hero headline on touch', () => {
         clientY: top + height / 2,
       });
       cy.wrap($h1).parent().should('have.attr', 'data-lens');
-      cy.document().then((doc) => {
-        doc.documentElement.dispatchEvent(new PointerEvent('pointerleave'));
-      });
+      leave();
       cy.wrap($h1).parent().should('not.have.attr', 'data-lens');
     });
   });
