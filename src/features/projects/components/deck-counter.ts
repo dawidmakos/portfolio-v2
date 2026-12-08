@@ -40,6 +40,7 @@ export const createCounter = (el: HTMLElement, total: number) => {
   let last = 0;
 
   const shown = () => Number(digits.textContent);
+  const wrap = (m: number) => ((m - 1 + total) % total) + 1;
 
   const cell = (d: string) => {
     const span = document.createElement('span');
@@ -103,10 +104,11 @@ export const createCounter = (el: HTMLElement, total: number) => {
   const frame = (now: number) => {
     const dt = Math.min(0.032, (now - last) / 1000);
     last = now;
-    const { k } = run!;
+    const { k, path } = run!;
     v += (260 * (k - p) - 24 * v) * dt;
     p += v * dt;
-    if (Math.abs(k - p) < 0.001 && Math.abs(v) < 0.01) return finish();
+    if (Math.abs(k - p) < 0.001 && Math.abs(v) < 0.01 && shown() === path[k])
+      return finish();
     render();
     raf = requestAnimationFrame(frame);
   };
@@ -116,6 +118,7 @@ export const createCounter = (el: HTMLElement, total: number) => {
     let from = shown();
     let p0 = 0;
     let v0 = 0;
+    let resume;
     if (run) {
       const { path, k, dir } = run;
       const i = Math.min(Math.floor(p), k);
@@ -123,7 +126,11 @@ export const createCounter = (el: HTMLElement, total: number) => {
       const a = path[i];
       const b = path[Math.min(i + 1, k)];
       from = a;
-      if (f > 0.001) {
+      if (to === wrap(path[k] + dir))
+        [resume, p0, v0] = [{ path: [...path.slice(i), to], dir }, f, v];
+      else if (to === wrap(a - dir))
+        [resume, p0, v0] = [{ path: [b, a, to], dir: -dir }, 1 - f, -v];
+      else if (f > 0.001) {
         const ahead = route(a, to, total);
         const back = route(b, to, total);
         if (ahead.path[1] === b && ahead.dir === dir) [p0, v0] = [f, v];
@@ -132,8 +139,8 @@ export const createCounter = (el: HTMLElement, total: number) => {
         else if (f > 0.5) from = b;
       }
     }
-    const { path, dir } = route(from, to, total);
-    if (still || path.length < 2) return finish();
+    const { path, dir } = resume ?? route(from, to, total);
+    if (still || (path.length < 2 && shown() === to)) return finish();
     build(path, dir);
     p = p0;
     v = v0;
@@ -157,7 +164,7 @@ export const createCounter = (el: HTMLElement, total: number) => {
       v = (Math.abs(progress) - p) / Math.max(0.001, (now - last) / 1000);
     } else {
       const base = shown();
-      build([base, ((base - 1 + dir + total) % total) + 1], dir);
+      build([base, wrap(base + dir)], dir);
       v = 0;
     }
     last = now;
