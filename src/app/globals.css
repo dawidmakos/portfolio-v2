@@ -7,7 +7,6 @@
   --bg: #fafafa;
   --fg: #020617;
   --muted: #334155;
-  /* Mockup used #A6C1EE for the heading; darkened to keep ≥3:1 for large text. */
   --heading: #5b84cc;
   --accent: #a6c1ee;
   --cta: #020617;
@@ -45,7 +44,7 @@
 
 @supports not (transition-timing-function: linear(0, 1)) {
   :root {
-    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: var(--ease-out-expo);
   }
 }
 
@@ -76,6 +75,8 @@
 }
 
 @theme {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
   --animate-rise: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes rise {
@@ -85,7 +86,7 @@
     }
   }
 
-  --animate-swap: swap 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-swap: swap 0.45s var(--ease-out-expo) both;
 
   @keyframes swap {
     from {
@@ -107,7 +108,7 @@
     }
   }
 
-  --animate-tick: tick 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+  --animate-tick: tick 0.5s var(--ease-out-expo) 0.8s both;
 
   @keyframes tick {
     from {
@@ -118,7 +119,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   [data-play] .logo-pixel {
-    animation: logo-pixel 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: logo-pixel 0.5s var(--ease-out-expo);
   }
 }
 @keyframes logo-pixel {
@@ -130,7 +131,6 @@
 
 @layer base {
   button:not(:disabled),
-  [role='button']:not([aria-disabled='true']),
   [role='switch']:not([aria-disabled='true']) {
     cursor: pointer;
   }
@@ -157,13 +157,10 @@
 ::view-transition-new(site-nav) {
   animation: none;
 }
-/* Plain crossfade (each page's animate-rise supplies the motion); the 100ms delay stops the two pages ghosting. */
-::view-transition-old(.nav-forward),
-::view-transition-old(.nav-back) {
+::view-transition-old(.nav) {
   animation: 150ms ease-in both fade-out;
 }
-::view-transition-new(.nav-forward),
-::view-transition-new(.nav-back) {
+::view-transition-new(.nav) {
   animation: 250ms ease-out 100ms both fade-in;
 }
 @keyframes fade-out {
@@ -178,7 +175,7 @@
 }
 ::view-transition-group(.morph) {
   animation-duration: 550ms;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-timing-function: var(--ease-out-expo);
   z-index: 1;
 }
 ::view-transition-old(.morph) {
@@ -194,13 +191,11 @@
   object-fit: cover;
   object-position: top;
 }
-/* Theme switch: the circular clip-path is animated in theme-toggle.tsx. */
 .theme-vt::view-transition-old(root),
 .theme-vt::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
-/* Keep the header in the root snapshot so it changes with the circle instead of ahead of it. */
 .theme-vt header,
 .theme-vt nav {
   view-transition-name: none !important;

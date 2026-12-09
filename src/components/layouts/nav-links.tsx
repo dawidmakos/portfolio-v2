@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { nudge } from '@/components/ui/link-button';
+import { nudgeClasses } from '@/components/ui/link-button';
 import { Link, usePathname } from '@/i18n/navigation';
 
 export const NAV_ITEMS = [
@@ -19,10 +19,8 @@ export const useNav = () => {
     );
   });
 
-  const transitionTypes = (href: string, i: number) => {
-    return href === pathname
-      ? undefined
-      : [i > current ? 'nav-forward' : 'nav-back'];
+  const transitionTypes = (href: string) => {
+    return href === pathname ? undefined : ['nav'];
   };
   const ariaCurrent = (href: string, i: number) => {
     if (href === pathname) return 'page';
@@ -43,20 +41,20 @@ export const NavLinks = () => {
   };
 
   return (
-    <ul className="flex items-center gap-4 sm:gap-6 lg:gap-8">
+    <ul className="flex items-center gap-6 lg:gap-8">
       {NAV_ITEMS.map(({ href, label }, i) => {
         return (
           <li key={href}>
             <Link
               href={href}
               aria-current={ariaCurrent(href, i)}
-              transitionTypes={transitionTypes(href, i)}
+              transitionTypes={transitionTypes(href)}
               className="group relative block py-1.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cta sm:text-[15px] lg:text-lg forced-colors:aria-[current]:underline"
             >
               {t(label)}
               <span
                 aria-hidden
-                className={`absolute inset-x-0 bottom-0 h-0.5 bg-current ${nudge} ${underlineClasses(i)}`}
+                className={`absolute inset-x-0 bottom-0 h-0.5 bg-current ${nudgeClasses} ${underlineClasses(i)}`}
               />
             </Link>
           </li>

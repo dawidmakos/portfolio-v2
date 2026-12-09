@@ -1,17 +1,3 @@
-type Run = {
-  path: number[];
-  dir: number;
-  k: number;
-  lens: number[];
-  cols: {
-    col: HTMLElement;
-    strip: HTMLElement;
-    idx: number[];
-    xs: number[];
-    size: number;
-  }[];
-};
-
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 export const route = (from: number, to: number, total: number) => {
@@ -30,7 +16,7 @@ export const createCounter = (el: HTMLElement, total: number) => {
   const [box, rest] = [...el.children] as HTMLElement[];
   const [digits, reels] = [...box.children] as HTMLElement[];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let run: Run | null = null;
+  let run: ReturnType<typeof build> | null = null;
   let pulling = false;
   let p = 0;
   let v = 0;
@@ -56,8 +42,7 @@ export const createCounter = (el: HTMLElement, total: number) => {
     const cols = Array.from({ length: Math.max(...lens) }, (_, j) => {
       const cells: string[] = [];
       const idx = path.map((m) => {
-        const s = String(m);
-        const d = s[s.length - 1 - j] ?? '';
+        const d = String(m).at(-1 - j) ?? '';
         if (cells.at(-1) !== d) cells.push(d);
         return cells.length - 1;
       });
@@ -71,9 +56,9 @@ export const createCounter = (el: HTMLElement, total: number) => {
       const xs = lens.map((len) => (j < len ? (len - 1 - j) * w : 0));
       return { col, strip, idx, xs, size: cells.length };
     });
-    reels.replaceChildren(...cols.map(({ col }) => col).reverse());
+    reels.replaceChildren(...cols.map(({ col }) => col));
     digits.style.visibility = 'hidden';
-    run = { path, dir, k: path.length - 1, lens, cols };
+    return { path, dir, k: path.length - 1, lens, cols };
   };
 
   const render = () => {
@@ -141,7 +126,7 @@ export const createCounter = (el: HTMLElement, total: number) => {
     }
     const { path, dir } = resume ?? route(from, to, total);
     if (still || (path.length < 2 && shown() === to)) return finish();
-    build(path, dir);
+    run = build(path, dir);
     p = p0;
     v = v0;
     render();
@@ -164,7 +149,7 @@ export const createCounter = (el: HTMLElement, total: number) => {
       v = (Math.abs(progress) - p) / Math.max(0.001, (now - last) / 1000);
     } else {
       const base = shown();
-      build([base, wrap(base + dir)], dir);
+      run = build([base, wrap(base + dir)], dir);
       v = 0;
     }
     last = now;

@@ -3,10 +3,6 @@ import type { ToolName } from './toolkit-icons';
 
 export const photo = '/about/dawid-cutout.png';
 
-export const currently = {
-  company: 'NEC Software Solutions',
-};
-
 export const education = {
   degree: 'Computing & IT (Computer Science) · BSc (Hons)',
   school: 'The Open University',
@@ -88,6 +84,8 @@ export const experience: Job[] = [
     start: '2025-12',
   },
 ];
+
+export const currently = experience[experience.length - 1];
 
 export const toolkit = [
   {

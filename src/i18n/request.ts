@@ -9,7 +9,7 @@ export default getRequestConfig(async () => {
   const locale = hasLocale(routing.locales, requested)
     ? requested
     : routing.defaultLocale;
-  const messages = (await import(`../../messages/${locale}.json`)).default;
+  const { default: messages } = await import(`../../messages/${locale}.json`);
   return {
     locale,
     messages: locale === 'pl' ? bindShortWords(messages) : messages,

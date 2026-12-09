@@ -7,13 +7,13 @@ describe('Project deck', () => {
   const box = ($el: JQuery<HTMLElement>) => $el[0].getBoundingClientRect();
   const offset = ($el: JQuery<HTMLElement>) => {
     const { left, top } = box($el);
-    const section = box($el.closest('section'));
-    return [Math.round(left - section.left), Math.round(top - section.top)];
+    const { left: sectionLeft, top: sectionTop } = box($el.closest('section'));
+    return [Math.round(left - sectionLeft), Math.round(top - sectionTop)];
   };
 
   const drag = (dx: number, hold = 0) => {
     return front().then(($card) => {
-      const { left, top, width, height } = $card[0].getBoundingClientRect();
+      const { left, top, width, height } = box($card);
       const x = left + width / 2;
       const y = top + height / 2;
       cy.wrap($card).trigger('pointerdown', {
@@ -27,7 +27,7 @@ describe('Project deck', () => {
           clientY: y,
         });
       if (hold) cy.wait(hold);
-      cy.window().trigger('pointerup', { clientX: x + dx, clientY: y });
+      cy.window().trigger('pointerup');
     });
   };
 

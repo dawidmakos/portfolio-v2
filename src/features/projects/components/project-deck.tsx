@@ -18,6 +18,7 @@ import { LinkButton } from '@/components/ui/link-button';
 import { Link } from '@/i18n/navigation';
 import {
   displayUrl,
+  morph,
   type Project,
   projects,
   screenshots,
@@ -27,11 +28,10 @@ import { createCounter } from './deck-counter';
 
 type Pose = { x: number; y: number; r: number; s: number; d: number };
 const KEYS = ['x', 'y', 'r', 's', 'd'] as const;
-const MORPH = { 'nav-forward': 'morph', 'nav-back': 'morph', default: 'none' };
 const BACK = 2;
 const THROW = 140;
 
-const slot = (n: number): Pose => {
+const slot = (n: number) => {
   const k = Math.min(n, BACK);
   return k === 0
     ? { x: 0, y: 0, r: 0, s: 1, d: 0 }
@@ -43,13 +43,12 @@ const toTransform = ({ x, y, r, s }: Pose) => {
 
 const createDeck = (
   deck: HTMLElement,
-  els: HTMLElement[],
   start: number[],
   onOrder: (order: number[]) => void,
   counter: ReturnType<typeof createCounter>,
 ) => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cards = els.map((el, i) => {
+  const cards = ([...deck.children] as HTMLElement[]).map((el, i) => {
     return {
       el,
       i,
@@ -230,7 +229,7 @@ const createDeck = (
     prev,
     goTo,
     wasDragged: () => dragged,
-    destroy() {
+    destroy: () => {
       cancelAnimationFrame(raf);
       deck.removeEventListener('pointerdown', down);
       removeEventListener('pointermove', move);
@@ -240,11 +239,7 @@ const createDeck = (
   };
 };
 
-export const ProjectDeck = ({
-  titleAs: Title = 'h3',
-}: {
-  titleAs?: 'h2' | 'h3';
-}) => {
+export const ProjectDeck = () => {
   const t = useTranslations('Projects');
   const [order, setOrder] = useState(() => projects.map((_, i) => i));
   const sectionRef = useRef<HTMLElement>(null);
@@ -252,7 +247,6 @@ export const ProjectDeck = ({
   const panelsRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLParagraphElement>(null);
-  const cardRefs = useRef<HTMLAnchorElement[]>([]);
   const engine = useRef<ReturnType<typeof createDeck>>(null);
   const refocus = useRef<'deck' | 'panel' | null>(null);
   const currentOrder = useEffectEvent(() => order);
@@ -261,7 +255,6 @@ export const ProjectDeck = ({
     const counter = createCounter(counterRef.current!, projects.length);
     engine.current = createDeck(
       deckRef.current!,
-      cardRefs.current,
       currentOrder(),
       setOrder,
       counter,
@@ -294,15 +287,17 @@ export const ProjectDeck = ({
 
   useEffect(() => {
     const [first] = order;
-    if (refocus.current === 'deck') cardRefs.current[first]?.focus();
+    if (refocus.current === 'deck')
+      (deckRef.current!.children[first] as HTMLElement).focus();
     if (refocus.current === 'panel')
       panelsRef.current?.children[first]?.querySelector('a')?.focus();
     refocus.current = null;
     const strip = stripRef.current!;
     const tab = strip.querySelector<HTMLElement>('[aria-selected=true]');
     if (!tab) return;
+    const { offsetLeft, offsetWidth } = tab;
     strip.scrollTo({
-      left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2,
+      left: offsetLeft - (strip.clientWidth - offsetWidth) / 2,
       behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
         ? 'instant'
         : 'smooth',
@@ -314,10 +309,11 @@ export const ProjectDeck = ({
 
   const depth = (i: number) => order.indexOf(i);
 
-  const count = (i: number) => {
-    return t('count', { current: i + 1, total: projects.length });
-  };
   const position = current + 1;
+  const announcement = t('count', {
+    current: position,
+    total: projects.length,
+  });
   const outOf = t('count', { current: '', total: projects.length });
 
   const facts = (i: number) => {
@@ -347,12 +343,6 @@ export const ProjectDeck = ({
     engine.current?.goTo(projects.findIndex(({ id }) => id === value));
   };
 
-  const cardRef = (i: number) => {
-    return (el: HTMLAnchorElement | null) => {
-      if (el) cardRefs.current[i] = el;
-    };
-  };
-
   const demoLink = (url?: string) => {
     return url && <ExternalLink href={url}>{t('demo')}</ExternalLink>;
   };
@@ -371,10 +361,7 @@ export const ProjectDeck = ({
     };
   };
 
-  const cardShare = (i: number) => (i === current ? MORPH : 'none');
-  const imagePriority = (i: number) => {
-    return depth(i) <= BACK + 1 ? 'high' : 'low';
-  };
+  const cardShare = (i: number) => (i === current ? morph : 'none');
   const shadeStyle = (i: number) => ({ opacity: slot(i).d });
   const onCardClick = (e: MouseEvent) => {
     if (e.detail && engine.current?.wasDragged()) e.preventDefault();
@@ -384,6 +371,7 @@ export const ProjectDeck = ({
     const project = projects[i];
     const fit = shotClasses(project.app);
     const d = depth(i);
+    const priority = d <= BACK + 1 ? 'high' : 'low';
     return (
       (d <= BACK + 1 || d === order.length - 1) &&
       screenshots(project).map(({ src, theme, loading }) => {
@@ -395,7 +383,7 @@ export const ProjectDeck = ({
             fill
             sizes={screenshotSizes}
             loading={loading}
-            fetchPriority={imagePriority(i)}
+            fetchPriority={priority}
             draggable={false}
             className={`${fit} ${theme}`}
           />
@@ -462,17 +450,16 @@ export const ProjectDeck = ({
               return (
                 <Link
                   key={id}
-                  ref={cardRef(i)}
                   href={`/projects/${id}`}
                   prefetch={i === current}
-                  transitionTypes={['nav-forward']}
+                  transitionTypes={['nav']}
                   draggable={false}
                   inert={i !== current}
                   tabIndex={-1}
                   aria-label={cardLabel(id)}
                   onClick={onCardClick}
                   style={cardStyle(i)}
-                  className="relative col-start-1 row-start-1 block w-full max-w-160 cursor-grab justify-self-center rounded-2xl will-change-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cta active:cursor-grabbing short:max-w-120"
+                  className="relative col-start-1 row-start-1 w-full max-w-160 cursor-grab justify-self-center rounded-2xl will-change-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cta active:cursor-grabbing short:max-w-120"
                 >
                   <ViewTransition
                     name={`project-${id}`}
@@ -522,7 +509,7 @@ export const ProjectDeck = ({
                     </Tabs.Tab>
                   );
                 })}
-                <Tabs.Indicator className="absolute bottom-1 left-0 h-0.5 w-(--active-tab-width) translate-x-(--active-tab-left) bg-fg transition-[translate,width] duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none" />
+                <Tabs.Indicator className="absolute bottom-1 left-0 h-0.5 w-(--active-tab-width) translate-x-(--active-tab-left) bg-fg transition-[translate,width] duration-500 ease-out-expo motion-reduce:transition-none" />
               </Tabs.List>
             </div>
             <p className="mt-3 text-sm text-muted">{t('dragHint')}</p>
@@ -531,7 +518,7 @@ export const ProjectDeck = ({
 
         <div>
           <p aria-live="polite" className="sr-only">
-            {count(current)}, {t(`items.${currentId}.title`)}
+            {announcement}, {t(`items.${currentId}.title`)}
           </p>
           <div className="mb-3 flex items-center gap-2.5">
             {stepButtons('max-lg:hidden')}
@@ -555,11 +542,11 @@ export const ProjectDeck = ({
                   value={id}
                   keepMounted
                   tabIndex={-1}
-                  className={`col-start-1 row-start-1 block ${panelClasses(i)}`}
+                  className={`col-start-1 row-start-1 ${panelClasses(i)}`}
                 >
-                  <Title className="font-display text-[clamp(40px,4vw,56px)] leading-[0.95] font-extrabold tracking-tight text-balance">
+                  <h2 className="font-display text-[clamp(40px,4vw,56px)] leading-[0.95] font-extrabold tracking-tight text-balance">
                     {t(`items.${id}.title`)}
-                  </Title>
+                  </h2>
                   <p className="mt-2.5 text-xl text-muted">
                     {t(`items.${id}.subtitle`)}
                   </p>

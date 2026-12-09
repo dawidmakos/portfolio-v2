@@ -3,7 +3,7 @@ import {
   buttonClasses,
   linkClasses,
   linkLabelClasses,
-  nudge,
+  nudgeClasses,
 } from './link-button';
 
 type ExternalLinkProps = {
@@ -29,7 +29,7 @@ export const ExternalLink = ({
     <a
       href={href}
       target="_blank"
-      rel="noopener noreferrer"
+      rel="noreferrer"
       className={`${variantClasses} ${className}`}
     >
       {icon}
@@ -47,7 +47,7 @@ export const ExternalLink = ({
         <path d="M13 9v3.5a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 2 12.5v-8A1.5 1.5 0 0 1 3.5 3H7" />
         <path
           d="M10 2h4v4M14 2 7 9"
-          className={`${nudge} group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-focus-visible/link:translate-x-0.5 group-focus-visible/link:-translate-y-0.5`}
+          className={`${nudgeClasses} group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-focus-visible/link:translate-x-0.5 group-focus-visible/link:-translate-y-0.5`}
         />
       </svg>
       <span className="sr-only"> ({t('newTab')})</span>

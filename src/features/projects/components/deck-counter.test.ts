@@ -55,6 +55,7 @@ const setup = (n: number) => {
         const y = parseFloat(strip.style.translate.split(' ')[1]);
         return strip.children[Math.round(-y / 20)].textContent;
       })
+      .reverse()
       .join('');
   };
   const roll = (frames = 60) => {

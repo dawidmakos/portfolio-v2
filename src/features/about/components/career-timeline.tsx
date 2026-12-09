@@ -55,9 +55,9 @@ export const CareerTimeline = ({ now }: { now: string }) => {
 
   const nowIndex = monthIndex(now);
   const firstStart = monthIndex(experience[0].start);
-  const from = Math.floor(firstStart / 12) * 12;
+  const firstYear = Math.floor(firstStart / 12);
+  const from = firstYear * 12;
   const to = nowIndex + 2;
-  const firstYear = Math.ceil(from / 12);
   const years = Array.from(
     { length: Math.floor(nowIndex / 12) - firstYear + 1 },
     (_, i) => firstYear + i,
@@ -93,7 +93,7 @@ export const CareerTimeline = ({ now }: { now: string }) => {
   const date = (yearMonth?: string) => {
     return yearMonth ? (
       <time dateTime={yearMonth}>
-        {format.dateTime(new Date(`${yearMonth}-01T00:00:00Z`), {
+        {format.dateTime(new Date(yearMonth), {
           month: 'short',
           year: 'numeric',
           timeZone: 'UTC',
@@ -110,6 +110,8 @@ export const CareerTimeline = ({ now }: { now: string }) => {
     tab?.focus();
     reveal(scroller.current, tab);
   };
+
+  const pick = (i: number) => () => setSelected(i);
 
   const hover = (i: number) => {
     return ({ pointerType, movementX, movementY }: PointerEvent) => {
@@ -139,7 +141,7 @@ export const CareerTimeline = ({ now }: { now: string }) => {
     <>
       <div
         ref={scroller}
-        className="mt-9 scrollbar-thin [scrollbar-color:rgb(156_158_166/0.4)_transparent] overflow-x-auto pt-2.5 max-lg:mask-[linear-gradient(to_right,#000_calc(100%-4rem),transparent)] max-lg:pr-16"
+        className="mt-9 scrollbar-thin scrollbar-thumb-[rgb(156_158_166/0.4)] overflow-x-auto pt-2.5 max-lg:mask-[linear-gradient(to_right,#000_calc(100%-4rem),transparent)] max-lg:pr-16"
       >
         <div
           role="tablist"
@@ -175,7 +177,7 @@ export const CareerTimeline = ({ now }: { now: string }) => {
                 tabIndex={tabIndex(i)}
                 onPointerMove={hover(i)}
                 onKeyDown={onKeyDown(i)}
-                onClick={() => setSelected(i)}
+                onClick={pick(i)}
                 style={barStyle(i)}
                 className={`absolute top-8.5 grid h-19 content-center gap-0.5 overflow-hidden rounded-xl px-2.5 text-left ring-1 outline-2 outline-offset-1 outline-transparent transition-[outline-color,background-color,color,box-shadow] duration-300 ring-inset forced-colors:aria-selected:underline ${kindClasses[kind]}`}
               >

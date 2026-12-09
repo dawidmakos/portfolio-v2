@@ -1,6 +1,7 @@
 describe('Page scroll', () => {
+  beforeEach(() => cy.viewport(390, 844));
+
   it('returns to the same spot after going back', () => {
-    cy.viewport(390, 844);
     cy.visit('/about');
     cy.scrollTo(0, 1500);
     cy.get('nav a[href="/projects"]')
@@ -13,18 +14,11 @@ describe('Page scroll', () => {
     cy.window().its('scrollY').should('be.closeTo', 1500, 2);
   });
 
-  it('stays in place when the skip link takes focus', () => {
-    cy.viewport(390, 844);
+  it('stays in place when focus moves to the skip link, header or tab bar', () => {
     cy.visit('/about');
     cy.scrollTo(0, 1500);
     cy.get('a[href="#main"]').focus();
     cy.window().its('scrollY').should('be.closeTo', 1500, 2);
-  });
-
-  it('stays in place when focus moves to the header or tab bar', () => {
-    cy.viewport(390, 844);
-    cy.visit('/about');
-    cy.scrollTo(0, 1500);
     cy.get('header button[aria-haspopup]').focus();
     cy.window().its('scrollY').should('be.closeTo', 1500, 2);
     cy.get('nav a[href="/contact"]').filter(':visible').focus();
@@ -32,7 +26,6 @@ describe('Page scroll', () => {
   });
 
   it('keeps the focused link clear of the header', () => {
-    cy.viewport(390, 844);
     cy.visit('/contact');
     cy.get('main a[href^="mailto:"]').then(([link]) => {
       cy.scrollTo(0, link.getBoundingClientRect().top - 10);
