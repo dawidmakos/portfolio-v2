@@ -10,23 +10,24 @@ type Props = PageProps<'/[locale]/projects/[id]'>;
 
 export const generateStaticParams = () => projects.map(({ id }) => ({ id }));
 
-export const generateMetadata = async ({ params }: Props) => {
+const getProject = async ({ params }: Props) => {
   const { id } = await params;
-  const project = projects.find((p) => p.id === id);
-  if (!project) notFound();
+  return projects.find((p) => p.id === id) ?? notFound();
+};
+
+export const generateMetadata = async (props: Props) => {
+  const { id, image } = await getProject(props);
   const t = await getTranslations('Projects');
   return pageMetadata({
     href: `/projects/${id}`,
-    title: t(`items.${project.id}.title`),
-    description: t(`items.${project.id}.description`),
-    image: project.image,
+    title: t(`items.${id}.title`),
+    description: t(`items.${id}.description`),
+    image,
   });
 };
 
-const ProjectCaseStudy = async ({ params }: Props) => {
-  const { id } = await params;
-  const project = projects.find((p) => p.id === id);
-  if (!project) notFound();
+const ProjectCaseStudy = async (props: Props) => {
+  const project = await getProject(props);
   return <CaseStudy project={project} />;
 };
 

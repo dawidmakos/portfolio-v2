@@ -42,7 +42,7 @@ const RECTS = PIXELS.map(([row, col], i) => {
   };
 });
 
-export const play = (el: HTMLElement | null) => {
+const play = (el: HTMLElement | null) => {
   if (!el || el.dataset.play !== undefined) return;
   el.dataset.play = '';
   setTimeout(() => delete el.dataset.play, PLAY_MS);
@@ -95,7 +95,7 @@ export const Logo = () => {
       ref={ref}
       href="/"
       aria-label={t('homeLink')}
-      transitionTypes={['nav-back']}
+      transitionTypes={['nav']}
       onPointerEnter={playTarget}
       onFocus={playTarget}
       className="flex items-center gap-[0.32em] rounded-md text-2xl leading-none font-semibold tracking-[-0.015em] text-fg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cta sm:text-[1.75rem]"

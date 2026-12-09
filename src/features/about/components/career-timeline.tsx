@@ -16,6 +16,17 @@ const monthIndex = (yearMonth: string) => {
   return year * 12 + month - 1;
 };
 
+const reveal = (el: HTMLElement | null, tab: HTMLElement | null) => {
+  if (!el || !tab) return;
+  const { offsetLeft, offsetWidth } = tab;
+  const { scrollLeft, clientWidth } = el;
+  const view = clientWidth - parseFloat(getComputedStyle(el).paddingRight);
+  el.scrollLeft = Math.min(
+    offsetLeft,
+    Math.max(scrollLeft, offsetLeft + offsetWidth - view),
+  );
+};
+
 const kindClasses: Record<Job['kind'], string> = {
   engineering:
     'bg-accent/15 text-fg ring-heading focus-visible:outline-cta aria-selected:bg-accent aria-selected:text-slate-950 dark:bg-accent/10 dark:text-accent dark:ring-heading/50',
@@ -37,14 +48,16 @@ export const CareerTimeline = ({ now }: { now: string }) => {
 
   useEffect(() => {
     const el = scroller.current;
-    if (el) el.scrollLeft = el.scrollWidth;
+    if (!el) return;
+    el.scrollLeft = el.scrollWidth;
+    reveal(el, el.querySelector<HTMLElement>('[aria-selected="true"]'));
   }, []);
 
   const nowIndex = monthIndex(now);
   const firstStart = monthIndex(experience[0].start);
-  const from = Math.floor(firstStart / 12) * 12;
+  const firstYear = Math.floor(firstStart / 12);
+  const from = firstYear * 12;
   const to = nowIndex + 2;
-  const firstYear = Math.ceil(from / 12);
   const years = Array.from(
     { length: Math.floor(nowIndex / 12) - firstYear + 1 },
     (_, i) => firstYear + i,
@@ -80,7 +93,7 @@ export const CareerTimeline = ({ now }: { now: string }) => {
   const date = (yearMonth?: string) => {
     return yearMonth ? (
       <time dateTime={yearMonth}>
-        {format.dateTime(new Date(`${yearMonth}-01T00:00:00Z`), {
+        {format.dateTime(new Date(yearMonth), {
           month: 'short',
           year: 'numeric',
           timeZone: 'UTC',
@@ -93,8 +106,12 @@ export const CareerTimeline = ({ now }: { now: string }) => {
 
   const select = (i: number) => {
     setSelected(i);
-    document.getElementById(tabId(i))?.focus();
+    const tab = document.getElementById(tabId(i));
+    tab?.focus();
+    reveal(scroller.current, tab);
   };
+
+  const pick = (i: number) => () => setSelected(i);
 
   const hover = (i: number) => {
     return ({ pointerType, movementX, movementY }: PointerEvent) => {
@@ -102,30 +119,33 @@ export const CareerTimeline = ({ now }: { now: string }) => {
     };
   };
 
-  const onKeyDown = (e: KeyboardEvent) => {
-    const last = experience.length - 1;
-    const keys: Record<string, number> = {
-      ArrowRight: Math.min(selected + 1, last),
-      ArrowLeft: Math.max(selected - 1, 0),
-      Home: 0,
-      End: last,
+  const onKeyDown = (i: number) => {
+    return (e: KeyboardEvent) => {
+      const { key, altKey, ctrlKey, metaKey, shiftKey } = e;
+      if (altKey || ctrlKey || metaKey || shiftKey) return;
+      const last = experience.length - 1;
+      const keys: Record<string, number> = {
+        ArrowRight: Math.min(i + 1, last),
+        ArrowLeft: Math.max(i - 1, 0),
+        Home: 0,
+        End: last,
+      };
+      const next = keys[key];
+      if (next === undefined) return;
+      e.preventDefault();
+      select(next);
     };
-    const next = keys[e.key];
-    if (next === undefined) return;
-    e.preventDefault();
-    select(next);
   };
 
   return (
     <>
       <div
         ref={scroller}
-        className="mt-9 scrollbar-thin [scrollbar-color:rgb(156_158_166/0.4)_transparent] overflow-x-auto pt-2.5 max-lg:mask-[linear-gradient(to_right,#000_calc(100%-4rem),transparent)] max-lg:pr-16"
+        className="mt-9 scrollbar-thin scrollbar-thumb-[rgb(156_158_166/0.4)] overflow-x-auto pt-2.5 max-lg:mask-[linear-gradient(to_right,#000_calc(100%-4rem),transparent)] max-lg:pr-16"
       >
         <div
           role="tablist"
           aria-label={t('experienceTitle')}
-          onKeyDown={onKeyDown}
           className="relative h-37.5 min-w-216 lg:min-w-0"
         >
           {years.map((year) => {
@@ -156,7 +176,8 @@ export const CareerTimeline = ({ now }: { now: string }) => {
                 aria-controls={panelId(i)}
                 tabIndex={tabIndex(i)}
                 onPointerMove={hover(i)}
-                onClick={() => setSelected(i)}
+                onKeyDown={onKeyDown(i)}
+                onClick={pick(i)}
                 style={barStyle(i)}
                 className={`absolute top-8.5 grid h-19 content-center gap-0.5 overflow-hidden rounded-xl px-2.5 text-left ring-1 outline-2 outline-offset-1 outline-transparent transition-[outline-color,background-color,color,box-shadow] duration-300 ring-inset forced-colors:aria-selected:underline ${kindClasses[kind]}`}
               >

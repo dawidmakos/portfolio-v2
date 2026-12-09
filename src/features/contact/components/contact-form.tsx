@@ -21,14 +21,15 @@ import {
 import { sendMessage } from '../api/send-message';
 import { fieldError, LIMITS, readFields } from '../validate';
 
-type State = Awaited<ReturnType<typeof sendMessage>>;
+type State = {
+  status: 'idle' | Awaited<ReturnType<typeof sendMessage>>;
+  fields?: ReturnType<typeof readFields>;
+};
 
-const send = async (previous: State, formData: FormData): Promise<State> => {
-  try {
-    return await sendMessage(previous, formData);
-  } catch {
-    return { status: 'error', fields: readFields(formData) };
-  }
+const send = async (_: State, formData: FormData): Promise<State> => {
+  const status = await sendMessage(formData).catch(() => 'error' as const);
+  if (status === 'sent') return { status };
+  return { status, fields: readFields(formData) };
 };
 
 const COUNT_FROM = LIMITS.message - 500;
@@ -40,20 +41,14 @@ const useFieldCheck = (name: keyof typeof LIMITS) => {
   const t = useTranslations('Contact.errors');
 
   return (value: unknown) => {
-    const text = String(value ?? '');
-    const error = text && fieldError(name, text.trim());
-    return error ? t(error, { max: LIMITS[name] }) : null;
+    const error = fieldError(name, String(value ?? '').trim());
+    return error && t(error, { max: LIMITS[name] });
   };
 };
 
-const Errors = ({ className = '' }: { className?: string }) => {
-  const t = useTranslations('Contact.errors');
-
+const Errors = ({ className }: { className?: string }) => {
   return (
     <div className={className}>
-      <Field.Error match="valueMissing" className={errorClasses}>
-        {t('required')}
-      </Field.Error>
       <Field.Error match="customError" className={errorClasses} />
     </div>
   );
@@ -103,7 +98,7 @@ const Row = ({
 const MessageField = ({ defaultValue }: { defaultValue?: string }) => {
   const t = useTranslations('Contact');
   const validate = useFieldCheck('message');
-  const [length, setLength] = useState(defaultValue?.trim().length ?? 0);
+  const [length, setLength] = useState(0);
   const ref = useRef<HTMLTextAreaElement>(null);
   const { message: max } = LIMITS;
   const counterClasses = length > max ? errorClasses : 'text-sm text-muted';
@@ -163,7 +158,7 @@ export const ContactForm = () => {
   const sent = status === 'sent' && dismissed !== state;
 
   const formClasses = sent
-    ? 'motion-safe:animate-send motion-reduce:opacity-0'
+    ? 'invisible transition-[visibility] delay-750 motion-safe:animate-send motion-reduce:opacity-0'
     : dismissed
       ? 'motion-safe:animate-swap'
       : '';
@@ -272,7 +267,7 @@ export const ContactForm = () => {
       </div>
       <div
         aria-live="polite"
-        className={`col-start-1 row-start-1 grid place-items-center transition-opacity duration-700 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none ${confirmClasses}`}
+        className={`col-start-1 row-start-1 grid place-items-center transition-opacity duration-700 ease-out-expo motion-reduce:transition-none ${confirmClasses}`}
       >
         {confirmation}
       </div>

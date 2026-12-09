@@ -12,6 +12,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { StrokeIcon } from '@/components/ui/stroke-icon';
 
 const icons = {
   lift: [
@@ -57,33 +58,24 @@ const triggerOf = (target: EventTarget) => {
   return (target as Element).closest<HTMLElement>('[data-hobby]');
 };
 
-const Icon = ({ hobby, className }: { hobby: Hobby; className: string }) => {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden
-      className={`fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] ${className}`}
-    >
-      {icons[hobby].map((d) => {
-        return <path key={d} d={d} />;
-      })}
-    </svg>
-  );
-};
-
 export const Hobbies = () => {
   const t = useTranslations('About');
   const id = useId();
   const wrap = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
-  const anchor = useRef<HTMLElement | null>(null);
-  const pointer = useRef<string | null>(null);
+  const anchor = useRef<HTMLElement>(null);
+  const pointer = useRef<string>(null);
   const byKeyboard = useRef(false);
   const timer = useRef(0);
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState<Hobby>('lift');
 
-  const show = (hobby: Hobby, el: HTMLElement, delay = 0, keyboard = false) => {
+  const show = (
+    hobby: Hobby,
+    el: HTMLElement,
+    delay: number,
+    keyboard = false,
+  ) => {
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
       anchor.current = el;
@@ -100,31 +92,41 @@ export const Hobbies = () => {
   useLayoutEffect(() => {
     const box = wrap.current;
     const el = card.current;
-    if (!open || !box || !el || !anchor.current) return;
+    const target = anchor.current;
+    if (!open || !box || !el || !target) return;
     const { offsetWidth, offsetHeight } = el;
     const {
       left: boxLeft,
       top: boxTop,
       width: boxWidth,
     } = box.getBoundingClientRect();
-    const { left, top, bottom, width } = anchor.current.getBoundingClientRect();
+    const { left, top, bottom, width } = target.getBoundingClientRect();
     const below = top - offsetHeight - 14 < 8;
     el.style.left = `${Math.max(0, Math.min(left - boxLeft + width / 2 - offsetWidth / 2, boxWidth - offsetWidth))}px`;
     el.style.top = `${below ? bottom - boxTop + 14 : top - boxTop - offsetHeight - 14}px`;
-    el.style.transformOrigin = below ? '50% 0' : '50% 100%';
     el.toggleAttribute('data-below', below);
   }, [open, shown]);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onTap = ({ target, pointerType }: globalThis.PointerEvent) => {
+      if (pointerType !== 'mouse' && !triggerOf(target!)) setOpen(false);
+    };
     addEventListener('keydown', onKey);
-    return () => removeEventListener('keydown', onKey);
+    addEventListener('pointerup', onTap);
+    return () => {
+      removeEventListener('keydown', onKey);
+      removeEventListener('pointerup', onTap);
+    };
   }, [open]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const pending = timer;
-    return () => clearTimeout(pending.current);
+    return () => {
+      clearTimeout(pending.current);
+      setOpen(false);
+    };
   }, []);
 
   const isOpen = (hobby: Hobby) => open && shown === hobby;
@@ -138,10 +140,10 @@ export const Hobbies = () => {
           data-hobby={hobby}
           aria-expanded={isOpen(hobby)}
           aria-controls={id}
-          className="group rounded-sm whitespace-nowrap text-fg underline decoration-fg/35 decoration-dashed decoration-[1.5px] underline-offset-[7px] transition-[text-decoration-color] hover:decoration-accent hover:decoration-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cta aria-expanded:decoration-accent aria-expanded:decoration-solid"
+          className="group rounded-sm whitespace-nowrap text-fg underline decoration-fg/35 decoration-dashed decoration-[1.5px] underline-offset-7 transition-[text-decoration-color] hover:decoration-accent hover:decoration-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cta aria-expanded:decoration-accent aria-expanded:decoration-solid"
         >
-          <Icon
-            hobby={hobby}
+          <StrokeIcon
+            strokes={icons[hobby]}
             className="mr-[0.22em] inline size-[0.8em] stroke-[1.75] align-[-0.06em] text-muted transition-colors group-hover:text-accent group-aria-expanded:text-accent"
           />
           {chunks}
@@ -190,7 +192,8 @@ export const Hobbies = () => {
     show(el.dataset.hobby as Hobby, el, 0, true);
   };
   const onBlur = ({ target }: FocusEvent) => {
-    if (triggerOf(target)) hide();
+    const hovered = card.current?.matches(':hover');
+    if (triggerOf(target) && (keyboardOpen() || !hovered)) hide();
   };
   const onClick = ({ target }: MouseEvent) => {
     const el = triggerOf(target);
@@ -206,7 +209,7 @@ export const Hobbies = () => {
     if (pointerType === 'mouse' && !keyboardOpen()) hide();
   };
   const cardClasses = open
-    ? 'visible pointer-coarse:pointer-events-none'
+    ? 'pointer-coarse:pointer-events-none'
     : 'pointer-events-none invisible translate-y-1.5 scale-95 opacity-0';
 
   return (
@@ -227,10 +230,13 @@ export const Hobbies = () => {
         id={id}
         onPointerEnter={keepOpen}
         onPointerLeave={onCardLeave}
-        className={`absolute top-0 left-0 z-10 grid w-75 max-w-full grid-cols-[auto_1fr] gap-3.5 rounded-xl border border-fg/10 bg-window p-4.5 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)] transition-[opacity,scale,translate,visibility] duration-300 ease-[cubic-bezier(.16,1,.3,1)] before:absolute before:inset-x-0 before:top-full before:h-3.5 data-below:before:top-auto data-below:before:bottom-full motion-reduce:transition-none ${cardClasses}`}
+        className={`absolute top-0 left-0 z-10 grid w-75 max-w-full origin-bottom grid-cols-[auto_1fr] gap-3.5 rounded-xl border border-fg/10 bg-window p-4.5 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)] transition-[opacity,scale,translate,visibility] duration-300 ease-out-expo before:absolute before:inset-x-0 before:top-full before:h-3.5 data-below:origin-top data-below:before:top-auto data-below:before:bottom-full motion-reduce:transition-none ${cardClasses}`}
       >
         <span className="grid size-11 place-items-center rounded-full border border-fg/13">
-          <Icon hobby={shown} className="size-5.5 stroke-accent stroke-[1.5]" />
+          <StrokeIcon
+            strokes={icons[shown]}
+            className="size-5.5 stroke-[1.5]"
+          />
         </span>
         <span>
           <span className="block text-lg font-semibold">

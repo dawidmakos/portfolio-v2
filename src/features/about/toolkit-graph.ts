@@ -1,9 +1,8 @@
 const SVG = 'http://www.w3.org/2000/svg';
-const WIDE = 900;
+const WIDE = 56.25;
 const PAD = 18;
-const EDGE =
-  'fill-none stroke-fg [stroke-opacity:.15] transition-[stroke-opacity,stroke] duration-350 data-dim:[stroke-opacity:.05] data-on:stroke-fg dark:data-on:stroke-accent data-on:[stroke-opacity:.9] data-on:stroke-[1.5]';
-const HUB_EDGE = `${EDGE} [stroke-opacity:.2]`;
+const edgeClasses =
+  'fill-none stroke-fg [stroke-opacity:.15] transition-[stroke-opacity,stroke] duration-350 data-dim:[stroke-opacity:.05] dark:data-on:stroke-accent data-on:[stroke-opacity:.9] data-on:stroke-[1.5]';
 
 type Kind = 'root' | 'hub' | 'tool';
 type GraphNode = {
@@ -75,14 +74,12 @@ export const createToolkitGraph = (stage: HTMLElement, svg: SVGSVGElement) => {
   });
   root.children = hubs;
   const nodes = [root, ...hubs, ...tools];
-  const edges: Edge[] = [...hubs, ...tools].map((b) => {
+  const edges = [...hubs, ...tools].map((b) => {
     const path = document.createElementNS(SVG, 'path');
-    const hub = b.kind === 'hub';
-    path.setAttribute('class', hub ? HUB_EDGE : EDGE);
+    path.setAttribute('class', edgeClasses);
     svg.append(path);
-    return { a: b.parent!, b, hub, path, rest: 0 };
+    return { a: b.parent!, b, hub: b.kind === 'hub', path, rest: 0 };
   });
-  const edgeTo = new Map(edges.map((e) => [e.b, e]));
 
   let width = 0;
   let height = 0;
@@ -95,12 +92,10 @@ export const createToolkitGraph = (stage: HTMLElement, svg: SVGSVGElement) => {
   let drag: GraphNode | null = null;
   let raf = 0;
   let previous = 0;
-  let lastWidth = 0;
-  let lastHeight = 0;
   let spread = false;
   let spreadUntil = 0;
 
-  const step = (dt: number, settling: boolean, temp = 1, ghost = false) => {
+  const step = (dt: number, settling: boolean, temp: number, ghost = false) => {
     const cx = width / 2;
     const cy = height / 2;
     const pad = settling ? PAD : 12;
@@ -345,8 +340,8 @@ export const createToolkitGraph = (stage: HTMLElement, svg: SVGSVGElement) => {
       el.removeAttribute('data-drag');
     }
     width = stage.clientWidth;
-    lastWidth = width;
-    wide = width >= WIDE;
+    const { fontSize } = getComputedStyle(document.documentElement);
+    wide = width >= WIDE * parseFloat(fontSize);
     const flowHeight = stage.clientHeight;
     for (const n of nodes) {
       const { offsetWidth, offsetHeight, offsetLeft, offsetTop } = n.el;
@@ -361,7 +356,6 @@ export const createToolkitGraph = (stage: HTMLElement, svg: SVGSVGElement) => {
     stage.dataset.graph = '';
     if (wide) {
       height = stage.clientHeight;
-      lastHeight = height;
       settle();
     } else {
       height = flowHeight;
@@ -422,21 +416,13 @@ export const createToolkitGraph = (stage: HTMLElement, svg: SVGSVGElement) => {
     }
     if (!n) return;
     const lit = new Set<GraphNode>();
-    const litEdges: Edge[] = [];
-    for (let x: GraphNode | null = n; x; x = x.parent) {
-      lit.add(x);
-      const e = edgeTo.get(x);
-      if (e) litEdges.push(e);
-    }
+    for (let x: GraphNode | null = n; x; x = x.parent) lit.add(x);
     if (n.kind !== 'tool')
-      for (const c of n === root ? [...hubs, ...tools] : n.children) {
-        lit.add(c);
-        litEdges.push(edgeTo.get(c)!);
-      }
+      for (const c of n === root ? nodes : n.children) lit.add(c);
     for (const x of nodes)
       x.el.setAttribute(lit.has(x) ? 'data-on' : 'data-dim', '');
-    for (const e of edges)
-      e.path.setAttribute(litEdges.includes(e) ? 'data-on' : 'data-dim', '');
+    for (const { b, path } of edges)
+      path.setAttribute(lit.has(b) ? 'data-on' : 'data-dim', '');
   };
 
   const kick = () => {
@@ -459,10 +445,6 @@ export const createToolkitGraph = (stage: HTMLElement, svg: SVGSVGElement) => {
     raf = visible && (energy > 0.05 || drag) ? requestAnimationFrame(frame) : 0;
   };
 
-  const local = ({ clientX, clientY }: PointerEvent) => {
-    const { left, top } = stage.getBoundingClientRect();
-    return [clientX - left, clientY - top];
-  };
   let lastX = 0;
   let lastY = 0;
   let lastT = 0;
@@ -470,17 +452,18 @@ export const createToolkitGraph = (stage: HTMLElement, svg: SVGSVGElement) => {
   let pvy = 0;
   let grabX = 0;
   let grabY = 0;
-  const cleanups: (() => void)[] = [];
+  const listeners = new AbortController();
+  const { signal } = listeners;
   const listen = (
     el: HTMLElement,
     type: string,
     fn: (e: PointerEvent) => void,
   ) => {
-    el.addEventListener(type, fn as EventListener);
-    cleanups.push(() => el.removeEventListener(type, fn as EventListener));
+    el.addEventListener(type, fn as EventListener, { signal });
   };
   for (const n of nodes) {
     const { el } = n;
+    const group = n.kind === 'hub' ? [n, ...n.children] : [n];
     listen(el, 'pointerenter', () => {
       if (ready && !drag) setHot(n);
     });
@@ -494,7 +477,7 @@ export const createToolkitGraph = (stage: HTMLElement, svg: SVGSVGElement) => {
       n.fixed = true;
       el.setAttribute('data-drag', '');
       el.setPointerCapture(e.pointerId);
-      const [x, y] = local(e);
+      const { pageX: x, pageY: y } = e;
       grabX = n.x - x;
       grabY = n.y - y;
       lastX = x;
@@ -505,16 +488,15 @@ export const createToolkitGraph = (stage: HTMLElement, svg: SVGSVGElement) => {
       setHot(n);
       kick();
     });
-    listen(el, 'pointermove', (e) => {
+    listen(el, 'pointermove', ({ pageX: x, pageY: y }) => {
       if (drag !== n) return;
-      const [x, y] = local(e);
       const now = performance.now();
       const dt = Math.max(8, now - lastT);
       pvx = pvx * 0.4 + ((x - lastX) / dt) * 16 * 0.6;
       pvy = pvy * 0.4 + ((y - lastY) / dt) * 16 * 0.6;
       const dx = x + grabX - n.x;
       const dy = y + grabY - n.y;
-      for (const m of n.kind === 'hub' ? [n, ...n.children] : [n]) {
+      for (const m of group) {
         m.x += dx;
         m.y += dy;
       }
@@ -529,17 +511,19 @@ export const createToolkitGraph = (stage: HTMLElement, svg: SVGSVGElement) => {
       n.fixed = false;
       el.removeAttribute('data-drag');
       if (reduced) {
-        n.x = n.hx;
-        n.y = n.hy;
+        for (const m of group) {
+          m.x = m.hx;
+          m.y = m.hy;
+        }
       } else if (performance.now() - lastT < 80) {
-        for (const m of n.kind === 'hub' ? [n, ...n.children] : [n]) {
+        for (const m of group) {
           m.vx = pvx;
           m.vy = pvy;
         }
       }
       const over = document
         .elementFromPoint(clientX, clientY)
-        ?.closest<HTMLElement>('[data-node]');
+        ?.closest('[data-node]');
       setHot(nodes.find((x) => x.el === over) ?? null);
       kick();
     };
@@ -559,8 +543,7 @@ export const createToolkitGraph = (stage: HTMLElement, svg: SVGSVGElement) => {
   const sizer = new ResizeObserver(() => {
     if (
       !ready ||
-      (stage.clientWidth === lastWidth &&
-        (!wide || stage.clientHeight === lastHeight))
+      (stage.clientWidth === width && (!wide || stage.clientHeight === height))
     )
       return;
     clearTimeout(timer);
@@ -573,13 +556,13 @@ export const createToolkitGraph = (stage: HTMLElement, svg: SVGSVGElement) => {
   });
 
   return {
-    destroy() {
+    destroy: () => {
       destroyed = true;
       cancelAnimationFrame(raf);
       clearTimeout(timer);
       watcher.disconnect();
       sizer.disconnect();
-      for (const off of cleanups) off();
+      listeners.abort();
       for (const e of edges) e.path.remove();
       for (const { el } of nodes) {
         el.style.translate = '';

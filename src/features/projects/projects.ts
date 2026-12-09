@@ -16,6 +16,8 @@ export const displayUrl = (url?: string) => {
 
 export const screenshotSizes = '(min-width: 1024px) 800px, 90vw';
 
+export const morph = { nav: 'morph', default: 'none' };
+
 type Screenshot = { src: string; theme: string; loading: 'eager' | 'lazy' };
 
 export const screenshots = ({ image, light }: Project): Screenshot[] => {

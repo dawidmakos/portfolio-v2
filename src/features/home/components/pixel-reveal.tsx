@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 
 const CELL = 4;
 const GAP = 1;
-const SHARPEN = [2];
+const SHARPEN = 2;
 const PAD = 6;
 const FIRST = 6;
 const STEP = 80;
@@ -46,8 +46,7 @@ const landingTimes = (n: number) => {
   return Array.from({ length: n }, (_, i) => {
     return i < FIRST
       ? i * STEP
-      : FIRST * STEP +
-          POUR * ((i - FIRST + 1) / Math.max(1, n - FIRST)) ** (1 / 2.2);
+      : FIRST * STEP + POUR * ((i - FIRST + 1) / (n - FIRST)) ** (1 / 2.2);
   });
 };
 
@@ -81,20 +80,15 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
       });
       canvas.replaceWith(glow);
       el.toggleAttribute('data-reveal', false);
-      glow
-        .animate([{ opacity: 1 }, { opacity: 0 }], {
-          duration: COOL,
-          easing: 'cubic-bezier(.4,0,.2,1)',
-          fill: 'forwards',
-        })
-        .finished.then(
-          () => glow.remove(),
-          () => {},
-        );
+      glow.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: COOL,
+        easing: 'cubic-bezier(.4,0,.2,1)',
+        fill: 'forwards',
+      }).onfinish = () => glow.remove();
     };
 
     const play = () => {
-      const text = el.textContent ?? '';
+      const text = el.textContent;
       const marker = document.createElement('span');
       marker.style.cssText = 'display:inline-block;width:0;height:0';
       el.append(marker);
@@ -123,17 +117,8 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
       const cell = Math.round(CELL * dpr);
       const square = cell - Math.max(1, Math.round(GAP * dpr));
       const cells = shuffle(cellsOf(alpha, w, h, cell, 0.3));
-      const steps = SHARPEN.map((size) => {
-        const s = Math.max(1, Math.round(size * dpr));
-        const step = document.createElement('canvas');
-        step.width = w;
-        step.height = h;
-        const stepCtx = step.getContext('2d')!;
-        stepCtx.fillStyle = lit;
-        for (const [x, y] of cellsOf(alpha, w, h, s, 0.5))
-          stepCtx.fillRect(x, y, s, s);
-        return step;
-      });
+      const s = Math.max(1, Math.round(SHARPEN * dpr));
+      const sharp = cellsOf(alpha, w, h, s, 0.5);
 
       canvas.width = w;
       canvas.height = h;
@@ -155,10 +140,9 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
       const start = performance.now();
       const tick = (now: number) => {
         const t = now - start;
-        const stage = Math.floor((t - built) / SHARPEN_MS);
         ctx.clearRect(0, 0, w, h);
-        if (stage >= steps.length) return enhance(lit, text);
-        if (stage >= 0) ctx.drawImage(steps[stage], 0, 0);
+        if (t >= built + SHARPEN_MS) return enhance(lit, text);
+        if (t >= built) for (const [x, y] of sharp) ctx.fillRect(x, y, s, s);
         else
           for (let i = 0; i < cells.length && at[i] <= t; i++) {
             const pop = i < FIRST ? Math.max(0, 1 - (t - at[i]) / POP) : 0;
@@ -187,7 +171,7 @@ export const PixelReveal = ({ children }: { children: React.ReactNode }) => {
   return (
     <span
       ref={ref}
-      className="relative inline-block whitespace-nowrap [opacity:var(--hero-o,1)] data-reveal:text-transparent data-reveal:select-none"
+      className="relative inline-block whitespace-nowrap opacity-(--hero-o,1) data-reveal:text-transparent data-reveal:select-none"
     >
       {children}
     </span>

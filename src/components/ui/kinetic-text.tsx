@@ -2,7 +2,6 @@
 
 import { Fragment, useEffect, useRef, useSyncExternalStore } from 'react';
 
-// One loop and one pointer listener drive every KineticText on the page.
 const letters = new Set<HTMLElement>();
 const meters = new Set<HTMLElement>();
 let pointer: { x: number; y: number } | null = null;
@@ -14,9 +13,8 @@ const drawn = new WeakMap<
   { rect: DOMRect; scale: number; dx: number; x: number; y: number }
 >();
 const stepWidths = new WeakMap<HTMLElement, number[]>();
-const slots = new WeakMap<HTMLElement, number>();
+const slots = new WeakMap<Element, number>();
 
-// 0 = narrowest and lightest, 1 = widest and heaviest. Text is laid out (and server-rendered) at REST.
 const REST = 0.5;
 const STEPS = 50;
 const SAMPLES = 5;
@@ -31,7 +29,7 @@ const frame = (t: number) => {
     return;
   }
   const els = [...letters].filter((el) => {
-    return slots.has(el) && el.checkVisibility();
+    return slots.has(el) && el.getClientRects().length > 0;
   });
   const reach = innerWidth * 0.28;
   const breath = amplitude(t);
@@ -62,15 +60,16 @@ const frame = (t: number) => {
     const shift = REST - ns.reduce((sum, n) => sum + ks[n], 0) / ns.length;
     ns.forEach((n) => (ks[n] = Math.min(1, Math.max(0, ks[n] + shift))));
   });
-  const shape = ks.map(variation).join();
-  const still = !breath && shape === lastShape;
+  const poses = ks.map(variation);
+  const shape = poses.join();
+  const still = !breath && shape === lastShape && t >= tween.at + tween.dur;
   lastShape = shape;
   const live = els.map((el) => {
     const r = drawn.get(el)?.rect;
     return !r || (r.bottom >= 0 && r.top <= innerHeight);
   });
   els.forEach((el, n) => {
-    if (live[n]) el.style.fontVariationSettings = variation(ks[n]);
+    if (live[n]) el.style.fontVariationSettings = poses[n];
   });
   const rects = els.map((el) => el.getBoundingClientRect());
   const laid = els.map((el, n) => {
@@ -136,7 +135,7 @@ const storedPause = () => {
   }
 };
 
-let paused = storedPause();
+let paused = typeof window !== 'undefined' && storedPause();
 let resting = paused;
 let tween = { from: 0, to: 0, at: 0, dur: 1 };
 const restingListeners = new Set<() => void>();
@@ -213,8 +212,9 @@ export const KineticText = ({ text }: { text: string }) => {
       const widest = Math.max(
         ...words.map((word) => word.getBoundingClientRect().width),
       );
-      if (widest > root.clientWidth)
-        root.style.fontSize = `${root.clientWidth / widest}em`;
+      const { clientWidth } = root;
+      if (widest > clientWidth)
+        root.style.fontSize = `${clientWidth / widest}em`;
       const probe = document.createElement('span');
       probe.style.cssText = 'position:absolute;visibility:hidden';
       const cells = [...new Set(text)].map((char) => {
@@ -235,19 +235,17 @@ export const KineticText = ({ text }: { text: string }) => {
       probe.remove();
       own.forEach((el) => {
         const { width } = el.getBoundingClientRect();
-        stepWidths.set(el, table.get(el.textContent!)!);
+        stepWidths.set(el, table.get(el.textContent)!);
         slots.set(el, width / (drawn.get(el)?.scale ?? 1));
       });
       const tops = words.map((word) => word.offsetTop);
       words.forEach((word) => {
-        const columns = [...word.children].map((el) => {
-          return `${slots.get(el as HTMLElement)}px`;
-        });
+        const columns = [...word.children].map((el) => `${slots.get(el)}px`);
         word.style.gridTemplateColumns = columns.join(' ');
       });
-      gaps.forEach(
-        (gap, g) => (gap.style.display = tops[g + 1] > tops[g] ? 'block' : ''),
-      );
+      gaps.forEach((gap, g) => {
+        gap.style.display = tops[g + 1] > tops[g] ? 'block' : '';
+      });
       box.style.whiteSpace = 'nowrap';
       wake();
     };
@@ -285,11 +283,7 @@ export const KineticText = ({ text }: { text: string }) => {
               >
                 {chars.map(({ char, i }) => {
                   return (
-                    <span
-                      key={i}
-                      data-i={i}
-                      className="inline-block origin-left"
-                    >
+                    <span key={i} data-i={i} className="origin-left">
                       {char}
                     </span>
                   );

@@ -13,9 +13,7 @@ export const fieldError = (key: Field, value: string) => {
 };
 
 export const readFields = (formData: FormData) => {
-  const get = (key: Field) => {
-    return String(formData.get(key) ?? '');
-  };
+  const get = (key: Field) => String(formData.get(key) ?? '');
 
   return { name: get('name'), email: get('email'), message: get('message') };
 };
@@ -32,6 +30,7 @@ export const parseMessage = (formData: FormData) => {
 
   const valid =
     !fieldError('name', name) &&
+    !/[\r\n]/.test(name) &&
     !fieldError('email', email) &&
     !fieldError('message', message);
 

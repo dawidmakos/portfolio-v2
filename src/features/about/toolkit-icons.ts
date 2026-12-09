@@ -2,7 +2,7 @@ import type { toolkit } from './about';
 
 export type ToolName = (typeof toolkit)[number]['items'][number];
 
-export type ToolIcon = { path: string; hex: string } | { strokes: string[] };
+type ToolIcon = { path: string; hex: string } | { strokes: string[] };
 
 export const toolkitIcons: Record<ToolName, ToolIcon> = {
   React: {

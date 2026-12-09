@@ -40,6 +40,12 @@ test('rejects fields over their limit', () => {
   );
 });
 
+test('rejects a line break in the name, which goes into the subject', () => {
+  for (const name of ['Ada\r\nBcc: x', 'Ada\nBcc: x', 'Ada\rBcc: x']) {
+    assert.equal(parseMessage(form({ ...valid, name })), null);
+  }
+});
+
 test('counts a line break as one character, like the browser', () => {
   const body = 'x'.repeat(LIMITS.message - 2);
   assert.equal(

@@ -1,22 +1,13 @@
 'use server';
 
 import { Resend } from 'resend';
-import { parseMessage, readFields } from '../validate.ts';
+import { parseMessage } from '../validate.ts';
 
-type SendMessageState = {
-  status: 'idle' | 'sent' | 'invalid' | 'error';
-  fields?: { name: string; email: string; message: string };
-};
+export const sendMessage = async (formData: FormData) => {
+  if (formData.get('company')) return 'sent';
 
-export const sendMessage = async (
-  _previous: SendMessageState,
-  formData: FormData,
-): Promise<SendMessageState> => {
-  if (formData.get('company')) return { status: 'sent' };
-
-  const fields = readFields(formData);
   const parsed = parseMessage(formData);
-  if (!parsed) return { status: 'invalid', fields };
+  if (!parsed) return 'invalid';
   const { name, email, message } = parsed;
 
   const { RESEND_API_KEY, CONTACT_TO, CONTACT_FROM } = process.env;
@@ -24,7 +15,7 @@ export const sendMessage = async (
     console.error(
       'Contact form is not configured: set RESEND_API_KEY and CONTACT_TO.',
     );
-    return { status: 'error', fields };
+    return 'error';
   }
 
   const { error } = await new Resend(RESEND_API_KEY).emails.send({
@@ -36,7 +27,7 @@ export const sendMessage = async (
   });
   if (error) {
     console.error('Contact form: Resend failed to send', error);
-    return { status: 'error', fields };
+    return 'error';
   }
-  return { status: 'sent' };
+  return 'sent';
 };

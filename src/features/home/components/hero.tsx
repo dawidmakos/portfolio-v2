@@ -3,15 +3,17 @@ import { LinkButton } from '@/components/ui/link-button';
 import { EnhanceTitle, PauseTitle } from './enhance-title';
 import { PixelReveal } from './pixel-reveal';
 
-const enter =
-  'transition-[opacity,translate] duration-800 ease-[cubic-bezier(.22,1,.36,1)] in-data-[intro=off]:transition-none [opacity:var(--hero-o,1)] [translate:0_var(--hero-y,0)]';
+const enterClasses =
+  'transition-[opacity,translate] duration-800 ease-[cubic-bezier(.22,1,.36,1)] in-data-[intro=off]:transition-none opacity-(--hero-o,1) [translate:0_var(--hero-y,0)]';
 
 export const Hero = () => {
   const t = useTranslations('Home');
   const tagline = t.rich('tagline', {
     lead: (chunks) => {
       return (
-        <span className={`inline-block whitespace-nowrap ${enter} delay-150`}>
+        <span
+          className={`inline-block whitespace-nowrap ${enterClasses} delay-150`}
+        >
           {chunks}
         </span>
       );
@@ -27,7 +29,7 @@ export const Hero = () => {
           {tagline}
         </p>
         <div
-          className={`${enter} delay-2050 has-focus-visible:transition-none has-focus-visible:[--hero-o:1] has-focus-visible:[--hero-y:0px]`}
+          className={`${enterClasses} delay-2050 has-focus-visible:transition-none has-focus-visible:[--hero-o:1] has-focus-visible:[--hero-y:0px]`}
         >
           <LinkButton href="/projects">{t('cta')}</LinkButton>
         </div>
