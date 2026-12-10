@@ -1,8 +1,4 @@
-const hydrated = ([el]: JQuery<HTMLElement>) => {
-  expect(Object.keys(el).some((key) => key.startsWith('__react'))).to.equal(
-    true,
-  );
-};
+import { hydrated } from '../support/hydrated';
 
 describe('Career timeline', () => {
   const tabs = () => cy.get('[role=tab]');

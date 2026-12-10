@@ -1,3 +1,5 @@
+import { hydrated } from '../support/hydrated';
+
 describe('Page scroll', () => {
   beforeEach(() => cy.viewport(390, 844));
 
@@ -27,14 +29,7 @@ describe('Page scroll', () => {
 
   it('moves focus to the content without changing the URL', () => {
     cy.visit('/about');
-    cy.get('a[href="#main"]')
-      .should(([link]) => {
-        expect(
-          Object.keys(link).some((key) => key.startsWith('__react')),
-        ).to.equal(true);
-      })
-      .focus()
-      .click();
+    cy.get('a[href="#main"]').should(hydrated).focus().click();
     cy.focused().should('have.id', 'main');
     cy.location('hash').should('eq', '');
   });

@@ -1,15 +1,9 @@
-const waitForHydration = () => {
-  return cy.get('form').should(($form) => {
-    expect(
-      Object.keys($form[0]).some((key) => key.startsWith('__reactFiber')),
-    ).to.equal(true);
-  });
-};
+import { hydrated } from '../support/hydrated';
 
 describe('Contact form', () => {
   beforeEach(() => {
     cy.visit('/contact');
-    waitForHydration();
+    cy.get('form').should(hydrated);
   });
 
   it('explains what is missing before anything is sent', () => {
