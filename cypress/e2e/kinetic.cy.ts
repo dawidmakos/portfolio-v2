@@ -159,7 +159,7 @@ describe('Hero headline with enlarged text', () => {
 });
 
 describe('Hero headline after a round trip', () => {
-  it('keeps its letters apart and breathing after visiting another page', () => {
+  it('breathes again after visiting another page', () => {
     cy.viewport(1440, 900);
     cy.visit('/');
     cy.get('main h1').parent().should('have.attr', 'data-booted');
@@ -167,6 +167,19 @@ describe('Hero headline after a round trip', () => {
     cy.location('pathname').should('eq', '/projects');
     cy.get('nav a[href="/"]').filter(':visible').click();
     cy.location('pathname').should('eq', '/');
+    settled(false);
+  });
+});
+
+describe('Hero headline on a hidden page', () => {
+  it('keeps its letters apart once the page is shown again', () => {
+    cy.viewport(1440, 900);
+    cy.visit('/');
+    cy.get('main h1').parent().should('have.attr', 'data-booted');
+    cy.get('main section').invoke('css', 'display', 'none');
+    cy.wait(100);
+    cy.get('main section').invoke('css', 'display', '');
+    cy.window().trigger('resize');
     cy.get('main h1 [data-word]')
       .first()
       .children()
@@ -177,10 +190,6 @@ describe('Hero headline after a round trip', () => {
         lefts.slice(1).forEach((left, n) => {
           expect(left).to.be.above(lefts[n] + 10);
         });
-        const poses = new Set(
-          [...$letters].map((el) => el.style.fontVariationSettings),
-        );
-        expect(poses.size).to.be.above(1);
       });
   });
 });
