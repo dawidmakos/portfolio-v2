@@ -1,5 +1,5 @@
 ignoredBuiltDependencies:
-  - sharp
-  - unrs-resolver
+  - '@parcel/watcher'
+  - '@swc/core'
 onlyBuiltDependencies:
   - cypress
