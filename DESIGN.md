@@ -150,7 +150,7 @@ A two-theme palette of near-black or near-white ground, one warm off-white or sl
 
 ### Primary
 - **Signal Yellow** (signal-yellow): dark-theme accent, heading colour and CTA fill. It marks primary actions (pill CTAs), the selected and current state (timeline "now" marker, focus outlines, caret), the logo pixels, the home display type, the theme toggle, the disc behind the About avatar, and the engineering category on the About career timeline. Text selection uses it in both themes.
-- **Haze Blue** (haze-blue): light-theme accent. It takes over every accent role in light (the theme toggle's hover fill, the selected engineering timeline bar, now marker) but never the CTA fill, nor the toggle's border and thumb or the engineering bars' resting ring, which take the cornflower heading colour so they hold 3:1 on the light ground. Focus outlines and the caret take the CTA colour, Slate Ink.
+- **Haze Blue** (haze-blue): light-theme accent. It takes over every accent role in light (the theme toggle's hover fill, the selected engineering timeline bar, now marker) but never the CTA fill, nor the toggle's border and thumb or the engineering bars' resting ring, which take the cornflower heading colour so they hold 3:1 on the light ground. The toolkit's lit path and the engineering bars' text stay in ink. Focus outlines and the caret take the CTA colour, Slate Ink.
 - **Cornflower** (cornflower): light-theme heading colour for the kinetic display type. Darkened from haze blue to keep large-text contrast.
 
 ### Neutral
@@ -276,9 +276,9 @@ The kinetic display headline, drawn through two SVG pixelate filters over live v
 
 ### Navigation
 - **Style:** from sm, four Jost 500 links in the header (15px, 18px from lg), spaced 24 to 32px. Below sm they live in the tab bar.
-- **States:** the link for the current section (Projects on a case study) carries a 2px underline in the text colour; on hover the underline scales in from the left and out to the right (scaleX, 500ms, house ease; instant under reduced motion). Focus is a 2px outline in the CTA colour, as on every focusable element except the product and web timeline bars, which take a 60 percent ink outline. Haze blue is too faint on the light ground (1.75:1) to mark focus.
+- **States:** the link for the current section (Projects on a case study) carries a 2px underline in the text colour; on hover the underline scales in from the left and out to the right (scaleX, 500ms, house ease; instant under reduced motion). Focus is a 2px outline in the CTA colour, as on every focusable element except the product and web timeline bars, which take a 60 percent ink outline, and the contact fields, which mark the row instead. Haze blue is too faint on the light ground (1.75:1) to mark focus.
 - **Transitions:** site links (nav, tab bar, logo, pills, the deck and the case study's "All projects") all carry one `nav` transition type, which crossfades the page (150ms out, 250ms in after 100ms) in either direction; browser back and forward carry no type and get no crossfade. The header and the tab bar stay still across navigation.
-- **Locale switcher:** rounded trigger showing the locale code (EN or PL), opening a 12px-radius popover of language names that scales in from 95 percent (no animation under reduced motion). It and the theme toggle extend their hit areas to at least 44px tall (44px and 48px below lg) with an invisible pseudo-element, so the slim mobile header stays tappable.
+- **Locale switcher:** rounded trigger showing the locale code (EN or PL), opening a 12px-radius popover of language names that scales in from 95 percent (no animation under reduced motion). It and the theme toggle extend their hit areas to at least 44px tall with an invisible pseudo-element, so the slim mobile header stays tappable.
 
 ### Tab Bar
 Below sm the nav is a 64px bar fixed to the bottom of the screen, with a hairline top border in ink at 10 percent. It has four equal tabs, each a 22px stroke icon (home, browser window, person, envelope) over a 12px Jost 500 label: muted when idle, ink when selected.
