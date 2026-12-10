@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source('..');
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant short (@media (min-width: 64rem) and (max-height: 50rem));
