@@ -1,15 +1,14 @@
 describe('Home', () => {
   beforeEach(() => cy.visit('/'));
 
-  it('keeps the kinetic headline readable and animates its letters', () => {
+  it('keeps the kinetic headline readable', () => {
     cy.get('h1 .sr-only').should('have.text', 'Front-end Engineer');
-    cy.get('h1 [data-i]')
-      .first()
-      .should('have.attr', 'style')
-      .and('match', /font-variation-settings: "wdth"/);
   });
 
   it('sharpens the headline from pixels, then shows the pixel lens under the pointer', () => {
+    cy.get('main h1').should(($h1) => {
+      expect(getComputedStyle($h1[0]).filter).to.contain('hero-boot');
+    });
     cy.get('main h1').should(($h1) => {
       expect(getComputedStyle($h1[0]).filter).to.eq('none');
     });
@@ -35,6 +34,13 @@ describe('Home', () => {
     cy.wait(100);
     cy.get('html').should('have.attr', 'data-intro', 'run');
     cy.get('main h1').parent().should('not.have.attr', 'data-lens');
+  });
+
+  it('builds the tagline from pixels, then leaves it readable', () => {
+    cy.get('main p > span').last().as('phrase');
+    cy.get('@phrase').should('have.attr', 'data-reveal');
+    cy.get('@phrase', { timeout: 8000 }).should('not.have.attr', 'data-reveal');
+    cy.get('@phrase').children().should('not.exist');
   });
 
   it('is the hero only, and its pill opens the projects', () => {

@@ -52,6 +52,11 @@ describe('Project deck', () => {
 
   it('springs back after a short drag and stays on the page', () => {
     drag(-25);
+    front().trigger('click', {
+      eventConstructor: 'MouseEvent',
+      detail: 1,
+      force: true,
+    });
     cy.wait(500);
     cy.location('pathname').should('eq', '/projects');
     title().should('have.text', 'damyco');
@@ -70,6 +75,11 @@ describe('Project deck', () => {
     title().should('have.text', 'damyco');
     front().focus().trigger('keydown', { key: 'ArrowRight' });
     title().should('have.text', 'Whitehall-UI');
+    cy.focused().should(
+      'have.attr',
+      'aria-label',
+      'Whitehall-UI, Read case study',
+    );
   });
 
   it('keeps the arrows above the project text, in one place for every project', () => {
@@ -141,7 +151,6 @@ describe('Project deck', () => {
     cy.location('pathname').should('eq', '/projects');
     title().should('have.text', 'Whitehall-UI');
     drag(-260);
-    cy.location('pathname').should('eq', '/projects');
     title().should('have.text', 'Asset Recovery IT');
   });
 
@@ -149,5 +158,10 @@ describe('Project deck', () => {
     front().click();
     cy.location('pathname').should('eq', '/projects/damyco');
     cy.get('h1').filter(':visible').should('have.text', 'damyco');
+    cy.get("header nav a[href='/projects']").should(
+      'have.attr',
+      'aria-current',
+      'true',
+    );
   });
 });

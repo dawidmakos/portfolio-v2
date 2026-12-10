@@ -25,12 +25,31 @@ describe('Page scroll', () => {
     cy.window().its('scrollY').should('be.closeTo', 1500, 2);
   });
 
+  it('moves focus to the content without changing the URL', () => {
+    cy.visit('/about');
+    cy.get('a[href="#main"]')
+      .should(([link]) => {
+        expect(
+          Object.keys(link).some((key) => key.startsWith('__react')),
+        ).to.equal(true);
+      })
+      .focus()
+      .click();
+    cy.focused().should('have.id', 'main');
+    cy.location('hash').should('eq', '');
+  });
+
   it('keeps the focused link clear of the header', () => {
     cy.visit('/contact');
     cy.get('main a[href^="mailto:"]').then(([link]) => {
       cy.scrollTo(0, link.getBoundingClientRect().top - 10);
-      cy.wrap(link).focus();
     });
+    cy.get('main a[href^="mailto:"]')
+      .should(([link]) => {
+        const header = Cypress.$('header')[0].getBoundingClientRect();
+        expect(link.getBoundingClientRect().top).to.be.below(header.bottom);
+      })
+      .focus();
     cy.get('main a[href^="mailto:"]').should(([link]) => {
       const header = Cypress.$('header')[0].getBoundingClientRect();
       expect(link.getBoundingClientRect().top).to.be.at.least(header.bottom);

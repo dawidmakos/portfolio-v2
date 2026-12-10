@@ -4,7 +4,7 @@ describe('Not found', () => {
     cy.title().should('eq', 'Page not found | Dawid Makos');
     cy.get('header nav').should('be.visible');
     cy.contains('main h1', 'Page not found').should('be.visible');
-    cy.contains('main', '/old-link').should('be.visible');
+    cy.get('main').contains('/old-link').should('be.visible');
     cy.contains('main a', 'Back to home').should('have.attr', 'href', '/');
   });
 
@@ -15,7 +15,8 @@ describe('Not found', () => {
   });
 
   it('handles a project that does not exist', () => {
-    cy.visit('/projects/nope', { failOnStatusCode: false });
+    cy.visit('/projects/not-a-project', { failOnStatusCode: false });
+    cy.title().should('eq', 'Page not found | Dawid Makos');
     cy.contains('main h1', 'Page not found').should('be.visible');
   });
 });
