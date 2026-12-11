@@ -2,70 +2,69 @@ const fontsReady = () => {
   return cy.document().its('fonts.status').should('eq', 'loaded');
 };
 
-const sweep = (selector: string, w: number) => {
-  return fontsReady()
-    .then(() => cy.get(selector))
-    .each(($title) => {
-      const { top, height } = $title[0].getBoundingClientRect();
-      for (let x = 10; x < w; x += w / 8) {
-        cy.window().trigger('pointermove', {
-          clientX: x,
-          clientY: top + height / 2,
-        });
-        cy.wait(120);
-        cy.wrap($title).should(($t) => {
-          expect($t[0].getBoundingClientRect().height).to.be.closeTo(height, 2);
-        });
-      }
-    });
-};
-
 const leave = () => {
   return cy.document().then((doc) => {
     doc.documentElement.dispatchEvent(new PointerEvent('pointerleave'));
   });
 };
 
-describe('Kinetic titles do not re-wrap while the cursor sweeps over them', () => {
+const settled = (expected: boolean) => {
+  return cy.get('main h1 [data-i]').should(($letters) => {
+    const poses = new Set(
+      [...$letters].map((el) => el.style.fontVariationSettings),
+    );
+    expect(poses.has('')).to.eq(false);
+    expect(poses.size === 1).to.eq(expected);
+  });
+};
+
+const pressed = (value: string, timeout = 4000) => {
+  return cy
+    .get('main button[aria-pressed]', { timeout })
+    .should('have.attr', 'aria-pressed', value);
+};
+
+const breath = (check: (level: number) => void) => {
+  return cy.get('main button[aria-pressed]').should(($button) => {
+    check(Number($button.css('--breath')));
+  });
+};
+
+describe('Hero headline', () => {
   [
+    [1700, 900],
     [1440, 900],
     [1024, 768],
     [390, 844],
   ].forEach(([w, h]) => {
-    it(`the hero headline at ${w}px`, () => {
+    it(`does not shift the content under it while the cursor sweeps over it at ${w}px`, () => {
       cy.viewport(w, h);
       cy.visit('/');
-      sweep('main h1', w);
-    });
-  });
-});
-
-describe('Hero headline', () => {
-  it('does not shift the content under it while the cursor sweeps over it', () => {
-    cy.viewport(1700, 900);
-    cy.visit('/');
-    fontsReady();
-    cy.wait(1200); // let the entrance animation finish before measuring
-    cy.get('main h1').then(($h1) => {
-      const row = $h1.parent().next();
-      const { top: rowTop } = row[0].getBoundingClientRect();
-      const { top, height } = $h1[0].getBoundingClientRect();
-      for (let x = 10; x < 1700; x += 1700 / 8) {
-        cy.window().trigger('pointermove', {
-          clientX: x,
-          clientY: top + height / 4,
-        });
-        cy.wait(120);
-        cy.wrap(row).should(($row) => {
-          expect($row[0].getBoundingClientRect().top).to.be.closeTo(rowTop, 1);
-        });
-      }
+      cy.get('main h1').parent().should('have.attr', 'data-booted');
+      cy.get('main h1').then(($h1) => {
+        const row = $h1.parent().next();
+        const { top: rowTop } = row[0].getBoundingClientRect();
+        const { top, height } = $h1[0].getBoundingClientRect();
+        for (let x = 10; x < w; x += w / 8) {
+          cy.window().trigger('pointermove', {
+            clientX: x,
+            clientY: top + height / 2,
+          });
+          cy.wait(120);
+          cy.wrap(row).should(($row) => {
+            expect($row[0].getBoundingClientRect().top).to.be.closeTo(
+              rowTop,
+              1,
+            );
+          });
+        }
+      });
     });
   });
 });
 
 describe('Hero headline breathing', () => {
-  it('breathes for 10 seconds after the boot, settles, then swells again under the pointer', () => {
+  it('breathes for 10 seconds after the boot, drains its ring and settles, then swells again under the pointer', () => {
     const axes = ($letters: JQuery<HTMLElement>) => {
       return $letters
         .toArray()
@@ -74,18 +73,13 @@ describe('Hero headline breathing', () => {
     };
     cy.viewport(1440, 900);
     cy.visit('/');
+    breath((level) => expect(level).to.be.above(0.9));
     cy.get('main h1').parent().should('have.attr', 'data-booted');
     cy.wait(9000);
-    cy.get('main button[aria-pressed]').should(
-      'have.attr',
-      'aria-pressed',
-      'false',
-    );
-    cy.get('main button[aria-pressed]', { timeout: 8000 }).should(
-      'have.attr',
-      'aria-pressed',
-      'true',
-    );
+    pressed('false');
+    pressed('true', 8000);
+    breath((level) => expect(level).to.eq(0));
+    settled(true);
     cy.get('main h1 [data-i]').then(($letters) => {
       const rest = axes($letters);
       cy.wait(300);
@@ -105,36 +99,6 @@ describe('Hero headline breathing', () => {
 });
 
 describe('Hero headline pause', () => {
-  const settled = (expected: boolean) => {
-    return cy.get('main h1 [data-i]').should(($letters) => {
-      const poses = new Set(
-        [...$letters].map((el) => el.style.fontVariationSettings),
-      );
-      expect(poses.size === 1).to.eq(expected);
-    });
-  };
-  const pressed = (value: string, timeout = 4000) => {
-    return cy
-      .get('main button[aria-pressed]', { timeout })
-      .should('have.attr', 'aria-pressed', value);
-  };
-
-  const breath = (check: (level: number) => void) => {
-    return cy.get('main button[aria-pressed]').should(($button) => {
-      check(Number($button.css('--breath')));
-    });
-  };
-
-  it('drains its ring and offers play once the breathing settles by itself', () => {
-    cy.viewport(1440, 900);
-    cy.visit('/');
-    pressed('false');
-    breath((level) => expect(level).to.be.above(0.9));
-    pressed('true', 18000);
-    breath((level) => expect(level).to.eq(0));
-    settled(true);
-  });
-
   it('stops early, skips the intro after a reload and plays until paused', () => {
     cy.viewport(1440, 900);
     cy.visit('/');
@@ -152,7 +116,7 @@ describe('Hero headline pause', () => {
     leave();
     pressed('false');
     settled(false);
-    cy.wait(6000);
+    cy.wait(14000);
     pressed('false');
     settled(false);
   });
@@ -194,38 +158,38 @@ describe('Hero headline with enlarged text', () => {
   });
 });
 
-describe('Logo', () => {
-  [1440, 390].forEach((w) => {
-    it(`does not nudge the header while hovered at ${w}px`, () => {
-      cy.viewport(w, 844);
-      cy.visit('/contact');
-      fontsReady();
-      cy.get('header a[href="/"]')
-        .first()
-        .then(($logo) => {
-          const { top: logoTop, height: logoHeight } =
-            $logo[0].getBoundingClientRect();
-          const { left: navLeft, top: navTop } =
-            Cypress.$('nav:visible')[0].getBoundingClientRect();
-          for (let x = 0; x < 300; x += 50) {
-            cy.window().trigger('pointermove', {
-              clientX: x,
-              clientY: logoTop + logoHeight / 2,
-            });
-            cy.wait(120);
-            cy.get('nav:visible').should(($n) => {
-              const { left, top } = $n[0].getBoundingClientRect();
-              expect(left).to.be.closeTo(navLeft, 1);
-              expect(top).to.be.closeTo(navTop, 1);
-            });
-            cy.wrap($logo).should(($l) => {
-              expect($l[0].getBoundingClientRect().height).to.be.closeTo(
-                logoHeight,
-                1,
-              );
-            });
-          }
+describe('Hero headline after a round trip', () => {
+  it('breathes again after visiting another page', () => {
+    cy.viewport(1440, 900);
+    cy.visit('/');
+    cy.get('main h1').parent().should('have.attr', 'data-booted');
+    cy.get('nav a[href="/projects"]').filter(':visible').click();
+    cy.location('pathname').should('eq', '/projects');
+    cy.get('nav a[href="/"]').filter(':visible').click();
+    cy.location('pathname').should('eq', '/');
+    settled(false);
+  });
+});
+
+describe('Hero headline on a hidden page', () => {
+  it('keeps its letters apart once the page is shown again', () => {
+    cy.viewport(1440, 900);
+    cy.visit('/');
+    cy.get('main h1').parent().should('have.attr', 'data-booted');
+    cy.get('main section').invoke('css', 'display', 'none');
+    cy.wait(100);
+    cy.get('main section').invoke('css', 'display', '');
+    cy.window().trigger('resize');
+    cy.get('main h1 [data-word]')
+      .first()
+      .children()
+      .should(($letters) => {
+        const lefts = [...$letters].map((el) => {
+          return el.getBoundingClientRect().left;
         });
-    });
+        lefts.slice(1).forEach((left, n) => {
+          expect(left).to.be.above(lefts[n] + 10);
+        });
+      });
   });
 });

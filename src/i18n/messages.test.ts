@@ -11,7 +11,9 @@ const flatten = (messages: object, prefix = ''): [string, string][] => {
   });
 };
 
-const slots = (text: string) => (text.match(/\{\w+\}|<\w+>/g) ?? []).sort();
+const slots = (text: string) => {
+  return (text.match(/\{\w+(?=[,}])|<\w+>/g) ?? []).sort();
+};
 
 test('Polish has every English message, with the same placeholders and tags', () => {
   const english = Object.fromEntries(flatten(en));
