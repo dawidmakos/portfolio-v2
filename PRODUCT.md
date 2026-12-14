@@ -42,8 +42,8 @@ A product-minded engineer. Dawid came to engineering from product and web roles 
 
 ## Evidence on Hand
 
-- Case studies: E-commerce platform (sign-in and checkout for Sign In App), `public/projects/ecommerce.jpg`; Whitehall-UI (open-source React 19 and Tailwind CSS 4 component library based on the GOV.UK Design System, on npm and as a shadcn registry, with a Storybook), `public/projects/whitehall-ui.png`.
-- Experience history (NEC Software Solutions, Sign In App, Reed, doTERRA, igus UK) and toolkit in `messages/*.json`.
+- Case studies: every project in `src/features/projects/projects.ts` (copy under `Projects.items` in `messages/*.json`), each with a screenshot at `public/projects/<id>/page.png` (damyco also has `page-light.png`). Among them are the E-commerce platform (sign-in and checkout for Sign In App) and Whitehall-UI (open-source React 19 and Tailwind CSS 4 component library based on the GOV.UK Design System, on npm and as a shadcn registry, with a Storybook).
+- Experience history (NEC Software Solutions, Sign In App, Reed, doTERRA, igus UK) and the toolkit in `src/features/about/about.ts`; role titles, summaries and toolkit category names in `messages/*.json`.
 - Portrait: `public/about/dawid-cutout.png` (cut-out, shown on the accent disc).
 - None of these exist, and none may be invented: testimonials, client logos, quantified impact metrics, employer endorsements.
 

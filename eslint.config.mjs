@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
@@ -11,26 +12,15 @@ export default defineConfig([
         'error',
         {
           zones: [
-            {
-              target: './src/features/home',
-              from: './src/features',
-              except: ['./home'],
-            },
-            {
-              target: './src/features/projects',
-              from: './src/features',
-              except: ['./projects'],
-            },
-            {
-              target: './src/features/contact',
-              from: './src/features',
-              except: ['./contact'],
-            },
-            {
-              target: './src/features/about',
-              from: './src/features',
-              except: ['./about'],
-            },
+            ...readdirSync(new URL('./src/features', import.meta.url)).map(
+              (feature) => {
+                return {
+                  target: `./src/features/${feature}`,
+                  from: './src/features',
+                  except: [`./${feature}`],
+                };
+              },
+            ),
             { target: './src/features', from: './src/app' },
             {
               target: ['./src/components', './src/i18n'],
@@ -41,5 +31,5 @@ export default defineConfig([
       ],
     },
   },
-  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts']),
+  globalIgnores(['.impeccable/']),
 ]);

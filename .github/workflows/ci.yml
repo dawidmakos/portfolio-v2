@@ -18,6 +18,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec cypress install
       - run: pnpm lint
+      - run: pnpm exec tsc -p cypress
       - run: pnpm format:check
       - run: pnpm test
       - run: pnpm build

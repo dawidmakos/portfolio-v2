@@ -33,3 +33,4 @@ cypress/screenshots/
 cypress/videos/
 
 .impeccable
+.playwright-mcp

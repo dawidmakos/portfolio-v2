@@ -54,3 +54,15 @@ test('reports an error when Resend refuses the message', async () => {
   const status = await sendMessage(form());
   assert.equal(status, 'error');
 });
+
+test('fails without sending when Resend is not configured', async (t) => {
+  mock.method(console, 'error', () => {});
+  const fetch = resend();
+  delete process.env.RESEND_API_KEY;
+  t.after(() => {
+    process.env.RESEND_API_KEY = 're_test';
+  });
+  const status = await sendMessage(form());
+  assert.equal(status, 'error');
+  assert.equal(fetch.mock.callCount(), 0);
+});

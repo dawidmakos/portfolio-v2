@@ -26,7 +26,11 @@ export default function ErrorPage({ retry }: { retry: () => void }) {
             <button type="button" onClick={retry} className={buttonClasses}>
               {t('Error.retry')}
             </button>
-            <Link href="/" className={`${linkClasses} text-lg`}>
+            <Link
+              href="/"
+              transitionTypes={['nav']}
+              className={`${linkClasses} text-lg`}
+            >
               <span className={linkLabelClasses}>{t('NotFound.cta')}</span>
             </Link>
           </div>
