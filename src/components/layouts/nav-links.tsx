@@ -1,7 +1,6 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { nudgeClasses } from '@/components/ui/link-button';
 import { Link, usePathname } from '@/i18n/navigation';
 
 export const NAV_ITEMS = [
@@ -36,8 +35,8 @@ export const NavLinks = () => {
 
   const underlineClasses = (i: number) => {
     return i === current
-      ? 'origin-left scale-x-100'
-      : 'origin-right scale-x-0 group-hover:origin-left group-hover:scale-x-100';
+      ? 'left-0 w-full'
+      : 'right-0 w-0 group-hover:right-auto group-hover:left-0 group-hover:w-full';
   };
 
   return (
@@ -54,7 +53,7 @@ export const NavLinks = () => {
               {t(label)}
               <span
                 aria-hidden
-                className={`absolute inset-x-0 bottom-0 h-0.5 bg-current ${nudgeClasses} ${underlineClasses(i)}`}
+                className={`absolute bottom-0 h-0.5 bg-current transition-[width] duration-500 ease-out-expo motion-reduce:transition-none ${underlineClasses(i)}`}
               />
             </Link>
           </li>
