@@ -146,7 +146,6 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
         introSeen = true;
         html.dataset.intro = 'done';
         breathe();
-        dispatchEvent(new Event('hero-booted'));
       }
     };
     document.fonts.ready.then(
@@ -223,7 +222,7 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
     <div
       ref={ref}
       data-booted={booted}
-      className="peer group relative mb-[max(1.75rem,0.25em)] touch-pan-y touch-pinch-zoom self-center font-display text-[min(16.4vw,30svh)] leading-[0.82] tracking-tight text-heading select-none sm:text-[min(15.2vw,280px,30svh)] lg:mx-[-3vw]"
+      className="peer group relative mb-6 touch-pan-y touch-pinch-zoom self-center font-display text-[min(16.4vw,30svh)] leading-[0.82] tracking-tight text-heading select-none sm:text-[min(15.2vw,280px,30svh)] lg:mx-[-3vw]"
     >
       <svg aria-hidden className="absolute size-0">
         <Pixelate id="hero-boot" size={size} gap={gap} />
