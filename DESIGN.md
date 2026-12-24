@@ -1,6 +1,6 @@
 ---
 name: damyco
-description: Dawid Makos, Front-end Engineer. A portfolio built from real interface objects you handle.
+description: Dawid Makos, Software Engineer. A portfolio built from real interface objects you handle.
 colors:
   signal-yellow: "#ffc300"
   night-ground: "#070708"
@@ -313,4 +313,4 @@ A bold 6 by 7 pixel "d" in the logo colour (Signal Yellow in dark, Slate Ink in 
 - **Don't** add 3D type, scroll-driven reveals, or rewrite headlines into statements.
 - **Don't** put yellow CTAs on the light ground.
 - **Don't** use hard, unblurred offset shadows or shadows on text and sections.
-- **Don't** turn the site into a graphic-design metaphor (labels, posters, print artefacts); it reads as a front-end engineer's interaction craft.
+- **Don't** turn the site into a graphic-design metaphor (labels, posters, print artefacts); it reads as a software engineer's interaction craft.

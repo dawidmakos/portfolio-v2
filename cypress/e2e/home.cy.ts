@@ -2,7 +2,7 @@ describe('Home', () => {
   beforeEach(() => cy.visit('/'));
 
   it('keeps the kinetic headline readable', () => {
-    cy.get('h1 .sr-only').should('have.text', 'Front-end Engineer');
+    cy.get('h1 .sr-only').should('have.text', 'Software Engineer');
   });
 
   it('sharpens the headline from pixels, then shows the pixel lens under the pointer', () => {

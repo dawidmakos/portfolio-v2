@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Dawid Makos | Front-end Engineer",
-    "description": "Front-end engineer tworzący płynne, responsywne i dostępne interfejsy."
+    "title": "Dawid Makos | Software Engineer",
+    "description": "Software engineer tworzący płynne, responsywne i dostępne interfejsy."
   },
   "Nav": {
     "label": "Główna",
@@ -17,7 +17,7 @@
     "language": "{code}. Język: {current}. Zmień język"
   },
   "Home": {
-    "title": "Front-end Engineer",
+    "title": "Software Engineer",
     "tagline": "<lead>Ulepszam internet,</lead> <px>piksel po pikselu</px>",
     "cta": "Projekty",
     "pause": "Wstrzymaj animację tytułu"
@@ -38,7 +38,7 @@
         "description": "W pełni dostępny proces logowania i zakupu dla platformy e-commerce. Obsługuje złożoną walidację formularzy z czytelnymi komunikatami, na bieżąco aktualizuje podsumowanie zamówienia i prowadzi użytkownika przez wieloetapowy zakup. Integracja z operatorem płatności i naszym back-endem zapewnia bezpieczne płatności, tworzenie zamówień i aktualizację ich statusów. Mikrointerakcje, takie jak cyfry przewijające się w licznikach czy rozbłysk przy zaznaczeniu pola wyboru, sprawiają, że każdy krok żywo reaguje na działania użytkownika.",
         "challenge": "Zakup subskrypcji składał się z kilku kroków: wyboru planu, jego konfiguracji i płatności. Na każdym z nich użytkownik musiał jasno widzieć, co poszło nie tak i co zrobić dalej, a całość miała działać równie dobrze z klawiaturą, jak i z czytnikiem ekranu.",
         "solution": "Zbudowałem proces logowania i zakupu w Next.js i Tailwind CSS. Walidacja wyjaśnia każdy błąd w miejscu, w którym wystąpił, a podsumowanie zamówienia aktualizuje się na bieżąco. Proces działa we wszystkich obsługiwanych językach i komunikuje się z operatorem płatności oraz naszym back-endem, żeby przyjmować płatności, tworzyć zamówienia i informować o ich statusie. W całym procesie dodałem mikrointerakcje: w licznikach ilości cyfra przewija się w górę lub w dół, zgodnie z kierunkiem zmiany, zaznaczenie pola wyboru wywołuje mały rozbłysk iskier, a sekcje, które przestają być potrzebne, takie jak adres dostawy, płynnie znikają. Animacje to tylko warstwa nad prawdziwymi kontrolkami formularza, więc obsługa klawiaturą i czytnikiem ekranu pozostaje dokładnie taka sama. Proces pokryłem też testami end-to-end w Cypressie.",
-        "role": "Front-end engineer"
+        "role": "Software engineer"
       },
       "whitehall-ui": {
         "title": "Whitehall-UI",
@@ -54,7 +54,7 @@
         "description": "Aplikacja webowa do prowadzenia spraw dla zespołów odzyskujących mienie, zbudowana w Next.js 16 na backendzie WorkZone. Pracownicy zakładają sprawy, dodają powiązane osoby i firmy oraz rejestrują majątek, nakazy i płatności, a każda strona pokazuje tylko to, na co pozwala rola użytkownika. Klient anulował projekt w listopadzie 2026 roku.",
         "challenge": "Do jednej sprawy może należeć wiele rodzajów nakazów sądowych, od konfiskaty i cywilnego odzyskiwania mienia po nakazy wykonania i obciążenia majątku, a każdy ma własne pola, reguły i walidację. Dostęp zależy od zespołu i organizacji użytkownika, a wszystkie dane są przechowywane w WorkZone, backendzie wskazanym przez klienta.",
         "solution": "Zbudowałem widoki i formularze edycji tych nakazów, a także płatności, apelacji, notatek i stron zainteresowanych oraz ekrany łączące ze sobą majątek i nakazy. Przygotowałem proof of concept logowania i kontroli dostępu opartej na rolach, a potem wdrożyłem te zabezpieczenia na stronach i w endpointach API. Przeniosłem też aplikację na Next.js 16 i przebudowałem konfigurację testów end-to-end w Playwright.",
-        "role": "Front-end engineer"
+        "role": "Software engineer"
       },
       "volcanic-docs": {
         "title": "Przewodnik po Volcanic CMS",
@@ -62,7 +62,7 @@
         "description": "Aplikacja z dokumentacją dla Volcanic, wewnętrznego systemu CMS. Marketerzy piszą i porządkują przewodnik w Contentful, a aplikacja buduje z tych treści podstrony i boczne menu podzielone na sekcje. Ma też przełącznik jasnego i ciemnego motywu.",
         "challenge": "Volcanic potrzebował podręcznika użytkownika, który marketerzy mogliby rozwijać samodzielnie. Dodawanie stron, grupowanie ich w sekcje i zmiana kolejności nie mogły wymagać udziału programisty.",
         "solution": "Zbudowałem przewodnik w Next.js i Tailwind CSS, z Contentful jako źródłem treści. Marketerzy tworzą strony i sekcje w Contentful, a aplikacja zamienia je w podstrony i boczne menu podzielone na sekcje, dzięki czemu przewodnik może się rozrastać i zmieniać bez pomocy programisty.",
-        "role": "Front-end engineer"
+        "role": "Software engineer"
       },
       "damyco": {
         "title": "damyco",
@@ -78,7 +78,7 @@
         "description": "Strona marketingowa Sign In App, platformy do obsługi gości i zarządzania miejscem pracy. Przeniosłem ją z Vue i Nuxt.js na React i Next.js z App Routerem oraz połączyłem z Prismic, dzięki czemu zespół marketingu sam publikuje i aktualizuje podstrony.",
         "challenge": "Strona firmowa działała na Vue i Nuxt.js, a aktualizowanie treści szło powoli. Musiała działać szybciej, a marketing chciał zarządzać nią samodzielnie, bez czekania na programistów.",
         "solution": "Zaplanowałem i przeprowadziłem całą migrację na React i Next.js z App Routerem oraz zintegrowałem Prismic jako headless CMS. Teraz marketing edytuje treści w Prismic, Next.js buduje z nich podstrony, a strona jest szybsza i prostsza w utrzymaniu.",
-        "role": "Front-end engineer"
+        "role": "Software engineer"
       },
       "signinapp-kiosk": {
         "title": "Sign In App Kiosk",
@@ -86,7 +86,7 @@
         "description": "Aplikacja kioskowa działająca na iPadach i tabletach z Androidem w recepcjach. Goście rejestrują wejście i wyjście, meldują się kodem QR i zgłaszają dostawy, w wybranym przez siebie języku i w barwach marki danego klienta.",
         "challenge": "Kiosk to pierwsza rzecz, której gość dotyka w recepcji, a działa na wielu różnych tabletach. Musiał być szybki i niezawodny przez cały dzień, choć nowe funkcje wciąż trafiały do użytkowników.",
         "solution": "Utrzymywałem i rozwijałem aplikację we Flutterze i Darcie: dodawałem nowe funkcje, naprawiałem błędy i poprawiałem wydajność na iPadach i tabletach z Androidem.",
-        "role": "Front-end engineer"
+        "role": "Software engineer"
       },
       "signinapp-companion": {
         "title": "Sign In App Companion",
@@ -94,7 +94,7 @@
         "description": "Aplikacja mobilna dla pracowników. Pozwala po przyjeździe zarejestrować obecność w biurze prosto z telefonu, pokazuje mapę z lokalizacją biura, przypomina o rejestracji wejścia i wyjścia, liczy przepracowane godziny i wyświetla rezerwacje na dany dzień. W wersji 3 doszedł tryb ciemny.",
         "challenge": "Pracownicy chcieli rejestrować wejście i wyjście bez stania w kolejce do kiosku w recepcji, i to tak samo wygodnie na iOS, jak i na Androidzie.",
         "solution": "Tworzyłem nowe funkcje we Flutterze i Darcie, z jednej bazy kodu na iOS i Androida, w ścisłej współpracy z projektantami i programistami back-endu.",
-        "role": "Front-end engineer"
+        "role": "Software engineer"
       },
       "reed": {
         "title": "reed.com",
@@ -181,12 +181,12 @@
   "About": {
     "title": "O mnie",
     "name": "Dawid Makos",
-    "role": "Front-end Engineer",
+    "role": "Software Engineer",
     "currently": "Obecnie",
     "location": "Zdalnie",
     "education": "Wykształcenie",
     "clearance": "Poświadczenie bezpieczeństwa",
-    "intro1": "Zajmuję się front-endem. Buduję aplikacje webowe w TypeScript, React i Next.js, od współdzielonych bibliotek komponentów po procesy zakupu i płatności, i dbam o to, żeby dało się z nich korzystać za pomocą klawiatury i czytnika ekranu. Ostatnio schodzę też niżej, do back-endu, i buduję aplikacje full-stack, od bazy danych po interfejs.",
+    "intro1": "Jestem inżynierem oprogramowania. Buduję aplikacje webowe w TypeScript, React i Next.js, od współdzielonych bibliotek komponentów po procesy zakupu i płatności, i dbam o to, żeby dało się z nich korzystać za pomocą klawiatury i czytnika ekranu. Ostatnio schodzę też niżej, do back-endu, i buduję aplikacje full-stack, od bazy danych po interfejs.",
     "intro2": "Prowadziłem migrację pięciojęzycznej strony z Nuxt na Next.js, tworzyłem aplikacje we Flutterze na Androida i iOS, a dziś współtworzę standardy inżynierskie, aż po reguły lintowania i commitów.",
     "intro3": "Zanim zostałem programistą, pracowałem w e-commerce i marketingu cyfrowym: odpowiadałem za techniczne SEO, budowałem strony docelowe i automatyzacje e-mailowe w HubSpocie, a raporty z Google Analytics przekładałem na zmiany na stronie. Później przeszedłem do pracy produktowej i pisałem specyfikacje oraz user stories.",
     "intro4": "Praca z narzędziami AI to dziś stały element mojego warsztatu i ciągle z nimi eksperymentuję, żeby sprawdzić, co naprawdę oszczędza czas.",

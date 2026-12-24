@@ -8,11 +8,11 @@ web
 
 ## Users
 
-Hiring teams evaluating Dawid Makos for a front-end engineering role: recruiters screening quickly, hiring managers judging fit, and engineering leads checking depth. They arrive from a CV, LinkedIn or a job application, often skimming between other candidates, and need to decide whether to reach out or move Dawid forward.
+Hiring teams evaluating Dawid Makos for a software engineering role: recruiters screening quickly, hiring managers judging fit, and engineering leads checking depth. They arrive from a CV, LinkedIn or a job application, often skimming between other candidates, and need to decide whether to reach out or move Dawid forward.
 
 ## Product Purpose
 
-A personal portfolio for Dawid Makos, Front-end Engineer. It shows what Dawid has designed, built and shipped, explains how Dawid works, and makes getting in touch easy. Success means a hiring team gets in touch or sends an interview invitation.
+A personal portfolio for Dawid Makos, Software Engineer. It shows what Dawid has designed, built and shipped, explains how Dawid works, and makes getting in touch easy. Success means a hiring team gets in touch or sends an interview invitation.
 
 ## Positioning
 
@@ -35,7 +35,7 @@ A product-minded engineer. Dawid came to engineering from product and web roles 
 
 ## Brand Commitments
 
-- Name: Dawid Makos. Role title: "Front-end Engineer". Home link label: "damyco".
+- Name: Dawid Makos. Role title: "Software Engineer". Home link label: "damyco".
 - Tagline: "Enhancing the web, one pixel at a time."
 - Voice: plain, friendly, first person, British spelling, with no hype.
 - Existing copy and the isometric hero illustration (monitor, laptop, floating windows, spinning gears) are kept as they are unless Dawid approves a change.

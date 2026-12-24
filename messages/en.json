@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Dawid Makos | Front-end Engineer",
-    "description": "Front-end engineer building fluid, responsive and accessible interfaces."
+    "title": "Dawid Makos | Software Engineer",
+    "description": "Software engineer building fluid, responsive and accessible interfaces."
   },
   "Nav": {
     "label": "Main",
@@ -17,7 +17,7 @@
     "language": "{code}. Language: {current}. Change language"
   },
   "Home": {
-    "title": "Front-end Engineer",
+    "title": "Software Engineer",
     "tagline": "<lead>Enhancing the web,</lead> <px>one pixel at a time</px>",
     "cta": "Projects",
     "pause": "Pause title animation"
@@ -38,7 +38,7 @@
         "description": "A fully accessible sign-in and checkout experience for an e-commerce platform. It handles complex form validation with clear, inline feedback, shows a live order summary, and guides users through a multi-page purchase flow. Integrated with the payment provider and our backend for secure payments, order creation, and status updates. Microinteractions, like quantity counters that roll up and down and a checkbox that bursts when ticked, make every step feel responsive.",
         "challenge": "Buying a subscription meant choosing a plan, configuring it and paying, across several steps. Every step had to make clear what went wrong and what comes next, and work just as well with a keyboard or a screen reader.",
         "solution": "I built the sign-in and checkout flow in Next.js and Tailwind CSS, with inline validation that explains each error where it happens and an order summary that updates as choices change. The flow talks to the payment provider and our backend to take payments, create orders and report their status, in every supported language. I added microinteractions throughout: quantity steppers roll the number up or down in the direction it changes, a ticked checkbox pops in with a small burst of sparks, and sections that no longer apply, like the delivery address, fade away. The animations sit on top of real form controls, so keyboard and screen reader use stays exactly the same. I also covered the flow with end-to-end tests in Cypress.",
-        "role": "Front-end engineer"
+        "role": "Software engineer"
       },
       "whitehall-ui": {
         "title": "Whitehall-UI",
@@ -54,7 +54,7 @@
         "description": "A case management web app for asset recovery teams, built in Next.js 16 on top of a WorkZone backend. Caseworkers open cases, add the people and companies involved, and record assets, orders and payments, with each page showing only what the user's role allows. The client cancelled the project in November 2026.",
         "challenge": "A single case can carry many kinds of court order, from confiscation and civil recovery to compliance and charging orders, and each kind has its own fields, rules and validation. Access depends on the user's team and organisation, and every record lives in WorkZone, the backend the client required.",
         "solution": "I built the view and edit journeys for those orders, plus payments, appeals, notes and interested parties, and the screens that link assets and orders to each other. I built the proof of concept for sign-in and role-based access, then rolled its guards out across pages and API routes. I also moved the app to Next.js 16 and rebuilt its Playwright end-to-end setup.",
-        "role": "Front-end engineer"
+        "role": "Software engineer"
       },
       "volcanic-docs": {
         "title": "Volcanic CMS user guide",
@@ -62,7 +62,7 @@
         "description": "A documentation web app for Volcanic, an internal CMS. Marketers write and organise the guide in Contentful, and the app builds its pages and the sidebar navigation, grouped by section, from that content. It also has a light and dark theme switch.",
         "challenge": "Volcanic needed a user guide that its marketers could run on their own. Adding pages, grouping them into sections and changing their order had to work without a developer touching the code.",
         "solution": "I built the guide in Next.js and Tailwind CSS on top of Contentful. Marketers create pages and sections in Contentful, and the app turns them into routed pages and a sidebar grouped by section, so the guide can grow and change without a developer.",
-        "role": "Front-end engineer"
+        "role": "Software engineer"
       },
       "damyco": {
         "title": "damyco",
@@ -78,7 +78,7 @@
         "description": "The marketing website for Sign In App, a visitor and workplace management platform. I moved it from Vue and Nuxt.js to React and Next.js with the App Router, and connected it to Prismic so the marketing team can publish and update pages on their own.",
         "challenge": "The company website was built on Vue and Nuxt.js, and updating its content was slow. It needed to get faster, and the marketing team needed to manage it without waiting on developers.",
         "solution": "I planned and carried out the full migration to React and Next.js with the App Router, and integrated Prismic as a headless CMS. Marketing now edits content in Prismic, Next.js builds the pages, and the site is faster and simpler to maintain.",
-        "role": "Front-end engineer"
+        "role": "Software engineer"
       },
       "signinapp-kiosk": {
         "title": "Sign In App Kiosk",
@@ -86,7 +86,7 @@
         "description": "The kiosk app that runs on iPads and Android tablets at reception desks. Visitors sign in and out, scan a QR code to check in and log deliveries, in the language they choose and under each customer's own branding.",
         "challenge": "The kiosk is the first thing a visitor touches at reception, on many different tablets. It had to stay quick and reliable all day while new features kept shipping.",
         "solution": "I maintained and enhanced the app in Flutter and Dart, shipping new features, fixing bugs and improving performance on iOS and Android tablets.",
-        "role": "Front-end engineer"
+        "role": "Software engineer"
       },
       "signinapp-companion": {
         "title": "Sign In App Companion",
@@ -94,7 +94,7 @@
         "description": "The mobile app for employees. It lets them sign in to their site from their phone when they arrive, with a map of the site's location, reminders to sign in and out, hours tracking and the day's bookings. Version 3 brought a dark mode.",
         "challenge": "Employees needed to sign in and out without queuing at a reception kiosk, with the same experience on iOS and Android.",
         "solution": "I built features in Flutter and Dart for iOS and Android from a single codebase, working closely with designers and backend engineers.",
-        "role": "Front-end engineer"
+        "role": "Software engineer"
       },
       "reed": {
         "title": "reed.com",
@@ -181,12 +181,12 @@
   "About": {
     "title": "About me",
     "name": "Dawid Makos",
-    "role": "Front-end Engineer",
+    "role": "Software Engineer",
     "currently": "Currently",
     "location": "Remote",
     "education": "Education",
     "clearance": "Security clearance",
-    "intro1": "I'm a front-end engineer. I build web apps in TypeScript, React and Next.js, from shared component libraries to checkout and payment flows, and I make sure they work with a keyboard and a screen reader. Lately I've been going further down the stack too, building full-stack apps from the database up.",
+    "intro1": "I'm a software engineer. I build web apps in TypeScript, React and Next.js, from shared component libraries to checkout and payment flows, and I make sure they work with a keyboard and a screen reader. Lately I've been going further down the stack too, building full-stack apps from the database up.",
     "intro2": "I've led a website migration from Nuxt to Next.js in five languages, shipped Flutter apps for Android and iOS, and I help set engineering standards, down to the linting and commit rules.",
     "intro3": "Before engineering I worked in e-commerce and digital marketing, handling technical SEO, building HubSpot landing pages and email workflows, and turning Google Analytics reports into changes to the site. Later I moved into product, writing specs and user stories.",
     "intro4": "AI-assisted workflows are a normal part of how I build now, and I keep experimenting with them to find what actually saves time.",

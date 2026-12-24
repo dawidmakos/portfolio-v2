@@ -1,6 +1,6 @@
 # damyco
 
-My personal portfolio. I'm Dawid Makos, a Front-end Engineer.
+My personal portfolio. I'm Dawid Makos, a Software Engineer.
 
 _Enhancing the web, one pixel at a time._
 
