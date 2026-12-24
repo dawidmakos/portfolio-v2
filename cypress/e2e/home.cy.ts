@@ -36,13 +36,6 @@ describe('Home', () => {
     cy.get('main h1').parent().should('not.have.attr', 'data-lens');
   });
 
-  it('builds the tagline from pixels, then leaves it readable', () => {
-    cy.get('main p > span').last().as('phrase');
-    cy.get('@phrase').should('have.attr', 'data-reveal');
-    cy.get('@phrase', { timeout: 8000 }).should('not.have.attr', 'data-reveal');
-    cy.get('@phrase').children().should('not.exist');
-  });
-
   it('is the hero only, and its pill opens the projects', () => {
     cy.get('main section').should('have.length', 1);
     cy.contains('main a', 'Projects').click();
@@ -51,7 +44,7 @@ describe('Home', () => {
 });
 
 describe('Home when its scripts fail to load', () => {
-  it('drops the pixel boot and shows the line and pill', () => {
+  it('drops the pixel boot and shows the pill', () => {
     cy.wrap(
       Cypress.automation('remote:debugger:protocol', {
         command: 'Network.clearBrowserCache',

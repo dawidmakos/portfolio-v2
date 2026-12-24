@@ -2,8 +2,6 @@
 
 My personal portfolio. I'm Dawid Makos, a Software Engineer.
 
-_Enhancing the web, one pixel at a time._
-
 ## What's inside
 
 - **Home**: who I am and what I do, at a glance.

@@ -146,7 +146,6 @@ export const EnhanceTitle = ({ text }: { text: string }) => {
         introSeen = true;
         html.dataset.intro = 'done';
         breathe();
-        dispatchEvent(new Event('hero-booted'));
       }
     };
     document.fonts.ready.then(

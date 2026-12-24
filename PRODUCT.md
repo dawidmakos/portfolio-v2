@@ -36,7 +36,6 @@ A product-minded engineer. Dawid came to engineering from product and web roles 
 ## Brand Commitments
 
 - Name: Dawid Makos. Role title: "Software Engineer". Home link label: "damyco".
-- Tagline: "Enhancing the web, one pixel at a time."
 - Voice: plain, friendly, first person, British spelling, with no hype.
 - Existing copy and the isometric hero illustration (monitor, laptop, floating windows, spinning gears) are kept as they are unless Dawid approves a change.
 
